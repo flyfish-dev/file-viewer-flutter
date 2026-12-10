@@ -136,6 +136,7 @@ void main() {
         'sample.pdf',
         'sample.docx',
         'sample.xlsx',
+        'explicit-width.xlsx',
         'sample.pptx',
         'presentation-tour.pptx',
         'sample.txt',
@@ -195,12 +196,54 @@ void main() {
           expect(events.where((event) => event == 'load-start').length, loads);
         }
         if (filename == 'sample.xlsx') {
+          // This original workbook has no OOXML column widths. In 3.4.0 its
+          // two columns fit at 280 CSS pixels without shrinking. Wait for the
+          // renderer itself to report the new bounds, not just a Flutter frame.
+          final loads = events.where((event) => event == 'load-start').length;
+          viewport.value = const Size(280, 300);
+          final deadline = DateTime.now().add(const Duration(seconds: 10));
+          while (true) {
+            final state = await command(controller.getViewState) as Map;
+            final scroll = state['scroll'] as Map;
+            final width = (scroll['clientWidth'] as num).toDouble();
+            if (width > 0 && width <= 281) {
+              expect((state['scale'] as num).toDouble(), closeTo(1, 0.01));
+              expect(scroll['width'] as num, lessThanOrEqualTo(width + 2));
+              break;
+            }
+            if (DateTime.now().isAfter(deadline)) {
+              fail('Default-width sheet never reached the narrow viewport: $state');
+            }
+            await tester.pump(const Duration(milliseconds: 100));
+          }
+          await recordViewport('default-width sample fits 280px at natural size');
+          expect(events.where((event) => event == 'load-start').length, loads);
+          viewport.value = const Size(720, 440);
+        }
+        if (filename == 'explicit-width.xlsx') {
           final loads = events.where((event) => event == 'load-start').length;
           await waitForScale((scale) => (scale - 1).abs() < 0.01);
           await recordViewport('small sheet stays at natural size');
           viewport.value = const Size(280, 300);
           await waitForScale((scale) => scale > 0 && scale < 1);
           await recordViewport('narrow viewport shrinks the sheet');
+          final fitted = await command(controller.getViewState) as Map;
+          final scroll = fitted['scroll'] as Map;
+          final width = (scroll['clientWidth'] as num).toDouble();
+          expect(width, inInclusiveRange(1, 281));
+          expect(scroll['width'] as num, lessThanOrEqualTo(width + 2));
+          // Prove the fit is necessary: the same sheet at natural size
+          // genuinely extends beyond this viewport, not just below 100%.
+          await command(() => controller.applyViewState({'scale': 1}));
+          final original = await command(controller.getViewState) as Map;
+          final originalScroll = original['scroll'] as Map;
+          expect(original['scale'] as num, closeTo(1, 0.01));
+          expect(
+            originalScroll['width'] as num,
+            greaterThan((originalScroll['clientWidth'] as num) + 50),
+          );
+          await command(controller.fit);
+          await waitForScale((scale) => scale > 0 && scale < 1);
           expect(tester.getSize(find.byKey(viewportKey)), const Size(280, 300));
           viewport.value = const Size(720, 440);
           await waitForScale((scale) => (scale - 1).abs() < 0.01);
