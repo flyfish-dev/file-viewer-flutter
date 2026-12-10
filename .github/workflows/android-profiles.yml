@@ -33,8 +33,9 @@ jobs:
           flutter --version
       - run: npm ci --prefix runtime --ignore-scripts --no-audit
       - run: python3 tool/bundle-sdk.py && python3 tool/bundle-sdk.py --profile office-media
-      - run: bash tool/benchmark-android-profiles.sh
+      - run: python3 tool/test_profile_apk_integrity.py && bash tool/benchmark-android-profiles.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ always() && hashFiles('.release/android-profile-sizes.json') != '' }}
         with:
           name: arm64-viewer-size-report
           path: .release/android-profile-sizes.json
