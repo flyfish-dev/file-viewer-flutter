@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:js_interop';
 
+import 'package:flutter/services.dart'
+    show HardwareKeyboard, KeyEvent, KeyUpEvent, LogicalKeyboardKey;
 import 'package:flutter/widgets.dart';
 import 'package:web/web.dart' as web;
 
@@ -34,6 +36,41 @@ class WebViewerSurface implements FileViewerSurface {
   final _container = web.HTMLDivElement();
   _BrowserSession? _session;
   bool _disposed = false;
+
+  KeyEventResult _routeToolbarTab(KeyEvent event) {
+    if (event.logicalKey != LogicalKeyboardKey.tab ||
+        !_container.matches(':focus-within')) {
+      return KeyEventResult.ignored;
+    }
+    final keyboard = HardwareKeyboard.instance;
+    if (keyboard.isControlPressed ||
+        keyboard.isAltPressed ||
+        keyboard.isMetaPressed) {
+      return KeyEventResult.ignored;
+    }
+    // Flutter captures Tab before the embedded HTML controls. Move between
+    // this toolbar's native controls only; hand either end back to Flutter so
+    // the user can still leave the platform view in both directions.
+    const selector = '.fv-compact-slides > [part~="toolbar"]:focus-within';
+    final focusedToolbar =
+        _container.shadowRoot?.querySelector(selector) ??
+        _container.querySelector(selector);
+    if (focusedToolbar == null || event is KeyUpEvent) {
+      return KeyEventResult.ignored;
+    }
+    final controls = focusedToolbar.querySelectorAll(
+      'button:enabled, input:enabled',
+    );
+    for (var i = 0; i < controls.length; i++) {
+      final control = controls.item(i) as web.HTMLElement;
+      if (!control.matches(':focus')) continue;
+      final next = i + (keyboard.isShiftPressed ? -1 : 1);
+      if (next < 0 || next >= controls.length) return KeyEventResult.ignored;
+      (controls.item(next) as web.HTMLElement).focus();
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
 
   static Future<void> _loadRuntime(Uri uri) {
     if (_browserRuntime != null) return Future.value();
@@ -96,6 +133,7 @@ class WebViewerSurface implements FileViewerSurface {
         }
       }).toJS,
     );
+    FocusManager.instance.addEarlyKeyEventHandler(_routeToolbarTab);
   }
 
   @override
@@ -124,6 +162,7 @@ class WebViewerSurface implements FileViewerSurface {
   @override
   Future<void> dispose() async {
     _disposed = true;
+    FocusManager.instance.removeEarlyKeyEventHandler(_routeToolbarTab);
     _session?.destroy();
     _session = null;
     _container.remove();

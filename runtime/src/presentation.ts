@@ -81,6 +81,39 @@ export const renderPresentation: FileRenderHandler = async (buffer, target, _typ
   target.style.height = '100%';
   target.replaceChildren(style, shell);
 
+  // Use the public shell/toolbar parts, including when the renderer owns a
+  // nested shadow root. A Flutter web view can be much smaller than the page;
+  // the actual widget dimensions, not the browser media query, decide layout.
+  let ancestor: Element | null = host;
+  let webShell: HTMLElement | null = null;
+  while (ancestor && !webShell) {
+    webShell = ancestor.closest<HTMLElement>('[part~="shell"]');
+    ancestor = getFileViewerShadowRootForNode(ancestor)?.host ?? null;
+  }
+  const toolbarStyle = document.createElement('style');
+  toolbarStyle.textContent = `
+.fv-compact-slides>[part~="toolbar"]{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain}
+.fv-compact-slides>[part~="toolbar"] [part~="toolbar-group"]{flex-wrap:nowrap;max-width:none}
+`;
+  webShell?.append(toolbarStyle);
+  const syncToolbarLayout = () => {
+    if (webShell) webShell.classList.toggle('fv-compact-slides',
+      webShell.clientWidth <= 480 && webShell.clientHeight <= 400);
+  };
+  syncToolbarLayout();
+  const toolbar = webShell?.querySelector<HTMLElement>('[part~="toolbar"]');
+  const revealFocusedTool = (event: Event) => {
+    if (!toolbar || !webShell?.classList.contains('fv-compact-slides')) return;
+    const control = event.target;
+    if (!(control instanceof document.defaultView!.HTMLElement)) return;
+    // Some engines stop scrolling as soon as one pixel is visible. Reveal the
+    // entire focused control without scrolling the document or Flutter parent.
+    const item = control.getBoundingClientRect(), bar = toolbar.getBoundingClientRect();
+    if (item.left < bar.left) toolbar.scrollLeft += item.left - bar.left;
+    else if (item.right > bar.right) toolbar.scrollLeft += item.right - bar.right;
+  };
+  toolbar?.addEventListener('focusin', revealFocusedTool);
+
   let viewer: PptxViewer | undefined;
   let disposed = false;
   let page = 1;
@@ -124,8 +157,12 @@ export const renderPresentation: FileRenderHandler = async (buffer, target, _typ
       ? `${Math.max(0, (readViewport().height - dimensions.height * scale) / 2)}px`
       : '0px';
   };
-  const resizeObserver = new ResizeObserver(syncViewportLayout);
+  const resizeObserver = new ResizeObserver(() => {
+    syncToolbarLayout();
+    syncViewportLayout();
+  });
   resizeObserver.observe(scroller);
+  if (webShell) resizeObserver.observe(webShell);
   const zoomState = () => ({
     scale, label: `${Math.round(scale * 100)}%`, minScale: 0.05, maxScale: 3,
     canZoomIn: scale < 3, canZoomOut: scale > 0.05, canReset: Math.abs(scale - 1) > 0.001,
@@ -280,6 +317,9 @@ export const renderPresentation: FileRenderHandler = async (buffer, target, _typ
     unregisterFileViewerZoomProvider(shell);
     unregisterFileViewerViewStateProvider(shell);
     context?.signal?.removeEventListener('abort', cleanup);
+    toolbarStyle.remove();
+    toolbar?.removeEventListener('focusin', revealFocusedTool);
+    webShell?.classList.remove('fv-compact-slides');
     host.style.height = oldHostHeight;
     target.style.height = oldTargetHeight;
     target.replaceChildren();

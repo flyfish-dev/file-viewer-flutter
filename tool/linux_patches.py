@@ -204,6 +204,8 @@ install(PROGRAMS "${CEF_BINARY_DIR}/chrome-sandbox" DESTINATION "lib" COMPONENT 
 
 def patch_platform_channel(text):
     """Delegate native event delivery and replies to the GTK platform loop."""
+    # CEF frame storage is allocated as a byte array, not a scalar object.
+    text = once(text, '    delete texture->buffer;', '    delete[] texture->buffer;')
     text = once(text, '#include <cstring>',
                 '''#include "platform_messenger.h"
 

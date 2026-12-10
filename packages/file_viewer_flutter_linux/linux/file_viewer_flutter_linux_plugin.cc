@@ -50,7 +50,7 @@ public:
     texture->width = width;
     texture->height = height;
     const auto size = width * height * 4;
-    delete texture->buffer;
+    delete[] texture->buffer;
     texture->buffer = new uint8_t[size];
     file_viewer_flutter_linux::SwapBufferFromBgraToRgba((void *)texture->buffer, buffer, width, height);
     fl_texture_registrar_mark_texture_frame_available(register_, FL_TEXTURE(texture));
