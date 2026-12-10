@@ -38,6 +38,9 @@ File Viewer for Flutter brings the [File Viewer](https://github.com/flyfish-dev/
 
 ## Quick start
 
+Only need Office, media, text and archives? The [offline build profile](docs/build-profiles.md)
+uses the same Flutter widget but excludes unselected renderers from the application bundle.
+
 Requires Flutter **3.47+** and Dart **3.13+**. The pinned development toolchain is Flutter `3.47.4` / Dart `3.13.3`.
 
 ### 1. Add the package

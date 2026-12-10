@@ -13,6 +13,8 @@ async function warmUp() {
   return warming ??= (async () => {
     const moduleReady = [];
     for (const [name, load] of Object.entries(preloaders)) {
+      // Build-time only: the Office profile has no PDF parser or PDF assets.
+      if (typeof __FV_OFFICE_MEDIA__ !== 'undefined' && __FV_OFFICE_MEDIA__ && name === 'pdf') continue;
       await load();
       moduleReady.push(name);
       // Yield between parsers so prewarming does not monopolize the UI thread.
