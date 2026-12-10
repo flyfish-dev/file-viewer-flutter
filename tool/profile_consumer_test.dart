@@ -17,18 +17,26 @@ void main() {
         final prefix = 'packages/file_viewer_flutter_assets_$pack/assets/';
         expect(keys.any((key) => key.startsWith(prefix)), full, reason: prefix);
       }
-      final manifest = jsonDecode(
-        await rootBundle.loadString('${base}manifest.json'),
-      ) as Map;
-      final files = (manifest['files'] as List).cast<Map>();
-      // Every manifest-listed byte must exist in the actual app asset bundle.
-      for (final entry in files) {
-        final key = '$base${entry['path']}';
-        expect(
-          (await rootBundle.load(key)).lengthInBytes,
-          entry['size'],
-          reason: key,
-        );
+      for (final prefix in [
+        base,
+        if (full)
+          for (final pack in ['cad', 'drawing', 'typst'])
+            'packages/file_viewer_flutter_assets_$pack/assets/',
+      ]) {
+        final manifest = jsonDecode(
+          await rootBundle.loadString('${prefix}manifest.json'),
+        ) as Map;
+        final files = (manifest['files'] as List).cast<Map>();
+        // rootBundle accepts logical names; the physical ZIP entry uses the
+        // encoded URI path. Verify all shards, including names with spaces.
+        for (final entry in files) {
+          final key = '$prefix${entry['path']}';
+          expect(
+            (await rootBundle.load(key)).lengthInBytes,
+            entry['size'],
+            reason: key,
+          );
+        }
       }
       if (!full) {
         expect(
