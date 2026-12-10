@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-dev.3
+
+- Upgrade the bundled offline engine to the public File Viewer 3.4.0 release.
+  Install the matching base, CAD, drawing and Typst assets as one package family.
 
 ## 0.1.0-dev.2
 

@@ -2,6 +2,8 @@
 
 This is a development preview. A platform metadata entry is not a support guarantee. Raw measurements and customer-free screenshots remain in `.release/` and CI artifacts; this file records only reproducible scope.
 
+The table below describes previously measured device baselines, not a new native-device run for every engine release. For `0.1.0-dev.3`, the public 3.4.0 asset installation receipt covers 2,924 files. The rebuilt Flutter packs contain 3,219 resources. A local-only Chromium 149 engine run opened TXT, PDF, DOCX, XLSX and PPTX, found fixture text in all five, exercised the PDF, Word and presentation workers and returned 42 from the packaged Worker/WASM probe. No external request or JavaScript error was observed. That engine run is separate from Flutter, simulator and device qualification.
+
 | Target | Initial evidence | Still required for qualification |
 | --- | --- | --- |
 | Web | JS and Dart WASM release builds; Chrome 156 renders all five fixtures with external HTTP blocked; Worker/WASM executes | Retained-session lifecycle and representative mobile browsers |

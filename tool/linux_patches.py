@@ -7,6 +7,14 @@ def once(text, old, new):
     return text.replace(old, new, 1)
 
 def harden(name, text):
+    # Use only widget APIs in the CEF host; the tooltip alone needs Material.
+    replacement = {
+        'lib/src/webview.dart': "import 'package:flutter/widgets.dart';\n",
+        'lib/src/webview_manager.dart': '',
+        'lib/src/webview_tooltip.dart': "import 'package:material_ui/material_ui.dart';\n",
+    }
+    if name in replacement:
+        text = once(text, "import 'package:flutter/material.dart';\n", replacement[name])
     if name.endswith('.dart'):
         # Dart 3.13 no longer accepts final modifiers on formal parameters.
         text = re.sub(r'(?<=[(,])(\s*)final (String|Set<)', r'\1\2', text)
@@ -56,6 +64,8 @@ install(PROGRAMS "${CEF_BINARY_DIR}/chrome-sandbox" DESTINATION "lib" COMPONENT 
             'AppendSwitch("allow-running-insecure-content")',
             'AppendSwitch("no-sandbox")')))
     elif name == 'common/webview_plugin.cc':
+        # std::round belongs to <cmath>; a transitive C math header is not portable.
+        text = once(text, '#include <math.h>', '#include <cmath>')
         text = once(text, 'cefs.no_sandbox = true;', 'cefs.no_sandbox = false;')
         text = once(text, '            m_handler->onLoadEnd = [=, this]', '''            m_handler->onRenderProcessTerminated = [=, this](int browserId, int status) {
                 if (!m_invokeFunc) return;

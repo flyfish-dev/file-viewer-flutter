@@ -20,7 +20,10 @@ async function createPackageDoc(path, content) {
 const upstreamPackage = require.resolve('@file-viewer/web-full/package.json');
 const upstreamMetadata = JSON.parse(await readFile(upstreamPackage, 'utf8'));
 const upstreamVersion = upstreamMetadata.version;
-if (upstreamVersion !== '3.3.0') throw new Error('Unexpected upstream version; update and review the pinned build inputs first.');
+if (upstreamVersion !== runtimeMetadata.dependencies['@file-viewer/web-full']
+    || !/^\d+\.\d+\.\d+$/.test(upstreamVersion)) {
+  throw new Error('Expected the exact public File Viewer release pinned in runtime/package.json.');
+}
 await rm(source, { recursive: true, force: true });
 await mkdir(source, { recursive: true });
 const copy = spawnSync(process.execPath,
@@ -39,6 +42,27 @@ for (const file of ['file-viewer-copy-assets.manifest.json', 'flyfish-viewer-ass
 }
 const receiptPath = join(source, 'file-viewer-copy-assets.receipt.json');
 const receipt = JSON.parse(await readFile(receiptPath, 'utf8'));
+// The Flutter manifests below describe the output we created, not an
+// independent upstream source. Check the original installer's receipt before
+// making them, so a partial Web/Worker/WASM copy cannot become a valid shard.
+const installation = JSON.parse(await readFile(join(source, 'file-viewer-copy-assets.manifest.json'), 'utf8'));
+if (receipt.packageVersion !== upstreamVersion || installation.packageVersion !== upstreamVersion
+    || installation.validation?.valid !== true || installation.validation?.missingRequired?.length !== 0
+    || !Array.isArray(receipt.files) || !receipt.files.length) {
+  throw new Error('Upstream installer did not validate the complete pinned runtime.');
+}
+const seen = new Set();
+for (const entry of receipt.files) {
+  if (!entry.path || entry.path.includes('\\') || entry.path.startsWith('/')
+      || entry.path.split('/').some(part => !part || part === '.' || part === '..') || seen.has(entry.path)) {
+    throw new Error('Invalid or duplicate path in the public asset receipt.');
+  }
+  seen.add(entry.path);
+  const bytes = await readFile(join(source, entry.path));
+  if (bytes.length !== entry.size || createHash('sha256').update(bytes).digest('hex') !== entry.sha256) {
+    throw new Error(`Public File Viewer asset differs from its installation receipt: ${entry.path}`);
+  }
+}
 receipt.installedAt = generatedAt;
 receipt.assetManifestSha256 = createHash('sha256').update(await readFile(join(source, 'file-viewer-copy-assets.manifest.json'))).digest('hex');
 await writeFile(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`);
@@ -56,6 +80,9 @@ const preloads = {
   pptx: ['@file-viewer/renderer-presentation', 'pptx.js'],
 };
 await build({
+  // CI invokes this script at the repository root, while npm invokes it in
+  // runtime/. Give esbuild a stable root for module IDs and chunk hashes.
+  absWorkingDir: runtime,
   entryPoints: { runtime: join(runtime, 'src/index.mjs') },
   outdir: source, outExtension: { '.js': '.mjs' },
   bundle: true, format: 'esm', splitting: true, target: 'es2020', minify: true,

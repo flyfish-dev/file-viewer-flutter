@@ -1,7 +1,7 @@
 {
   "name": "file-viewer-flutter-runtime",
-  "version": "0.1.0-dev.2",
-  "sourceDateEpoch": 1793090793,
+  "version": "0.1.0-dev.3",
+  "sourceDateEpoch": 1796698337,
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,9 +10,9 @@
     "check": "tsc --noEmit"
   },
   "dependencies": {
-    "@file-viewer/core": "3.3.0",
-    "@file-viewer/pptx": "3.3.0",
-    "@file-viewer/web-full": "3.3.0"
+    "@file-viewer/core": "3.4.0",
+    "@file-viewer/pptx": "3.4.0",
+    "@file-viewer/web-full": "3.4.0"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-dev.3
+
+- Refresh the offline bundle and upstream notices from File Viewer 3.4.0.
+
 ## 0.1.0-dev.2
 
 - Align the version-locked resource package with the SDK release.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-dev.3
+
+- Align the platform adapter with the File Viewer 3.4.0 offline SDK family.
+
 ## 0.1.0-dev.2
 
 - Align with the File Viewer Flutter 0.1.0-dev.2 package family.

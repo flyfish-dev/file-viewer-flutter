@@ -26,7 +26,7 @@
 
 File Viewer for Flutter 将 [File Viewer](https://github.com/flyfish-dev/file-viewer) 的共享渲染核心接入 Flutter 应用。本仓库维护 Flutter 组件、控制器、应用生命周期、原生 WebView 适配器和离线资源包；文档渲染引擎及浏览器生态集成由主仓库维护。
 
-> **开发预览版：`0.1.0-dev.2`。** 目标平台包括 Android、iOS、Web、Windows、macOS 与 Linux。实际构建和样例验证范围见[兼容性矩阵](docs/qualification.md)，用于生产前请验证自己的设备和业务文件集。
+> **源码及离线 SDK 预览版：`0.1.0-dev.3`。** 目标平台包括 Android、iOS、Web、Windows、macOS 与 Linux。实际构建和样例验证范围见[兼容性矩阵](docs/qualification.md)，用于生产前请验证自己的设备和业务文件集。
 
 ## 核心能力
 
@@ -42,9 +42,12 @@ File Viewer for Flutter 将 [File Viewer](https://github.com/flyfish-dev/file-vi
 
 ### 1. 添加依赖
 
+离线接入可解压 SDK 归档，使用[本地路径依赖](docs/deployment.zh-CN.md)。以下在线方式需要 pub.dev 已发布同版本全套组件。
+
 ```yaml
 dependencies:
-  file_viewer_flutter: 0.1.0-dev.2
+  file_viewer_flutter: 0.1.0-dev.3
+  material_ui: ^1.12.0
 ```
 
 在应用目录安装依赖并配置原生宿主：
@@ -70,7 +73,7 @@ flutter:
 ### 3. 显示预览
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:file_viewer_flutter/file_viewer_flutter.dart';
 
 void main() {
@@ -121,9 +124,9 @@ void main() {
 | Windows | WebView2 | 随包分发固定版本引擎并校验哈希 |
 | Linux | CEF | 随包分发固定版本引擎并启用沙箱 |
 
-macOS 已通过 Apple Silicon 与 Intel 双架构实机验证：6 个文档样例、9 组 PPTX/Excel 视图适配、Worker/WASM 执行和 5 次重开复用，重开无需重复解析。具体环境与复现步骤见[兼容性矩阵](docs/qualification.md)。
+上一版 `0.1.0-dev.2` 的 macOS 已通过 Apple Silicon 与 Intel 双架构实机验证：6 个文档样例、9 组 PPTX/Excel 视图适配、Worker/WASM 执行和 5 次重开复用，重开无需重复解析。具体环境与复现步骤见[兼容性矩阵](docs/qualification.md)。
 
-渲染资源来自不可变的公开 File Viewer `3.3.0` 分发包。base、CAD、drawing、Typst 四个资源包锁定同一版本、一起安装，应用压缩前合计约 **225 MiB**。Windows 和 Linux 原生引擎会增加安装体积。客户应用仅需 Flutter 工具链，Node.js 只用于维护者构建。
+渲染资源来自不可变的公开 File Viewer `3.4.0` 分发包。base、CAD、drawing、Typst 四个资源包锁定同一版本、一起安装，应用压缩前合计约 **217 MiB**。Windows 和 Linux 原生引擎会增加安装体积。客户应用仅需 Flutter 工具链，Node.js 只用于维护者构建。
 
 构建机需要固定版本的桌面引擎归档或已填充的缓存。设置 `FILE_VIEWER_OFFLINE_BUILD=1` 后，桌面构建会在缺少缓存时直接失败，运行时不会下载引擎。远程文件、文档嵌入的外部资源、系统 WebView 与编解码器仍可能影响具体文档。
 

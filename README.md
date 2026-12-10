@@ -26,7 +26,7 @@
 
 File Viewer for Flutter brings the [File Viewer](https://github.com/flyfish-dev/file-viewer) rendering core to Flutter applications. This repository maintains the Flutter widget, controllers, application lifecycle, native WebView adapters and packaged offline resources. The main repository maintains the shared rendering engines and browser integrations.
 
-> **Development preview — `0.1.0-dev.2`.** The delivery targets are Android, iOS, Web, Windows, macOS and Linux. Build and fixture evidence is recorded in the [qualification matrix](docs/qualification.md); production adoption requires validation against your devices and document corpus.
+> **Source / downloadable SDK preview — `0.1.0-dev.3`.** The delivery targets are Android, iOS, Web, Windows, macOS and Linux. Build and fixture evidence is recorded in the [qualification matrix](docs/qualification.md); production adoption requires validation against your devices and document corpus.
 
 ## Why File Viewer for Flutter
 
@@ -42,9 +42,12 @@ Requires Flutter **3.47+** and Dart **3.13+**. The pinned development toolchain 
 
 ### 1. Add the package
 
+For an offline SDK release, extract the SDK archive and use a [local path dependency](docs/deployment.md). The hosted example below requires the matching package family on pub.dev.
+
 ```yaml
 dependencies:
-  file_viewer_flutter: 0.1.0-dev.2
+  file_viewer_flutter: 0.1.0-dev.3
+  material_ui: ^1.12.0
 ```
 
 From your application directory, install dependencies and configure the native host:
@@ -70,7 +73,7 @@ flutter:
 ### 3. Display it
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:file_viewer_flutter/file_viewer_flutter.dart';
 
 void main() {
@@ -123,9 +126,9 @@ Backgrounding pauses audio/video. The WebView and operating system may suspend o
 | Windows | WebView2 | Checksum-locked Fixed Version runtime |
 | Linux | CEF | Checksum-locked runtime with sandbox enabled |
 
-macOS is validated on physical Apple Silicon and Intel devices: six document fixtures, nine PPTX/Excel viewport checks, Worker/WASM execution and five session reattachments without parsing again. Exact environments and reproducible checks are recorded in the [qualification matrix](docs/qualification.md).
+The previous `0.1.0-dev.2` macOS package was validated on physical Apple Silicon and Intel devices: six document fixtures, nine PPTX/Excel viewport checks, Worker/WASM execution and five session reattachments without parsing again. Exact environments and reproducible checks are recorded in the [qualification matrix](docs/qualification.md).
 
-All rendering resources come from the immutable public File Viewer `3.3.0` distribution. Four version-locked asset packages—base, CAD, drawing and Typst—are installed together, totaling approximately **225 MiB before application compression**. Bundled Windows and Linux engines add to the installed size. Customer applications need Flutter tooling; Node.js is only required for maintainer builds.
+All rendering resources come from the immutable public File Viewer `3.4.0` distribution. Four version-locked asset packages—base, CAD, drawing and Typst—are installed together, totaling approximately **217 MiB before application compression**. Bundled Windows and Linux engines add to the installed size. Customer applications need Flutter tooling; Node.js is only required for maintainer builds.
 
 Build machines need the locked desktop archives or a populated archive cache. Set `FILE_VIEWER_OFFLINE_BUILD=1` to fail a desktop build when its cache is missing. Runtime use does not download native engines. Remote documents, embedded external resources, codecs and system WebView versions can still affect individual files.
 
