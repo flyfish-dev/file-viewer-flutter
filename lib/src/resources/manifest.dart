@@ -3,14 +3,9 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import '../models.dart';
+import 'asset_packages.dart';
 
-/// Generated offline resource packages keyed by runtime asset-pack identifier.
-const viewerAssetPackages = <String, String>{
-  'base': 'file_viewer_flutter_assets',
-  'cad': 'file_viewer_flutter_assets_cad',
-  'drawing': 'file_viewer_flutter_assets_drawing',
-  'typst': 'file_viewer_flutter_assets_typst',
-};
+export 'asset_packages.dart' show viewerAssetPackages;
 
 /// Size, media type and digest of one packaged runtime resource.
 class ViewerAssetEntry {

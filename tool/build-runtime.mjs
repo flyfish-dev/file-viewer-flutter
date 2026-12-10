@@ -9,8 +9,16 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const runtime = join(root, 'runtime');
 const require = createRequire(join(runtime, 'package.json'));
 const { build } = await import(require.resolve('esbuild'));
-const source = join(root, '.build/runtime');
 const runtimeMetadata = JSON.parse(await readFile(join(runtime, 'package.json'), 'utf8'));
+const office = process.argv[2] === '--profile=office-media';
+if (process.argv.length !== (office ? 3 : 2)) throw new Error('Expected no arguments or --profile=office-media.');
+const packRoot = office ? join(root, '.build/profiles/office-media/packages') : join(root, 'packages');
+const source = join(root, office ? '.build/profiles/office-media/runtime' : '.build/runtime');
+// These are stable renderer IDs in the pinned upstream installer's dependency
+// graph. The installer, not a directory-name heuristic, resolves their workers,
+// fonts, WASM, licenses and all shared files into a fresh build directory.
+const officeGroups = ['archive', 'office-word-openxml', 'office-presentation',
+  'office-presentation-binary', 'spreadsheet-openxml'];
 const version = runtimeMetadata.version;
 const generatedAt = new Date(Number(process.env.SOURCE_DATE_EPOCH ?? runtimeMetadata.sourceDateEpoch) * 1000).toISOString();
 async function createPackageDoc(path, content) {
@@ -27,7 +35,8 @@ if (upstreamVersion !== runtimeMetadata.dependencies['@file-viewer/web-full']
 await rm(source, { recursive: true, force: true });
 await mkdir(source, { recursive: true });
 const copy = spawnSync(process.execPath,
-  [join(dirname(upstreamPackage), upstreamMetadata.bin['file-viewer-copy-assets']), source, '--no-clean', '--json'],
+  [join(dirname(upstreamPackage), upstreamMetadata.bin['file-viewer-copy-assets']), source, '--no-clean', '--json',
+    ...(office ? ['--renderers', officeGroups.join(',')] : [])],
   { cwd: runtime, encoding: 'utf8' });
 if (copy.status !== 0) throw new Error(copy.stderr || copy.stdout);
 // The public copy CLI emits a wall-clock timestamp. Keep build receipts while
@@ -46,6 +55,9 @@ const receipt = JSON.parse(await readFile(receiptPath, 'utf8'));
 // independent upstream source. Check the original installer's receipt before
 // making them, so a partial Web/Worker/WASM copy cannot become a valid shard.
 const installation = JSON.parse(await readFile(join(source, 'file-viewer-copy-assets.manifest.json'), 'utf8'));
+if (office && JSON.stringify([...receipt.copyGroups].sort()) !== JSON.stringify([...officeGroups].sort())) {
+  throw new Error('Installer selected unexpected renderer asset groups.');
+}
 if (receipt.packageVersion !== upstreamVersion || installation.packageVersion !== upstreamVersion
     || installation.validation?.valid !== true || installation.validation?.missingRequired?.length !== 0
     || !Array.isArray(receipt.files) || !receipt.files.length) {
@@ -79,7 +91,7 @@ const preloads = {
   xlsx: ['@file-viewer/renderer-spreadsheet', 'spreadsheet.js'],
   pptx: ['@file-viewer/renderer-presentation', 'pptx.js'],
 };
-await build({
+const result = await build({
   // CI invokes this script at the repository root, while npm invokes it in
   // runtime/. Give esbuild a stable root for module IDs and chunk hashes.
   absWorkingDir: runtime,
@@ -89,7 +101,19 @@ await build({
   chunkNames: 'chunks/[name]-[hash]', assetNames: 'media/[name]-[hash]',
   loader: { '.wasm': 'file', '.woff2': 'file', '.woff': 'file', '.ttf': 'file' },
   legalComments: 'linked', metafile: true,
+  define: { __FV_OFFICE_MEDIA__: String(office) },
   plugins: [{ name: 'pinned-renderer-preloads', setup(builder) {
+    if (office) {
+      builder.onResolve({ filter: /^@file-viewer\/web-full$/ },
+        () => ({ path: join(runtime, 'src/office-media.mjs') }));
+      builder.onResolve({ filter: /^file-viewer-preload:pdf$/ },
+        () => ({ path: 'pdf', namespace: 'not-in-profile' }));
+      builder.onLoad({ filter: /^pdf$/, namespace: 'not-in-profile' },
+        () => ({ contents: 'export {};', loader: 'js' }));
+      // Import only URL defaults, never preset-all's registration side effects.
+      builder.onResolve({ filter: /^file-viewer-profile:asset-options$/ },
+        () => ({ path: join(dirname(require.resolve('@file-viewer/preset-all')), 'fullAssets.js') }));
+    }
     builder.onResolve({ filter: /^file-viewer-preload:/ }, args => {
       const entry = preloads[args.path.slice('file-viewer-preload:'.length)];
       if (!entry) throw new Error(`Unknown preloader: ${args.path}`);
@@ -97,11 +121,37 @@ await build({
     });
   } }],
 });
+if (office) {
+  const rendererNames = new Set(['archive', 'media', 'presentation', 'ppt',
+    'pptx', 'spreadsheet', 'text', 'word']);
+  const inputPaths = Object.keys(result.metafile.inputs).sort();
+  for (const path of inputPaths) {
+    const name = path.match(/node_modules\/@file-viewer\/renderer-([^/]+)\//)?.[1];
+    if ((name && !rendererNames.has(name)) || path.includes('/@file-viewer/web-full/')) {
+      throw new Error('Unselected renderer leaked into the Office graph: ' + path);
+    }
+  }
+  // esbuild does not follow Worker(new URL(..., import.meta.url)). Preserve
+  // that pinned worker's relative path, bundled JS imports, and adjacent WASM.
+  const media = dirname(require.resolve('@file-viewer/renderer-media'));
+  const worker = await build({ absWorkingDir: runtime, entryPoints: [join(media, 'mp4v.worker.js')],
+    outfile: join(source, 'chunks/mp4v.worker.js'), format: 'esm', target: 'es2020',
+    bundle: true, minify: true, legalComments: 'linked', metafile: true });
+  for (const name of ['mp4v-decoder.wasm', 'AOSP-NOTICE.txt', 'EMSCRIPTEN-LICENSE.txt', 'TOOLCHAIN_THIRD_PARTY_LICENSES.json']) {
+    await cp(join(media, 'vendor/mp4v', name), join(source, 'chunks', name));
+  }
+  await writeFile(join(dirname(source), 'js-dependency-graph.json'), JSON.stringify({
+    profile: 'office-media', runtimeInputs: inputPaths, mediaWorkerInputs: Object.keys(worker.metafile.inputs).sort(),
+    chunks: [...Object.keys(result.metafile.outputs), ...Object.keys(worker.metafile.outputs)]
+      .map(path => relative(source, resolve(runtime, path))).sort(),
+    rendererAssetGroups: [...officeGroups].sort(),
+  }, null, 2) + '\n');
+}
 for (const file of ['index.html', 'loader.mjs', 'shell.css', 'probe-worker.mjs']) await cp(join(runtime, 'src', file), join(source, file));
 // Tiny WASM module exporting answer() -> 42; used only by explicit diagnostics.
 await writeFile(join(source, 'probe.wasm'), Buffer.from('0061736d010000000105016000017f03020100070a0106616e7377657200000a06010400412a0b', 'hex'));
 
-const packs = {
+const packs = office ? { base: 'file_viewer_flutter_assets' } : {
   base: 'file_viewer_flutter_assets',
   cad: 'file_viewer_flutter_assets_cad',
   drawing: 'file_viewer_flutter_assets_drawing',
@@ -110,8 +160,8 @@ const packs = {
 const files = new Map(Object.keys(packs).map(key => [key, []]));
 const assetDirectories = new Map(Object.keys(packs).map(key => [key, new Set(['assets/'])]));
 for (const name of Object.values(packs)) {
-  await rm(join(root, 'packages', name, 'assets'), { recursive: true, force: true });
-  await mkdir(join(root, 'packages', name, 'assets'), { recursive: true });
+  await rm(join(packRoot, name, 'assets'), { recursive: true, force: true });
+  await mkdir(join(packRoot, name, 'assets'), { recursive: true });
 }
 async function walk(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -120,7 +170,8 @@ async function walk(directory) {
     if (!entry.isFile()) throw new Error(`Non-regular runtime resource: ${path}`);
     const logical = relative(source, path).replaceAll('\\', '/');
     const pack = logical.startsWith('wasm/cad/') ? 'cad' : logical.startsWith('vendor/drawio/') ? 'drawing' : logical.startsWith('wasm/typst/') ? 'typst' : 'base';
-    const destination = join(root, 'packages', packs[pack], 'assets', logical);
+    if (!packs[pack]) throw new Error('Unselected resource reached this build: ' + logical);
+    const destination = join(packRoot, packs[pack], 'assets', logical);
     await mkdir(dirname(destination), { recursive: true });
     await cp(path, destination);
     assetDirectories.get(pack).add(`assets/${dirname(logical) === '.' ? '' : `${dirname(logical)}/`}`);
@@ -140,7 +191,7 @@ function contentType(path) {
 }
 await walk(source);
 for (const [key, name] of Object.entries(packs)) {
-  const directory = join(root, 'packages', name);
+  const directory = join(packRoot, name);
   const entries = files.get(key).sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
   const total = entries.reduce((sum, file) => sum + file.size, 0);
   if (total >= 200 * 1024 * 1024) throw new Error(`${name} exceeds its uncompressed resource budget.`);
