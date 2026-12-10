@@ -35,6 +35,15 @@ jobs:
       - run: python3 tool/bundle-sdk.py && python3 tool/bundle-sdk.py --profile office-media
       - run: python3 tool/test_profile_apk_integrity.py && bash tool/benchmark-android-profiles.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        with:
+          name: qualified-profile-sdks
+          path: .release/file_viewer_flutter-*-sdk.tar.gz*
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: ${{ always() && hashFiles('.release/android-profile-sizes.json') != '' }}
         with:
           name: arm64-viewer-size-report

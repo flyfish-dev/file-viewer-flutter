@@ -26,7 +26,7 @@
 
 File Viewer for Flutter brings the [File Viewer](https://github.com/flyfish-dev/file-viewer) rendering core to Flutter applications. This repository maintains the Flutter widget, controllers, application lifecycle, native WebView adapters and packaged offline resources. The main repository maintains the shared rendering engines and browser integrations.
 
-> **Source / downloadable SDK preview — `0.1.0-dev.3`.** The delivery targets are Android, iOS, Web, Windows, macOS and Linux. Build and fixture evidence is recorded in the [qualification matrix](docs/qualification.md); production adoption requires validation against your devices and document corpus.
+> **Source / downloadable SDK preview — `0.1.0-dev.4`.** The delivery targets are Android, iOS, Web, Windows, macOS and Linux. Build and fixture evidence is recorded in the [qualification matrix](docs/qualification.md); production adoption requires validation against your devices and document corpus.
 
 ## Why File Viewer for Flutter
 
@@ -49,7 +49,7 @@ For an offline SDK release, extract the SDK archive and use a [local path depend
 
 ```yaml
 dependencies:
-  file_viewer_flutter: 0.1.0-dev.3
+  file_viewer_flutter: 0.1.0-dev.4
   material_ui: ^1.12.0
 ```
 

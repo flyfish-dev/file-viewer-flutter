@@ -2,7 +2,9 @@
 
 This is a development preview. A platform metadata entry is not a support guarantee. Raw measurements and customer-free screenshots remain in `.release/` and CI artifacts; this file records only reproducible scope.
 
-### Spreadsheet width qualification
+#For the dev.4 Office and media profile, see [offline build profiles](build-profiles.md). Compatibility is scoped to the exact release artifacts and platforms listed with the download; the dev.3 engine receipt below is historical.
+
+## Spreadsheet width qualification
 
 The original two-column `sample.xlsx` does not specify column widths. In a
 280 CSS-pixel viewport, the 3.3.0 engine fitted it at 88%, while 3.4.0 kept

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-dev.4
+
+- Align this adapter with the SDK release; no platform behavior changes.
+
 ## 0.1.0-dev.3
 
 - Align the platform adapter with the File Viewer 3.4.0 offline SDK family.
