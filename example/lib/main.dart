@@ -1,5 +1,5 @@
 import 'package:file_viewer_flutter/file_viewer_flutter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 void main() => runApp(const FileViewerHost(child: FileViewerExampleApp()));

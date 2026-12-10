@@ -4,7 +4,7 @@
 
 ## 分发内容与体积
 
-`file_viewer_flutter` 锁定安装 base、CAD、drawing、Typst 四个资源包，以及 Linux 与 macOS 自有适配包。当前资源约为 225 MiB，属于应用压缩之前的资源量；它不是所有平台最终安装包大小。
+`file_viewer_flutter` 锁定安装 base、CAD、drawing、Typst 四个资源包，以及 Linux 与 macOS 自有适配包。当前资源约为 217 MiB，属于应用压缩之前的资源量；它不是所有平台最终安装包大小。
 
 客户不需要安装 npm 包或执行 JavaScript copy-assets。不要删除资源目录、拆散版本匹配关系，也不要在生产环境用公网 CDN 补齐缺失的离线资源。体积评估应以自己的目标平台 release 构建为准。
 
@@ -36,7 +36,7 @@ Android、iOS、macOS 使用系统提供的 WebView，系统引擎与字体、�
 
 ## 升级与生产验收
 
-当前版本为 `0.1.0-dev.2` 开发预览。一起升级整个包族，保留锁文件，重新运行宿主配置差异预览，并在目标设备回归文件首屏、搜索缩放、路由重开、后台恢复与内存压力。
+本源码版本为 `0.1.0-dev.3` 开发预览。一起升级整个包族，保留锁文件，重新运行宿主配置差异预览，并在目标设备回归文件首屏、搜索缩放、路由重开、后台恢复与内存压力。
 
 稳定版仍需要实体 iOS、更多设备/系统与代表性文件集、生命周期和性能预算等验收。最新范围见[兼容性矩阵](https://github.com/flyfish-dev/file-viewer-flutter/blob/main/docs/qualification.md)。
 

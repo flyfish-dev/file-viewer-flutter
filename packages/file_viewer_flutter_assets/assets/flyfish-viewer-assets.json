@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-27T08:46:33.000Z",
+  "generatedAt": "2026-12-08T02:52:17.000Z",
   "packageName": "file-viewer-copy-assets",
-  "packageVersion": "3.3.0",
+  "packageVersion": "3.4.0",
   "rendererAssetManifests": [
     {
       "rendererId": "chm",
@@ -39,6 +39,42 @@
           "packagePath": "@file-viewer/renderer-chm/wasm/chm_wasm_bg.wasm",
           "optionPath": "chm.wasmUrl",
           "description": "Rust WebAssembly engine for bounded ITSF/ITSP parsing and LZX decompression."
+        },
+        {
+          "id": "chm-wasm-LICENSE",
+          "rendererId": "chm",
+          "kind": "file",
+          "target": "public",
+          "required": true,
+          "defaultPath": "vendor/chm/LICENSE",
+          "description": "Complete original CHM runtime licenses and notices."
+        },
+        {
+          "id": "chm-wasm-RUST_NOTICE.md",
+          "rendererId": "chm",
+          "kind": "file",
+          "target": "public",
+          "required": true,
+          "defaultPath": "vendor/chm/RUST_NOTICE.md",
+          "description": "Complete original CHM runtime licenses and notices."
+        },
+        {
+          "id": "chm-wasm-RUST_THIRD_PARTY_LICENSES.md",
+          "rendererId": "chm",
+          "kind": "file",
+          "target": "public",
+          "required": true,
+          "defaultPath": "vendor/chm/RUST_THIRD_PARTY_LICENSES.md",
+          "description": "Complete original CHM runtime licenses and notices."
+        },
+        {
+          "id": "chm-wasm-THIRD_PARTY_NOTICES.md",
+          "rendererId": "chm",
+          "kind": "file",
+          "target": "public",
+          "required": true,
+          "defaultPath": "vendor/chm/THIRD_PARTY_NOTICES.md",
+          "description": "Complete original CHM runtime licenses and notices."
         }
       ]
     },
@@ -218,6 +254,15 @@
           "defaultPath": "vendor/libarchive/libarchive.wasm",
           "optionPath": "archive.wasmUrl",
           "description": "libarchive.js WebAssembly module expected next to the public worker."
+        },
+        {
+          "id": "libarchive-wasm-THIRD_PARTY_NOTICES.txt",
+          "rendererId": "archive",
+          "kind": "file",
+          "target": "public",
+          "required": true,
+          "defaultPath": "vendor/libarchive/licenses/THIRD_PARTY_NOTICES.txt",
+          "description": "Complete original wrapper and conservative native library source-profile notices; not a post-link or source-availability approval."
         }
       ]
     },
@@ -230,7 +275,7 @@
           "kind": "wasm-directory",
           "target": "public",
           "required": true,
-          "defaultPath": "wasm/cad/0.8.3/",
+          "defaultPath": "wasm/cad/0.8.4/",
           "optionPath": "cad.wasmPath",
           "description": "@flyfish-dev/cad-viewer WebAssembly directory for DWG/DXF helpers."
         },
@@ -240,7 +285,7 @@
           "kind": "worker",
           "target": "public",
           "required": true,
-          "defaultPath": "wasm/cad/0.8.3/dwg-worker.js",
+          "defaultPath": "wasm/cad/0.8.4/dwg-worker.js",
           "optionPath": "cad.workerUrl",
           "description": "DWG worker entry used by @flyfish-dev/cad-viewer."
         },
@@ -250,7 +295,7 @@
           "kind": "wasm",
           "target": "public",
           "required": true,
-          "defaultPath": "wasm/cad/0.8.3/dwfv-render.wasm",
+          "defaultPath": "wasm/cad/0.8.4/dwfv-render.wasm",
           "optionPath": "cad.dwfWasmUrl",
           "description": "DWF/DWFx/XPS raster WebAssembly module used by @flyfish-dev/cad-viewer."
         },
@@ -260,7 +305,7 @@
           "kind": "script",
           "target": "public",
           "required": true,
-          "defaultPath": "wasm/cad/0.8.3/libredwg-web.js",
+          "defaultPath": "wasm/cad/0.8.4/libredwg-web.js",
           "description": "LibreDWG JavaScript runtime loaded by the CAD DWG worker for offline parsing."
         },
         {
@@ -269,7 +314,7 @@
           "kind": "wasm",
           "target": "public",
           "required": true,
-          "defaultPath": "wasm/cad/0.8.3/libredwg-web.wasm",
+          "defaultPath": "wasm/cad/0.8.4/libredwg-web.wasm",
           "description": "LibreDWG WebAssembly runtime loaded by the CAD DWG worker for offline parsing."
         },
         {
@@ -278,7 +323,7 @@
           "kind": "license",
           "target": "public",
           "required": true,
-          "defaultPath": "wasm/cad/0.8.3/LICENSE",
+          "defaultPath": "wasm/cad/0.8.4/LICENSE",
           "description": "The installed CAD runtime redistribution license."
         },
         {
@@ -287,7 +332,7 @@
           "kind": "license",
           "target": "public",
           "required": true,
-          "defaultPath": "wasm/cad/0.8.3/NOTICE",
+          "defaultPath": "wasm/cad/0.8.4/NOTICE",
           "description": "The installed CAD runtime third-party attribution notice."
         },
         {
@@ -407,9 +452,9 @@
           "kind": "script",
           "target": "public",
           "required": true,
-          "defaultPath": "vendor/ppt/index.mjs",
+          "defaultPath": "vendor/ppt/dist/pptjs.mjs",
           "optionPath": "presentation.pptModuleUrl",
-          "description": "Official @file-viewer/ppt 0.3 browser entry for PowerPoint 97–2003 preview."
+          "description": "Self-hosted TypeScript PPT standalone module for PowerPoint 97–2003 preview."
         },
         {
           "id": "ppt-worker",
@@ -417,38 +462,18 @@
           "kind": "worker",
           "target": "public",
           "required": true,
-          "defaultPath": "vendor/ppt/worker.mjs",
+          "defaultPath": "vendor/ppt/dist/pptjs.worker.js",
           "optionPath": "presentation.pptWorkerUrl",
-          "description": "Official @file-viewer/ppt 0.3 module Worker."
+          "description": "TypeScript PPT parsing Worker; layout and Canvas rendering use the main thread."
         },
         {
-          "id": "ppt-frame-cache",
+          "id": "ppt-runtime-dist",
           "rendererId": "office-presentation-binary",
-          "kind": "script",
+          "kind": "directory",
           "target": "public",
           "required": true,
-          "defaultPath": "vendor/ppt/frame-cache.mjs",
-          "description": "Bounded IndexedDB frame cache imported by the binary-PPT Worker."
-        },
-        {
-          "id": "ppt-wasm",
-          "rendererId": "office-presentation-binary",
-          "kind": "wasm",
-          "target": "public",
-          "required": true,
-          "defaultPath": "vendor/ppt/ppt-native.wasm",
-          "optionPath": "presentation.pptWasmUrl",
-          "description": "Official @file-viewer/ppt 0.3 native WebAssembly parser and renderer."
-        },
-        {
-          "id": "ppt-cjk-font",
-          "rendererId": "office-presentation-binary",
-          "kind": "font",
-          "target": "public",
-          "required": true,
-          "defaultPath": "vendor/ppt/ppt-font-cjk.otf",
-          "optionPath": "presentation.pptFontUrl",
-          "description": "CJK font pack verified and loaded by the binary-PPT runtime."
+          "defaultPath": "vendor/ppt/dist",
+          "description": "Unmodified compiled JavaScript and declarations from the installed PPT package."
         },
         {
           "id": "ppt-runtime-manifest",
@@ -456,7 +481,7 @@
           "kind": "metadata",
           "target": "public",
           "required": true,
-          "defaultPath": "vendor/ppt/manifest.json",
+          "defaultPath": "vendor/ppt/dist/manifest.json",
           "description": "Integrity and edition metadata for the official binary-PPT runtime."
         },
         {
@@ -467,6 +492,15 @@
           "required": true,
           "defaultPath": "vendor/ppt/package.json",
           "description": "Package identity metadata for the official binary-PPT runtime."
+        },
+        {
+          "id": "ppt-runtime-readme",
+          "rendererId": "office-presentation-binary",
+          "kind": "metadata",
+          "target": "public",
+          "required": true,
+          "defaultPath": "vendor/ppt/README.md",
+          "description": "Usage and supported-format limits shipped with the PPT runtime."
         },
         {
           "id": "ppt-runtime-license",
@@ -483,7 +517,7 @@
           "kind": "license",
           "target": "public",
           "required": true,
-          "defaultPath": "vendor/ppt/NOTICE",
+          "defaultPath": "vendor/ppt/NOTICE.md",
           "description": "Notices shipped by the independently versioned @file-viewer/ppt package."
         }
       ]
@@ -500,6 +534,15 @@
           "defaultPath": "vendor/pptx/pptx.worker.js",
           "optionPath": "presentation.workerUrl",
           "description": "Optional @file-viewer/pptx worker for stable PPTX parsing in IIFE, CDN, and offline deployments."
+        },
+        {
+          "id": "pptx-worker-licenses",
+          "rendererId": "office-presentation",
+          "kind": "directory",
+          "target": "public",
+          "required": false,
+          "defaultPath": "vendor/pptx/licenses/",
+          "description": "Complete original third-party licenses distributed with this runtime."
         }
       ]
     },
@@ -1432,6 +1475,46 @@
         "description": "Rust WebAssembly engine for bounded ITSF/ITSP parsing and LZX decompression."
       },
       {
+        "id": "chm-wasm-LICENSE",
+        "rendererId": "chm",
+        "kind": "file",
+        "target": "public",
+        "required": true,
+        "relativePath": "vendor/chm/LICENSE",
+        "exists": true,
+        "description": "Complete original CHM runtime licenses and notices."
+      },
+      {
+        "id": "chm-wasm-RUST_NOTICE.md",
+        "rendererId": "chm",
+        "kind": "file",
+        "target": "public",
+        "required": true,
+        "relativePath": "vendor/chm/RUST_NOTICE.md",
+        "exists": true,
+        "description": "Complete original CHM runtime licenses and notices."
+      },
+      {
+        "id": "chm-wasm-RUST_THIRD_PARTY_LICENSES.md",
+        "rendererId": "chm",
+        "kind": "file",
+        "target": "public",
+        "required": true,
+        "relativePath": "vendor/chm/RUST_THIRD_PARTY_LICENSES.md",
+        "exists": true,
+        "description": "Complete original CHM runtime licenses and notices."
+      },
+      {
+        "id": "chm-wasm-THIRD_PARTY_NOTICES.md",
+        "rendererId": "chm",
+        "kind": "file",
+        "target": "public",
+        "required": true,
+        "relativePath": "vendor/chm/THIRD_PARTY_NOTICES.md",
+        "exists": true,
+        "description": "Complete original CHM runtime licenses and notices."
+      },
+      {
         "id": "model-occt-worker",
         "rendererId": "model",
         "kind": "worker",
@@ -1592,12 +1675,22 @@
         "description": "libarchive.js WebAssembly module expected next to the public worker."
       },
       {
+        "id": "libarchive-wasm-THIRD_PARTY_NOTICES.txt",
+        "rendererId": "archive",
+        "kind": "file",
+        "target": "public",
+        "required": true,
+        "relativePath": "vendor/libarchive/licenses/THIRD_PARTY_NOTICES.txt",
+        "exists": true,
+        "description": "Complete original wrapper and conservative native library source-profile notices; not a post-link or source-availability approval."
+      },
+      {
         "id": "cad-wasm-directory",
         "rendererId": "cad",
         "kind": "wasm-directory",
         "target": "public",
         "required": true,
-        "relativePath": "wasm/cad/0.8.3/",
+        "relativePath": "wasm/cad/0.8.4/",
         "exists": true,
         "description": "@flyfish-dev/cad-viewer WebAssembly directory for DWG/DXF helpers."
       },
@@ -1607,7 +1700,7 @@
         "kind": "worker",
         "target": "public",
         "required": true,
-        "relativePath": "wasm/cad/0.8.3/dwg-worker.js",
+        "relativePath": "wasm/cad/0.8.4/dwg-worker.js",
         "exists": true,
         "description": "DWG worker entry used by @flyfish-dev/cad-viewer."
       },
@@ -1617,7 +1710,7 @@
         "kind": "wasm",
         "target": "public",
         "required": true,
-        "relativePath": "wasm/cad/0.8.3/dwfv-render.wasm",
+        "relativePath": "wasm/cad/0.8.4/dwfv-render.wasm",
         "exists": true,
         "description": "DWF/DWFx/XPS raster WebAssembly module used by @flyfish-dev/cad-viewer."
       },
@@ -1627,7 +1720,7 @@
         "kind": "script",
         "target": "public",
         "required": true,
-        "relativePath": "wasm/cad/0.8.3/libredwg-web.js",
+        "relativePath": "wasm/cad/0.8.4/libredwg-web.js",
         "exists": true,
         "description": "LibreDWG JavaScript runtime loaded by the CAD DWG worker for offline parsing."
       },
@@ -1637,7 +1730,7 @@
         "kind": "wasm",
         "target": "public",
         "required": true,
-        "relativePath": "wasm/cad/0.8.3/libredwg-web.wasm",
+        "relativePath": "wasm/cad/0.8.4/libredwg-web.wasm",
         "exists": true,
         "description": "LibreDWG WebAssembly runtime loaded by the CAD DWG worker for offline parsing."
       },
@@ -1647,7 +1740,7 @@
         "kind": "license",
         "target": "public",
         "required": true,
-        "relativePath": "wasm/cad/0.8.3/LICENSE",
+        "relativePath": "wasm/cad/0.8.4/LICENSE",
         "exists": true,
         "description": "The installed CAD runtime redistribution license."
       },
@@ -1657,7 +1750,7 @@
         "kind": "license",
         "target": "public",
         "required": true,
-        "relativePath": "wasm/cad/0.8.3/NOTICE",
+        "relativePath": "wasm/cad/0.8.4/NOTICE",
         "exists": true,
         "description": "The installed CAD runtime third-party attribution notice."
       },
@@ -1777,9 +1870,9 @@
         "kind": "script",
         "target": "public",
         "required": true,
-        "relativePath": "vendor/ppt/index.mjs",
+        "relativePath": "vendor/ppt/dist/pptjs.mjs",
         "exists": true,
-        "description": "Official @file-viewer/ppt 0.3 browser entry for PowerPoint 97–2003 preview."
+        "description": "Self-hosted TypeScript PPT standalone module for PowerPoint 97–2003 preview."
       },
       {
         "id": "ppt-worker",
@@ -1787,39 +1880,19 @@
         "kind": "worker",
         "target": "public",
         "required": true,
-        "relativePath": "vendor/ppt/worker.mjs",
+        "relativePath": "vendor/ppt/dist/pptjs.worker.js",
         "exists": true,
-        "description": "Official @file-viewer/ppt 0.3 module Worker."
+        "description": "TypeScript PPT parsing Worker; layout and Canvas rendering use the main thread."
       },
       {
-        "id": "ppt-frame-cache",
+        "id": "ppt-runtime-dist",
         "rendererId": "office-presentation-binary",
-        "kind": "script",
+        "kind": "directory",
         "target": "public",
         "required": true,
-        "relativePath": "vendor/ppt/frame-cache.mjs",
+        "relativePath": "vendor/ppt/dist",
         "exists": true,
-        "description": "Bounded IndexedDB frame cache imported by the binary-PPT Worker."
-      },
-      {
-        "id": "ppt-wasm",
-        "rendererId": "office-presentation-binary",
-        "kind": "wasm",
-        "target": "public",
-        "required": true,
-        "relativePath": "vendor/ppt/ppt-native.wasm",
-        "exists": true,
-        "description": "Official @file-viewer/ppt 0.3 native WebAssembly parser and renderer."
-      },
-      {
-        "id": "ppt-cjk-font",
-        "rendererId": "office-presentation-binary",
-        "kind": "font",
-        "target": "public",
-        "required": true,
-        "relativePath": "vendor/ppt/ppt-font-cjk.otf",
-        "exists": true,
-        "description": "CJK font pack verified and loaded by the binary-PPT runtime."
+        "description": "Unmodified compiled JavaScript and declarations from the installed PPT package."
       },
       {
         "id": "ppt-runtime-manifest",
@@ -1827,7 +1900,7 @@
         "kind": "metadata",
         "target": "public",
         "required": true,
-        "relativePath": "vendor/ppt/manifest.json",
+        "relativePath": "vendor/ppt/dist/manifest.json",
         "exists": true,
         "description": "Integrity and edition metadata for the official binary-PPT runtime."
       },
@@ -1840,6 +1913,16 @@
         "relativePath": "vendor/ppt/package.json",
         "exists": true,
         "description": "Package identity metadata for the official binary-PPT runtime."
+      },
+      {
+        "id": "ppt-runtime-readme",
+        "rendererId": "office-presentation-binary",
+        "kind": "metadata",
+        "target": "public",
+        "required": true,
+        "relativePath": "vendor/ppt/README.md",
+        "exists": true,
+        "description": "Usage and supported-format limits shipped with the PPT runtime."
       },
       {
         "id": "ppt-runtime-license",
@@ -1857,7 +1940,7 @@
         "kind": "license",
         "target": "public",
         "required": true,
-        "relativePath": "vendor/ppt/NOTICE",
+        "relativePath": "vendor/ppt/NOTICE.md",
         "exists": true,
         "description": "Notices shipped by the independently versioned @file-viewer/ppt package."
       },
@@ -1870,6 +1953,16 @@
         "relativePath": "vendor/pptx/pptx.worker.js",
         "exists": true,
         "description": "Optional @file-viewer/pptx worker for stable PPTX parsing in IIFE, CDN, and offline deployments."
+      },
+      {
+        "id": "pptx-worker-licenses",
+        "rendererId": "office-presentation",
+        "kind": "directory",
+        "target": "public",
+        "required": false,
+        "relativePath": "vendor/pptx/licenses/",
+        "exists": true,
+        "description": "Complete original third-party licenses distributed with this runtime."
       },
       {
         "id": "spreadsheet-worker",
@@ -2664,6 +2757,6 @@
     ],
     "missingRequired": [],
     "missingOptional": [],
-    "checkedAt": "2026-10-27T08:46:33.000Z"
+    "checkedAt": "2026-12-08T02:52:17.000Z"
   }
 }

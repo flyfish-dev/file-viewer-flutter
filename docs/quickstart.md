@@ -4,7 +4,7 @@ Add file previews to a Flutter screen. `FileViewerHost` owns application-scoped 
 
 ## Before you begin
 
-Use Flutter **3.47 or later** and Dart **3.13 or later**. The published release is `0.1.0-dev.2`, a development preview. See [platform setup](platforms.md) for the measured Android, iOS, Web, Windows, macOS and Linux scope. The pinned qualification toolchain is Flutter 3.47.4 / Dart 3.13.3.
+Use Flutter **3.47 or later** and Dart **3.13 or later**. This source checkout targets `0.1.0-dev.3`, a development preview. See [platform setup](platforms.md) for the measured Android, iOS, Web, Windows, macOS and Linux scope. The pinned qualification toolchain is Flutter 3.47.4 / Dart 3.13.3.
 
 Customer applications need Flutter tooling. They do not need Node.js or a JavaScript source build.
 
@@ -16,7 +16,8 @@ Add the dependency to your application's `pubspec.yaml`:
 dependencies:
   flutter:
     sdk: flutter
-  file_viewer_flutter: 0.1.0-dev.2
+  file_viewer_flutter: 0.1.0-dev.3
+  material_ui: ^1.12.0
 ```
 
 ```sh
@@ -56,7 +57,7 @@ You can also download the repository's [owned PDF fixture](https://raw.githubuse
 Place this complete example in `lib/main.dart`:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:file_viewer_flutter/file_viewer_flutter.dart';
 
 void main() {

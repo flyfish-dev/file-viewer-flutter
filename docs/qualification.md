@@ -2,6 +2,22 @@
 
 This is a development preview. A platform metadata entry is not a support guarantee. Raw measurements and customer-free screenshots remain in `.release/` and CI artifacts; this file records only reproducible scope.
 
+### Spreadsheet width qualification
+
+The original two-column `sample.xlsx` does not specify column widths. In a
+280 CSS-pixel viewport, the 3.3.0 engine fitted it at 88%, while 3.4.0 kept
+it at 100% with no horizontal overflow. These are observed renderer
+differences, not a claim about Excel's default font metrics on other devices.
+
+Keep that original fixture. Run `python3 tool/create-sheet-fit-fixture.py` to
+derive `explicit-width.xlsx` with the same cells and explicit OOXML column
+widths of 40 and 22. At a 280px viewport its unscaled rendered content measured
+502px; automatic fit reduced it to 56% (281.12px after rounding). Integration
+checks both behaviors, wide/narrow/wide resize, manual zoom retention and
+restoration, without reloading either document.
+
+The table below describes previously measured device baselines, not a new native-device run for every engine release. For `0.1.0-dev.3`, the public 3.4.0 asset installation receipt covers 2,924 files. The rebuilt Flutter packs contain 3,219 resources. A local-only Chromium 149 engine run opened TXT, PDF, DOCX, XLSX and PPTX, found fixture text in all five, exercised the PDF, Word and presentation workers and returned 42 from the packaged Worker/WASM probe. No external request or JavaScript error was observed. That engine run is separate from Flutter, simulator and device qualification.
+
 | Target | Initial evidence | Still required for qualification |
 | --- | --- | --- |
 | Web | JS and Dart WASM release builds; Chrome 156 renders all five fixtures with external HTTP blocked; Worker/WASM executes | Retained-session lifecycle and representative mobile browsers |

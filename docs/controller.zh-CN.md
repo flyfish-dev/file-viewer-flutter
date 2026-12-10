@@ -7,7 +7,7 @@
 下面是可直接作为页面使用的完整示例：
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:file_viewer_flutter/file_viewer_flutter.dart';
 
 class ControlledPreview extends StatefulWidget {

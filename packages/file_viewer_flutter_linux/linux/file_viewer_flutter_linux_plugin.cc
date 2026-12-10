@@ -4,6 +4,8 @@
 #include <gtk/gtk.h>
 #include <sys/utsname.h>
 
+#include "platform_messenger.h"
+
 #include <cstring>
 #include <unordered_map>
 #include <webview_plugin.h>
@@ -48,7 +50,7 @@ public:
     texture->width = width;
     texture->height = height;
     const auto size = width * height * 4;
-    delete texture->buffer;
+    delete[] texture->buffer;
     texture->buffer = new uint8_t[size];
     file_viewer_flutter_linux::SwapBufferFromBgraToRgba((void *)texture->buffer, buffer, width, height);
     fl_texture_registrar_mark_texture_frame_available(register_, FL_TEXTURE(texture));
@@ -214,19 +216,9 @@ static void file_viewer_flutter_linux_plugin_handle_method_call(
 {
   const gchar *method = fl_method_call_get_name(method_call);
   WValue *encodeArgs = encode_flvalue_to_wvalue(fl_method_call_get_args(method_call));
-  g_object_ref(method_call);
-  self->m_plugin->HandleMethodCall(method, encodeArgs, [=](int ret, WValue *responseArgs){
-    if (ret > 0){
-      fl_method_call_respond_success(method_call, encode_wavlue_to_flvalue(responseArgs), nullptr);
-    }
-    else if (ret < 0){
-      fl_method_call_respond_error(method_call, "error", "error", encode_wavlue_to_flvalue(responseArgs), nullptr);
-    }
-    else{
-      fl_method_call_respond_not_implemented(method_call, nullptr);
-    }
-    g_object_unref(method_call); 
-  });
+  self->m_plugin->HandleMethodCall(
+      method, encodeArgs, file_viewer_flutter_linux::platformReply(
+                              method_call, encode_wavlue_to_flvalue));
   webview_value_unref(encodeArgs);
 }
 
@@ -275,11 +267,8 @@ void file_viewer_flutter_linux_plugin_register_with_registrar(FlPluginRegistrar 
                                             g_object_ref(plugin),
                                             g_object_unref);
 
-  plugin->m_plugin->setInvokeMethodFunc([=](std::string method, WValue *arguments) {
-    FlValue *args = encode_wavlue_to_flvalue(arguments);
-    fl_method_channel_invoke_method(channel, method.c_str(), args, NULL, NULL, NULL);
-    fl_value_unref(args);
-  });
+  plugin->m_plugin->setInvokeMethodFunc(
+      file_viewer_flutter_linux::platformSender(channel, encode_wavlue_to_flvalue));
 
   plugin->m_plugin->setCreateTextureFunc([=](){
     std::shared_ptr<WebviewTextureRenderer> renderer = std::make_shared<WebviewTextureRenderer>(plugin->m_textureRegister);

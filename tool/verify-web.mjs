@@ -38,6 +38,7 @@ try {
     addEventListener('file-viewer-runtime-ready', () => {
       const create = FileViewerFlutter.create;
       FileViewerFlutter.create = (container, config, callback) => {
+        __viewerEvidence.container = container;
         const session = create(container, config, message => {
           __viewerEvidence.events.push(JSON.parse(message));
           callback(message);
@@ -86,13 +87,62 @@ try {
     await page.screenshot({ path: resolve(output, `${name.toLowerCase()}.png`) });
     documents.push({ name, elapsedMs: Date.now() - started });
   }
+  // Leave the browser wide: the compact layout belongs to the Flutter widget,
+  // not the surrounding window. Tab must reveal even the last toolbar action.
+  const previousStyle = await page.evaluate(() => {
+    const widget = __viewerEvidence.container;
+    const old = widget.style.cssText;
+    widget.style.width = '280px';
+    widget.style.height = '300px';
+    return old;
+  });
+  let compactToolbar;
+  try {
+    const bar = page.locator('.fv-compact-slides > [part~="toolbar"]');
+    await bar.waitFor({ state: 'visible' });
+    const visibleHeight = await page.locator('.fv-presentation-scroll').evaluate(el => el.clientHeight);
+    if (visibleHeight <= 300 * 0.65) {
+      throw new Error(`Compact PPTX toolbar left only ${visibleHeight}px of the 300px widget.`);
+    }
+    const tools = bar.locator('button:enabled, input:enabled');
+    const count = await tools.count();
+    const last = tools.last();
+    const toolbarElement = await bar.elementHandle();
+    // Moving into the Flutter focus tree updates the semantic DOM on a frame.
+    // Wait for that externally visible state, not the keyup event itself.
+    const waitForToolbarExit = () => page.waitForFunction(
+      el => !el.matches(':focus-within'), toolbarElement, { timeout: 3000 },
+    );
+    await tools.first().click();
+    await page.keyboard.press('Shift+Tab');
+    await waitForToolbarExit();
+    await tools.first().click();
+    for (let step = 0; step <= count && !await last.evaluate(el => el.matches(':focus')); step++) {
+      await page.keyboard.press('Tab');
+    }
+    compactToolbar = await last.evaluate(el => {
+      const toolbar = el.closest('[part~="toolbar"]');
+      const item = el.getBoundingClientRect(), area = toolbar.getBoundingClientRect();
+      return { focused: el.matches(':focus'), visible: item.left >= area.left - 1 && item.right <= area.right + 1,
+        width: toolbar.clientWidth, contentWidth: toolbar.scrollWidth, scrollLeft: toolbar.scrollLeft };
+    });
+    compactToolbar.slideViewportHeight = visibleHeight;
+    if (!compactToolbar.focused || !compactToolbar.visible || compactToolbar.scrollLeft <= 0 ||
+        compactToolbar.contentWidth <= compactToolbar.width) {
+      throw new Error(`Compact PPTX toolbar is not keyboard accessible: ${JSON.stringify(compactToolbar)}`);
+    }
+    await page.keyboard.press('Tab');
+    await waitForToolbarExit();
+  } finally {
+    await page.evaluate(css => { __viewerEvidence.container.style.cssText = css; }, previousStyle);
+  }
   const workerProbe = await page.evaluate(async () => {
     const evidence = __viewerEvidence;
     await evidence.sessions.at(-1).dispatch({ protocolVersion: 1, id: 1000000000, method: 'probeRuntime' });
     return evidence.events.find(event => event.id === 1000000000);
   });
   if (!workerProbe?.ok || workerProbe.result?.wasmResult !== 42) throw new Error('Worker/WASM probe failed.');
-  const evidence = { browser: browser.version(), external, errors, requests, accessibilityTree, documents, workerProbe };
+  const evidence = { browser: browser.version(), external, errors, requests, accessibilityTree, documents, workerProbe, compactToolbar };
   await writeFile(resolve(output, 'CURRENT.json'), `${JSON.stringify(evidence, null, 2)}\n`);
   console.log(JSON.stringify({ browser: evidence.browser, external, errors, documents }, null, 2));
   if (external.length || errors.length) throw new Error('Offline browser verification found external requests or JavaScript errors.');

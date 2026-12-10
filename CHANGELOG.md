@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-dev.3
+
+- Upgrade the bundled offline engine to the public File Viewer 3.4.0 release.
+  Install the matching base, CAD, drawing and Typst assets as one package family.
+- Preserve room for slides in small Flutter widgets with a horizontally
+  scrollable, keyboard-accessible toolbar. Correct Linux CEF frame deallocation.
 
 ## 0.1.0-dev.2
 

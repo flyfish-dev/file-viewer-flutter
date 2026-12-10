@@ -7,6 +7,16 @@ def once(text, old, new):
     return text.replace(old, new, 1)
 
 def harden(name, text):
+    if name == 'linux/webview_cef_plugin.cc':
+        text = patch_platform_channel(text)
+    # Use only widget APIs in the CEF host; the tooltip alone needs Material.
+    replacement = {
+        'lib/src/webview.dart': "import 'package:flutter/widgets.dart';\n",
+        'lib/src/webview_manager.dart': '',
+        'lib/src/webview_tooltip.dart': "import 'package:material_ui/material_ui.dart';\n",
+    }
+    if name in replacement:
+        text = once(text, "import 'package:flutter/material.dart';\n", replacement[name])
     if name.endswith('.dart'):
         # Dart 3.13 no longer accepts final modifiers on formal parameters.
         text = re.sub(r'(?<=[(,])(\s*)final (String|Set<)', r'\1\2', text)
@@ -56,6 +66,8 @@ install(PROGRAMS "${CEF_BINARY_DIR}/chrome-sandbox" DESTINATION "lib" COMPONENT 
             'AppendSwitch("allow-running-insecure-content")',
             'AppendSwitch("no-sandbox")')))
     elif name == 'common/webview_plugin.cc':
+        # std::round belongs to <cmath>; a transitive C math header is not portable.
+        text = once(text, '#include <math.h>', '#include <cmath>')
         text = once(text, 'cefs.no_sandbox = true;', 'cefs.no_sandbox = false;')
         text = once(text, '            m_handler->onLoadEnd = [=, this]', '''            m_handler->onRenderProcessTerminated = [=, this](int browserId, int status) {
                 if (!m_invokeFunc) return;
@@ -188,3 +200,43 @@ install(PROGRAMS "${CEF_BINARY_DIR}/chrome-sandbox" DESTINATION "lib" COMPONENT 
             '        if (_overlayEntry?.mounted == true) _overlayEntry!.remove();\n        _overlayEntry?.dispose();\n        _overlayEntry = null;')
     return text
 
+
+
+def patch_platform_channel(text):
+    """Delegate native event delivery and replies to the GTK platform loop."""
+    # CEF frame storage is allocated as a byte array, not a scalar object.
+    text = once(text, '    delete texture->buffer;', '    delete[] texture->buffer;')
+    text = once(text, '#include <cstring>',
+                '''#include "platform_messenger.h"
+
+#include <cstring>''')
+    text = once(text, '''  g_object_ref(method_call);
+  self->m_plugin->HandleMethodCall(method, encodeArgs, [=](int ret, WValue *responseArgs){
+    if (ret > 0){
+      fl_method_call_respond_success(method_call, encode_wavlue_to_flvalue(responseArgs), nullptr);
+    }
+    else if (ret < 0){
+      fl_method_call_respond_error(method_call, "error", "error", encode_wavlue_to_flvalue(responseArgs), nullptr);
+    }
+    else{
+      fl_method_call_respond_not_implemented(method_call, nullptr);
+    }
+    g_object_unref(method_call);\x20
+  });
+''',
+                '''  self->m_plugin->HandleMethodCall(
+      method, encodeArgs, file_viewer_flutter_linux::platformReply(
+                              method_call, encode_wavlue_to_flvalue));
+''')
+    text = once(text, '''  plugin->m_plugin->setInvokeMethodFunc([=](std::string method, WValue *arguments) {
+    FlValue *args = encode_wavlue_to_flvalue(arguments);
+    fl_method_channel_invoke_method(channel, method.c_str(), args, NULL, NULL, NULL);
+    fl_value_unref(args);
+  });
+
+''',
+                '''  plugin->m_plugin->setInvokeMethodFunc(
+      file_viewer_flutter_linux::platformSender(channel, encode_wavlue_to_flvalue));
+
+''')
+    return text

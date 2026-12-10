@@ -4,7 +4,7 @@ The rendering core, Workers, WASM, fonts and vendor assets ship in Flutter resou
 
 ## Payload and size
 
-`file_viewer_flutter` pins four asset packages—base, CAD, drawing and Typst—and first-party Linux and macOS adapters. The current resources total approximately 225 MiB before application compression. This is not the final installed size on every platform.
+`file_viewer_flutter` pins four asset packages—base, CAD, drawing and Typst—and first-party Linux and macOS adapters. The current resources total approximately 217 MiB before application compression. This is not the final installed size on every platform.
 
 Customer applications do not install npm packages or run JavaScript copy-assets commands. Preserve complete resources and matching versions; do not use public CDNs to fill missing production assets. Measure your target platform's own release build for size estimates.
 
@@ -36,7 +36,7 @@ Fully isolated builds also need a prepared Flutter SDK, every Dart dependency, p
 
 ## Upgrades and production qualification
 
-The current release is development preview `0.1.0-dev.2`. Upgrade the package family together, retain the lockfile, inspect host setup changes and retest first content, search/zoom, route reopen, background recovery and memory pressure on target devices.
+This SDK targets development preview `0.1.0-dev.3`. Upgrade the package family together, retain the lockfile, inspect host setup changes and retest first content, search/zoom, route reopen, background recovery and memory pressure on target devices.
 
 Stable qualification still requires physical iOS devices, broader OS/device and document coverage, lifecycle checks and measured performance budgets. Consult the [qualification matrix](https://github.com/flyfish-dev/file-viewer-flutter/blob/main/docs/qualification.md).
 

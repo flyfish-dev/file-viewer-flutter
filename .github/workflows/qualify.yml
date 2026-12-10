@@ -137,9 +137,20 @@ jobs:
           test -x "$helper"
           sudo chown root:root "$helper"
           sudo chmod 4755 "$helper"
+      - name: Check Linux platform callback dispatch and teardown
+        if: matrix.platform == 'linux'
+        run: |
+          c++ -std=c++17 -pthread tool/test-linux-dispatch.cc $(pkg-config --cflags --libs gobject-2.0) -o "$RUNNER_TEMP/dispatch-test"
+          "$RUNNER_TEMP/dispatch-test"
       - name: Real Linux CEF integration (sandbox remains enabled)
         if: matrix.platform == 'linux'
-        run: xvfb-run -a flutter drive --driver test_driver/integration_test.dart --target integration_test/viewer_test.dart --use-application-binary build/linux/${{ matrix.arch }}/debug/bundle/file_viewer_flutter_example --debug -d linux --no-pub
+        run: |
+          set -o pipefail
+          xvfb-run -a flutter drive --driver test_driver/integration_test.dart --target integration_test/viewer_test.dart --use-application-binary build/linux/${{ matrix.arch }}/debug/bundle/file_viewer_flutter_example --debug -d linux --no-pub 2>&1 | tee "$RUNNER_TEMP/cef-integration.log"
+          if grep -F "file_viewer_flutter_linux' channel sent a message from native to Flutter on a non-platform thread" "$RUNNER_TEMP/cef-integration.log"; then
+            echo "Linux CEF violated Flutter's platform-thread callback contract." >&2
+            exit 1
+          fi
         working-directory: example
       - name: Real macOS WKWebView integration
         if: matrix.platform == 'macos'

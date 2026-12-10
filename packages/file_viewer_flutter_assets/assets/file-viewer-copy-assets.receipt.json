@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "packageName": "file-viewer-copy-assets",
-  "packageVersion": "3.3.0",
+  "packageVersion": "3.4.0",
   "copyGroups": [
     "adobe-animate-xfl-design",
     "adobe-palette-design",
@@ -31,12 +31,12 @@
     "spreadsheet-openxml",
     "typst"
   ],
-  "installedAt": "2026-10-27T08:46:33.000Z",
+  "installedAt": "2026-12-08T02:52:17.000Z",
   "files": [
     {
       "path": "flyfish-viewer-manifest.json",
       "size": 129,
-      "sha256": "6542d209716443b08535b7a487f75a224bcba31b5aa62f7136e72611ae89ff48",
+      "sha256": "6cc8fcb7dc63f4b46cd741a964d3db58f3a059dc60c3ee945c571cfda0529b96",
       "ownership": "managed",
       "copyGroups": [
         "adobe-animate-xfl-design",
@@ -96,6 +96,42 @@
       ]
     },
     {
+      "path": "vendor/chm/LICENSE",
+      "size": 10759,
+      "sha256": "ff478ac8e55ccd78f44a5a50a81ecb723df50122e1a4f8722c656f59be5016e1",
+      "ownership": "managed",
+      "copyGroups": [
+        "chm"
+      ]
+    },
+    {
+      "path": "vendor/chm/RUST_NOTICE.md",
+      "size": 2080,
+      "sha256": "11f149225645449dc6f525c15e080acebb696fcbf0e92ff706af1d1136465554",
+      "ownership": "managed",
+      "copyGroups": [
+        "chm"
+      ]
+    },
+    {
+      "path": "vendor/chm/RUST_THIRD_PARTY_LICENSES.md",
+      "size": 547673,
+      "sha256": "e6df6dce7b229945d3a62b0753dad6f5fc1413db190035b32f7f1ab865cdb299",
+      "ownership": "managed",
+      "copyGroups": [
+        "chm"
+      ]
+    },
+    {
+      "path": "vendor/chm/THIRD_PARTY_NOTICES.md",
+      "size": 745,
+      "sha256": "87f38c0efe292bd4d3c729a87147fd0cea3986c01e4096a38e7d7f6afce643de",
+      "ownership": "managed",
+      "copyGroups": [
+        "chm"
+      ]
+    },
+    {
       "path": "vendor/design/adobe-container.worker.js",
       "size": 195086,
       "sha256": "b2c1867d5854e649274789b93365e875cdd84af6ad8dd8ddd221c37d547477fd",
@@ -110,8 +146,8 @@
     },
     {
       "path": "vendor/design/adobe-resource.worker.js",
-      "size": 339757,
-      "sha256": "3c94cc11eed0774b8c1a1041d51f4527099902d1fa4da25332068d3c37e40a83",
+      "size": 414264,
+      "sha256": "ba8d318724fe90de485640c9641c8c1ca3657c3105925a832cf509e510be6777",
       "ownership": "managed",
       "copyGroups": [
         "photoshop-resource-design"
@@ -119,8 +155,8 @@
     },
     {
       "path": "vendor/design/idml.worker.js",
-      "size": 59156,
-      "sha256": "4179b18a1e6d95ba96d502e26cc67346cf008dc22078e22f5fde0757c03dbc55",
+      "size": 59303,
+      "sha256": "baec00d08e2e42a54e96609e088685eaf19d1b4367c6063077461fe3257c6fbc",
       "ownership": "managed",
       "copyGroups": [
         "indesign-idml-design"
@@ -137,8 +173,8 @@
     },
     {
       "path": "vendor/design/Introspect_NATIVE_THIRD_PARTY_LICENSES.json",
-      "size": 1208113,
-      "sha256": "fe360a59f560f30c7611b6b846db503e8e63904e66694a49db1b2dceaadeced5",
+      "size": 1273530,
+      "sha256": "e925984774a09b922d9f405951cd5b2bfba3704fe2903bac0a5040724e3015bc",
       "ownership": "managed",
       "copyGroups": [
         "indesign-idml-design"
@@ -146,8 +182,8 @@
     },
     {
       "path": "vendor/design/LICENSE.ag-psd-MIT.txt",
-      "size": 1205,
-      "sha256": "035430250509b801de02201d2f9bc9388a1220198f9276d38f4059df882e585c",
+      "size": 1449,
+      "sha256": "3907e1664a7d749644e33d1936ccad8c3d23df35277fca9ecec61146b46dc8fd",
       "ownership": "managed",
       "copyGroups": [
         "photoshop-design",
@@ -332,8 +368,8 @@
     },
     {
       "path": "vendor/design/paged_introspect_wasm_bg.wasm",
-      "size": 11422560,
-      "sha256": "bc5eeb88eae1eabae0aeb30cfd74f7845be38628e638e733022d3aeb198af12d",
+      "size": 14704821,
+      "sha256": "c80bec2b3192225e45cfdac86e8b04dde73beb94f1655ec256423ae1746a2d83",
       "ownership": "managed",
       "copyGroups": [
         "indesign-idml-design"
@@ -341,8 +377,8 @@
     },
     {
       "path": "vendor/design/photoshop.worker.js",
-      "size": 379020,
-      "sha256": "3a8b04ff7c2b4d1d398a434b5dff284c33147854f00f9b8b34611ccca1d55556",
+      "size": 453501,
+      "sha256": "0ececb47b9e62c10108c3dec9393bdcebdcdf67facc468d4fc951d12198e80d3",
       "ownership": "managed",
       "copyGroups": [
         "photoshop-design"
@@ -377,8 +413,8 @@
     },
     {
       "path": "vendor/design/THIRD_PARTY_NOTICES.md",
-      "size": 11378,
-      "sha256": "9f81ef1d685c357ce7a587a1bfd60d5f30e6a2f9c0528be85fa918f66fc83fd0",
+      "size": 11712,
+      "sha256": "bf9e9297a3b824a60f9ff9811974001cdb9e47d58caa005dbc04362040546125",
       "ownership": "managed",
       "copyGroups": [
         "adobe-animate-xfl-design",
@@ -395,8 +431,8 @@
     },
     {
       "path": "vendor/docx/docx.worker.js",
-      "size": 668864,
-      "sha256": "95fe7219172162fbb16f337e80516c2e339089cd16596686cc35f56c726a6507",
+      "size": 680560,
+      "sha256": "f88532bc7126982a343b2ea6b2d22254d93b705a782f088e9d5cd5684b192a23",
       "ownership": "managed",
       "copyGroups": [
         "office-word-openxml"
@@ -22085,8 +22121,8 @@
     },
     {
       "path": "vendor/iwork/iwork.worker.js",
-      "size": 4121367,
-      "sha256": "ef749f949b2b72a3fb4e6c841aadfffc4bf8a5388d14f035bbe170c8301d17f7",
+      "size": 4121526,
+      "sha256": "17b3bca9c0dd6dcb516f1aa065185daaec2da325935ced0d4cb2ecb77c8e1829",
       "ownership": "managed",
       "copyGroups": [
         "apple-keynote",
@@ -22097,7 +22133,7 @@
     {
       "path": "vendor/iwork/licenses/THIRD_PARTY_LICENSES.txt",
       "size": 61552,
-      "sha256": "5c50b49023ab5666629a5491c46b49d8d8997bdddd8ecbed95f2641dac06a514",
+      "sha256": "bd1a22e512f49c248010135fb7410bf3cc2032624c17f344958c9a7eea0fc116",
       "ownership": "managed",
       "copyGroups": [
         "apple-keynote",
@@ -22109,6 +22145,15 @@
       "path": "vendor/libarchive/libarchive.wasm",
       "size": 1002547,
       "sha256": "8a66066ed3ea1e6db0469ec752d8fca888a6bf737c6cff21fdbcb62241a72424",
+      "ownership": "managed",
+      "copyGroups": [
+        "archive"
+      ]
+    },
+    {
+      "path": "vendor/libarchive/licenses/THIRD_PARTY_NOTICES.txt",
+      "size": 640439,
+      "sha256": "f629465138b91f6cf0e907714605b69470a85f8624c3c682139c1c16e32f0570",
       "ownership": "managed",
       "copyGroups": [
         "archive"
@@ -23646,8 +23691,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-100-wght-normal.woff2",
-      "size": 64548,
-      "sha256": "ad5f29028d5699a59688d807fda531f23cb2c1ecd7815495853bbae8e75b8646",
+      "size": 64376,
+      "sha256": "2c5ddf9cdfad73afb5235e06bc8ed3b5c627849200d673978148700c78f84160",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23655,8 +23700,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-101-wght-normal.woff2",
-      "size": 58204,
-      "sha256": "e189b81fc22ca6afcf03a1fcbf8fad93e8272a502d4b23241900113d9ddbe51a",
+      "size": 58028,
+      "sha256": "a33308bf652e64ac2884bfe830996e933322b939b915bb823fd47383580664ad",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23664,8 +23709,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-102-wght-normal.woff2",
-      "size": 60708,
-      "sha256": "941c0c2971fc1d6d1e36c3d40d74e6a133ad02f58f0bc3a9cb265d8a60f3eb31",
+      "size": 60516,
+      "sha256": "4ea85e144cb385ce086b21b307730d3fdb70a587aaf350b12d0c4c2f13e66d27",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23673,8 +23718,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-103-wght-normal.woff2",
-      "size": 63864,
-      "sha256": "bafbd591af6493fface8ee91ca8701cd227f18b1636c5a380c1dbd84cd79b92d",
+      "size": 63732,
+      "sha256": "1bfdb1f001006c62434577b60064c3ec0562e4a68191acbc7feeba4b303bf095",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23682,8 +23727,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-104-wght-normal.woff2",
-      "size": 61588,
-      "sha256": "b0bf80ced89dd61bc3c1427c23203b44413dfef6aafb50da905ab28a7937a923",
+      "size": 61404,
+      "sha256": "1e716b78655e396075808be52a9e749df1b6b5d17bd0ccedc6dcb89586903737",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23691,8 +23736,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-105-wght-normal.woff2",
-      "size": 61828,
-      "sha256": "8d8b4e6f4a00621d2be4279e9ba4b07cded89ab6d4018d9b87d2116867ead335",
+      "size": 61612,
+      "sha256": "ade910a27a4bd65baed59a8a86a3a6a80f6083daa7123bb9ff32da15e56fda9d",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23700,8 +23745,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-106-wght-normal.woff2",
-      "size": 62636,
-      "sha256": "bae74acc629d2e7484c66fd9bb0614df5bf3e98c39811d9e7e9222845a1c4b62",
+      "size": 62444,
+      "sha256": "d31c838eb0e43043109bd6ddc23c295c340fc50f9a2f2381076ae8c0fa7f980b",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23709,8 +23754,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-107-wght-normal.woff2",
-      "size": 61076,
-      "sha256": "a42eff5010de7b0d6922a14734dd06c9b495655ac6e4397506f44c8e3eaee10c",
+      "size": 60828,
+      "sha256": "d8d9b5fd2b266fdf3f6855444e7769e54f39806e48994e7fe5e0c4ace9553c81",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23718,8 +23763,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-108-wght-normal.woff2",
-      "size": 64552,
-      "sha256": "91882203459867be07157e9c8d433372b65cd4ce484fda26b97b05ed2cf6290d",
+      "size": 64340,
+      "sha256": "12fcc1175cb6370acb056743f4fea7fdde85b6376ada2f15dfbab59f02b45988",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23727,8 +23772,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-109-wght-normal.woff2",
-      "size": 60372,
-      "sha256": "a91f8b038e5ce10805a173a293484c8c49552c275cf901cdf21324d6dca3ed17",
+      "size": 60208,
+      "sha256": "85ebc9985c665dd55346ebc78b93f8d8ef6ff972d78afc288b75d697a242d780",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23736,8 +23781,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-110-wght-normal.woff2",
-      "size": 61472,
-      "sha256": "bbca9081655c45233a25c4cca030c47ebcf2e156eeedd48110836658adb31fa0",
+      "size": 61188,
+      "sha256": "51785f4a4d2a011d877052cab1bc4c36cabcc4e186ed0176214061c174b7f024",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23745,8 +23790,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-111-wght-normal.woff2",
-      "size": 62664,
-      "sha256": "372be010ac0e87cb12065a861da39821104a43d68345a62ca95d3d3e2fb2c269",
+      "size": 62400,
+      "sha256": "aaa67a70f5e8b351c558e32345093fdfd86f089726b3b86d84b58de6a2475104",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23754,8 +23799,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-112-wght-normal.woff2",
-      "size": 57648,
-      "sha256": "34a4580239eae8dc54b726a1e1e9fec266e74225b112063ed93b412d54b97ccd",
+      "size": 57460,
+      "sha256": "34e76675ceffd89824fb130d7649dc92df9e57843a73b9996d405baa2ff9ecff",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23763,8 +23808,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-113-wght-normal.woff2",
-      "size": 58648,
-      "sha256": "614ab8f616352583f92cc2130fe8812c5aaaa8560b3828de45eefb318be7b503",
+      "size": 58428,
+      "sha256": "40290d98d5c121bdbb1909e39c9c0242eae3a5a88f1bbe302857e525b90056df",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23772,8 +23817,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-114-wght-normal.woff2",
-      "size": 57964,
-      "sha256": "cf7b8344807a316e8db054500a2b44ad9346ffa00763fec203ab5aa1c99ff602",
+      "size": 57740,
+      "sha256": "c49b2eb658a0c2d76de9a279945de30bf32acd8fdd6d56cf84aea9c6b14aacae",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23781,8 +23826,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-115-wght-normal.woff2",
-      "size": 56508,
-      "sha256": "fb29957c7adccb9a89e34fb28d3d1c7d12bd7401f80c0dba6e1c9e5259cb3262",
+      "size": 56264,
+      "sha256": "6c0cda055b31066fb60058ac30ede37f6f9ca02265c2e1a84aee81175f567fa8",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23790,8 +23835,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-116-wght-normal.woff2",
-      "size": 52984,
-      "sha256": "a98dc5a726f82141f74a827c443e120709a12fe737fabacf2530927a275fce0d",
+      "size": 52796,
+      "sha256": "002e502515bee8b9efa1b17abf7e52b51d4cfa20538ae2b2bd82ac52e1153f5e",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23799,8 +23844,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-117-wght-normal.woff2",
-      "size": 52464,
-      "sha256": "d94b5af0c14838af99bf9855f91e851878726558531ddef5bd2100b70dfbe90c",
+      "size": 52228,
+      "sha256": "3d7ced7101c03dfa9bf0e60460a1b91fc6f1166fb33f718506e8110bb12e74a7",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23808,8 +23853,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-118-wght-normal.woff2",
-      "size": 46192,
-      "sha256": "76c9ddb85ae4578cccd35ae4f6e6bbffaa2c8c2aec0fea17d3c17c84a3c6f7d1",
+      "size": 45992,
+      "sha256": "f26330ce4056382832c0f2a0d7f411e0b4140fc87937e8865d91664410cfb98c",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23817,8 +23862,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-119-wght-normal.woff2",
-      "size": 76800,
-      "sha256": "b3b2374881f4cd93f239820dfd91f0fde8d52f8f92ba2888f7ab9cba21e4d7eb",
+      "size": 76324,
+      "sha256": "09b9fa5a9521fbeccb8267a5abe7443c83cbe25b32eb15b00de316d913235525",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23826,8 +23871,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-21-wght-normal.woff2",
-      "size": 11356,
-      "sha256": "c1409c43e55ecff21bd7eee9327e71a6f4c66449842861b368dcdfe14445aab3",
+      "size": 11276,
+      "sha256": "0c5afc8752b151a444ccb3b21d740cc8e429347ea52bd4cf9d22b73937624bbf",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23835,8 +23880,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-22-wght-normal.woff2",
-      "size": 65384,
-      "sha256": "77037ed42ff4e7b0e5cc296cabe4f0580d1d518239a4a067c00ff8097f60819f",
+      "size": 65220,
+      "sha256": "b15b23e18f7b765bd08d12d13210c0af8d32bee34712bc3152d0b386d043ec04",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23844,8 +23889,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-23-wght-normal.woff2",
-      "size": 56792,
-      "sha256": "38d0df21ac374e938a5c885f50a80b7be2dbab9a34803462a4f2c6c6fa777128",
+      "size": 56700,
+      "sha256": "a8f6664d83439cd5d329e9b35a54fb4d9d3786e80d3eaebbaeac24e3acf950fc",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23853,8 +23898,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-24-wght-normal.woff2",
-      "size": 62580,
-      "sha256": "8fa21e7e457acf3e8ca2e0561d5df4dd26cf0824a27a721c2b831b202e88e195",
+      "size": 62552,
+      "sha256": "fc59757db66129052cd8e4248045f92f8273b37f719be2a058a55859de190a0e",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23862,8 +23907,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-25-wght-normal.woff2",
-      "size": 58320,
-      "sha256": "f760b7a3871d214d421b378faa2e27a763bc632000f983964a837f2323665f1d",
+      "size": 58224,
+      "sha256": "074e6162a8ba4f9cf25881da25ce522bb949c1e2516142746daf85471bc48a9c",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23871,8 +23916,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-26-wght-normal.woff2",
-      "size": 50888,
-      "sha256": "be8386e7bd7facfe78886db838ece2fac15056ef9ea6c48d631054460cd37c6f",
+      "size": 50744,
+      "sha256": "68074245ba1ea9745cad9cf3780b69c9def3568891296e44d60e070e45df7b7a",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23880,8 +23925,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-27-wght-normal.woff2",
-      "size": 47488,
-      "sha256": "4895abcaddbd162e48a212dd75c270d3ba1706519f527dff5fd7ec47dfa64dfd",
+      "size": 47324,
+      "sha256": "4e0dafaa26d924f5612a138a34a817aa06b8f72bad9798fe64d221fb13001d31",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23889,8 +23934,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-28-wght-normal.woff2",
-      "size": 50200,
-      "sha256": "82540b6201a9b9ade19206b3e6e9ba65038e6ab5d8b61952352d87b92978f967",
+      "size": 50016,
+      "sha256": "31bb7facf7a62ee189026f7ff725b9c4639c712762036394c2996db140549746",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23898,8 +23943,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-29-wght-normal.woff2",
-      "size": 54008,
-      "sha256": "ff21d8fcc60ce39145c09da40c66f190dbb52b4b5ae6de1861dcaf15f87ef497",
+      "size": 53848,
+      "sha256": "67d137f738bc8294a0365f60661e31b33a6e534d56d7e5ed6982d5e6ffa5663c",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23907,8 +23952,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-30-wght-normal.woff2",
-      "size": 54656,
-      "sha256": "1f76f6ffded00b9ead063038ebfd5019ad334ffeb7035dda3aa33f4dd1bb7adc",
+      "size": 54416,
+      "sha256": "12acd771479c93c76f064a81447266c349d6a33d2f1893d5413c6303b1156fef",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23916,8 +23961,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-31-wght-normal.woff2",
-      "size": 47220,
-      "sha256": "e6c25be1bb08a63a0f4cd0cea425fc90b65df538be8505e3cf4010bec2853b64",
+      "size": 47084,
+      "sha256": "def5793483c7abc922de654bc16262646c9ae263819e663990b52fd56a3d5d69",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23925,8 +23970,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-32-wght-normal.woff2",
-      "size": 52548,
-      "sha256": "0cda750d7d04a4e12e4b2ea1d78c0a3ec430b5c07e02b87064e809ff75d76998",
+      "size": 52368,
+      "sha256": "2d884d1cfd97c6f72518a2d690573e4130b0b707423f25963d7cc975388adf3e",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23934,8 +23979,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-33-wght-normal.woff2",
-      "size": 47452,
-      "sha256": "b9732b5606bd87c51942e5f56270d26495f2bc22a157493725417af2c70c265e",
+      "size": 47332,
+      "sha256": "02fd273486d8e0c876b3b5d2c3c131b9ce85058196ee3ed77c7d38a7a10e139c",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23943,8 +23988,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-34-wght-normal.woff2",
-      "size": 46888,
-      "sha256": "38aa326b4c84902a342b4225a452a7ca3ac32ebf40792663d7db2013c22bee9d",
+      "size": 46748,
+      "sha256": "13a18e443a4bf6557e252a63061914ce19c4be018c9b16eaf5c75842ee88baf5",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23952,8 +23997,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-35-wght-normal.woff2",
-      "size": 50688,
-      "sha256": "bd98226c8e0aa80876366386a23e909087df5d6b570f48b2366a8849a3ca137b",
+      "size": 50464,
+      "sha256": "68413e3f3e5b912efd25702281aae9acb37c9920bb7bb941404506ab520add49",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23961,8 +24006,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-36-wght-normal.woff2",
-      "size": 41832,
-      "sha256": "0db1ca695a491d372060eba39ae66b1816457e8992698fbaacd35cc0f7786658",
+      "size": 41692,
+      "sha256": "21b841e271833161fe5f70a2052399e79faac029667abdcdffe81f260f2ce6b5",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23970,8 +24015,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-37-wght-normal.woff2",
-      "size": 53528,
-      "sha256": "8df409a4e0a237c21db73608de96e2ae49c53de50826098d050a0e2cca867836",
+      "size": 53356,
+      "sha256": "bcbdf5fd7899c7ed192a0c89de9c6c92477be74b8c2343e74914359bfd32a10f",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23979,8 +24024,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-38-wght-normal.woff2",
-      "size": 54592,
-      "sha256": "672d2d994994a3c39072fbbc4a40f0e25424ab2ff36ec63f3b55849d1ab8a650",
+      "size": 54424,
+      "sha256": "ca375e4a6ecc230333656ad11081b26e6b8f3240f4160e22f75150d4fdddcc9f",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23988,8 +24033,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-39-wght-normal.woff2",
-      "size": 51784,
-      "sha256": "272d6d0e153f56e8ab7d9412ca1e8581c06ce371641cf863859a0ab01751c1ea",
+      "size": 51616,
+      "sha256": "e73a947fa1fb1a7385e9d654fa0fe7dd8a2241e9b73282f67941c650c94de326",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -23997,8 +24042,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-4-wght-normal.woff2",
-      "size": 3796,
-      "sha256": "9fafd93ac77b81ffdeeb30c31e7d5911eb5b6a0a976b54c6e418eec8701a97e2",
+      "size": 3764,
+      "sha256": "29634170d5eb07f460a9eb1b2d0ef126ad0b5ef705e4c25191fd5794dc930d4d",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24006,8 +24051,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-40-wght-normal.woff2",
-      "size": 46628,
-      "sha256": "5b9ef1ed48420aa7b9da1fbc18c4a4dfd3d4edf1c6b8aab89cf12b40913335a3",
+      "size": 46432,
+      "sha256": "2f186187cfd9a546d199aac41fbaed1241a47a7d5aad1804f98127506af80340",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24015,8 +24060,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-41-wght-normal.woff2",
-      "size": 36416,
-      "sha256": "30aee47f660fd88a68fee63052ce8f3746e78e606813de686b710692d7610529",
+      "size": 36284,
+      "sha256": "7e2a21f95e969165ff32e2fdab8422b489d2c7b0f899f69bfc83d71872cde2af",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24024,8 +24069,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-42-wght-normal.woff2",
-      "size": 45540,
-      "sha256": "ec0014830db682b682120085e07476df857d016fa7bb1b4bb3dfe82113819a10",
+      "size": 45432,
+      "sha256": "c53279f786dde3590baf0343d080fad8c7bd976e9dccecd2adea893cfad2f99a",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24033,8 +24078,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-43-wght-normal.woff2",
-      "size": 46624,
-      "sha256": "43df2b5dad9bb8353549d68023297605443f251f1f846a9cb2e5363b84aacd0b",
+      "size": 46488,
+      "sha256": "a98ffa0839e353eb7e768084e27892596616f6a3d8bb65c94202898bccb1fd68",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24042,8 +24087,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-44-wght-normal.woff2",
-      "size": 54244,
-      "sha256": "acaa6195041b1a928d35c7e80365a4e653ffc5cba556c0a1443ee3a561228eb8",
+      "size": 54096,
+      "sha256": "aa1a541dfacfcad0c66fb7f9dd4f9c12ce729d98311336c634702d066aabbbc2",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24051,8 +24096,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-45-wght-normal.woff2",
-      "size": 67620,
-      "sha256": "8cdb9903f770db21bd3d17eab6a1dd7d302b47f7eab059b2ff814d9593ce2526",
+      "size": 67436,
+      "sha256": "ea12aaa5635e53eaf7429500be57e9e8a6030e0906f985426412a1303761f77f",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24060,8 +24105,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-46-wght-normal.woff2",
-      "size": 57668,
-      "sha256": "6590d0a6fe94571cfb84a6d9536e0f58b6a6164643ffa339d3c1788835c96147",
+      "size": 57520,
+      "sha256": "d4a75aa10eb4487dcd94ff2009ef0f185d35f0e3264fa87532887c5c1517c816",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24069,8 +24114,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-47-wght-normal.woff2",
-      "size": 56156,
-      "sha256": "b05afdd32b3bf722adac4b2c936a3c3390fb4b6b8adc20a132a0b42cb9c23e83",
+      "size": 55972,
+      "sha256": "d5c48bd3b5502918adf253c96909f27be4eda7653fc0254a6564557b516cb2e1",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24078,8 +24123,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-48-wght-normal.woff2",
-      "size": 50764,
-      "sha256": "c9585f7d070700be0435c1014761af37cd512faa68ffc33341d1e4634abed682",
+      "size": 50616,
+      "sha256": "c4f53f8b05fa6350ac20f8a12b550f9634ed31b084dc50b1263f2080e392b9f7",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24087,8 +24132,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-49-wght-normal.woff2",
-      "size": 52844,
-      "sha256": "4943895a4dfa5dcf427429a13e1c56bb3fd344c1dd7b1ad927b9d6743e358ac0",
+      "size": 52768,
+      "sha256": "2418a76f14f6299b160af41cd283ed529b0030e2448b2ec11895ea5009561e25",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24096,8 +24141,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-5-wght-normal.woff2",
-      "size": 20176,
-      "sha256": "e64f57937e3ae4feb9dd073d6a5257a74fda82575060718a162c95c8c09ef2ae",
+      "size": 20044,
+      "sha256": "08f7b17fb6a88382277dfa1b6969f1f0b73a1f87819713849bb9e1ff6017088e",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24105,8 +24150,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-50-wght-normal.woff2",
-      "size": 45876,
-      "sha256": "13e51063d7743cfe2d533620860719890426ef12f6fe036d50b3c1a8f41508e7",
+      "size": 45724,
+      "sha256": "050cbf869048801588356d05f1145c601ddb9063a9e9fd241bbd0997a5ca263f",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24114,8 +24159,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-51-wght-normal.woff2",
-      "size": 41616,
-      "sha256": "fd4df1f02c2cb4d7db99d2d35225561f9695483f5f829e0f6667adac4bbe7ff6",
+      "size": 41476,
+      "sha256": "48810df68807cb9a06052daa52495183575373dc1f3294cce7739a6f37ff25cf",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24123,8 +24168,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-52-wght-normal.woff2",
-      "size": 51840,
-      "sha256": "06999a39c4c3a7ea279822ec42aeaf7e2f99d4047e4f8b7c48254158b7e293fa",
+      "size": 51772,
+      "sha256": "bf40713c12d0ae841b4cbe9d487724e4ee780fdb84844a96ba8ebae6b79a3191",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24132,8 +24177,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-53-wght-normal.woff2",
-      "size": 43528,
-      "sha256": "767b7b9864658d91d81787ebeac555cb9d67ec920002845061516dd87fa1b95f",
+      "size": 43284,
+      "sha256": "13b6821eb6534f1ac72a4bab506de7012bec7fe0b9bb0a73733d5c798dd45e29",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24141,8 +24186,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-54-wght-normal.woff2",
-      "size": 52000,
-      "sha256": "4cd00537a46f6f1acaf2762a59176e059062d7259217a8a85a589df775531ea6",
+      "size": 51816,
+      "sha256": "db60ee4c755151c036004e39bde39fa9676c6a9d1753d9842ae1a7b2e5899b83",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24150,8 +24195,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-55-wght-normal.woff2",
-      "size": 48132,
-      "sha256": "0118ec5d8c30b1971a59ec5982f3eeee3e687a40ef5b79108e99e5d82fa67aa9",
+      "size": 47948,
+      "sha256": "70105493871b782981352a0cf696487afc098a69a4708d87a7931607fe15a128",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24159,8 +24204,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-56-wght-normal.woff2",
-      "size": 53500,
-      "sha256": "a3e4a78929826930956ef1e3b3c1c329815d75c88f67296c4ffeac203e2cb544",
+      "size": 53332,
+      "sha256": "cc5fe9a6dedd91e7b95482713b12c84d99a04f90d5124e50db3efa9f2450923f",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24168,8 +24213,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-57-wght-normal.woff2",
-      "size": 55496,
-      "sha256": "7623501009e4a6db7c2d5a635f57099da3e78de33fa85cccdf8d3c1596064ccb",
+      "size": 55348,
+      "sha256": "3a4bddf6442271be898390e29e344183f5f10a97eefa04595c9537f535f34927",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24177,8 +24222,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-58-wght-normal.woff2",
-      "size": 57648,
-      "sha256": "56ae1a59a32e4a258336c6d100d5288f3d1ece6f9e4f2bb3ec0548c289ede761",
+      "size": 57468,
+      "sha256": "b4a952b513ca0e1b594a856e5398d1e40d69b0bf220825210955fde747faa8d0",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24186,8 +24231,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-59-wght-normal.woff2",
-      "size": 47676,
-      "sha256": "7a377a40e99fd9bc3b1eb38517f08c4ac09520437bed24c3d3a39e2b64ff0ee9",
+      "size": 47504,
+      "sha256": "0557109d55c77ff9c9b5c9732d732c5328bd0b61038cffe611d9d62b26ded420",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24195,8 +24240,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-6-wght-normal.woff2",
-      "size": 11464,
-      "sha256": "17e15c4f0a5bfd92e65a65d285833633f2cc8d4a51a8ba6a2080663989123d7e",
+      "size": 11388,
+      "sha256": "675ff09731b49aeff9031c6d8edb3d54766aec64e4c6c699be5766729e4dad98",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24204,8 +24249,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-60-wght-normal.woff2",
-      "size": 41432,
-      "sha256": "3657f66babdf6aff2d2ca3cbadf7bcdce820bda6be7c765d909afee8e74dad5c",
+      "size": 41300,
+      "sha256": "105d09095364787b4eef08ecd4faa975d66ad3ce2be43bb968dd37b9285e6667",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24213,8 +24258,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-61-wght-normal.woff2",
-      "size": 45276,
-      "sha256": "23919a2eb11d25dd3a78c020ecc337c9c72b8ca760412f5b4cd567cc43b776ba",
+      "size": 45096,
+      "sha256": "21c21d2375925f742573edc50e3bca85a63350bf1d5d566d2d762f8ce2b259d9",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24222,8 +24267,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-62-wght-normal.woff2",
-      "size": 59112,
-      "sha256": "a901edf25bc1cfae0fc4c474fce9f8783e93a46b9e88a1cb1cb1301feb1cbdb2",
+      "size": 58956,
+      "sha256": "d532c89a0da063c68ce871a7f85fa75448efc3089335e012f107d80618512fd4",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24231,8 +24276,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-63-wght-normal.woff2",
-      "size": 49180,
-      "sha256": "92f56f713cc0b62f1cbbbc3533b957cff5d2db2abdb4b45a173564011d217ddc",
+      "size": 49052,
+      "sha256": "0897654d316342cdf37bb3d16fcf1a51fdcc38fcf1fb39880b5d3f17e87bf7de",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24240,8 +24285,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-64-wght-normal.woff2",
-      "size": 41540,
-      "sha256": "4929c9f39a5a4bd941050c7358e1556e57cef901b8c75503453e62c23ede281c",
+      "size": 41408,
+      "sha256": "d490960a491521936b84a4be078a9570444960a2dc73c584b802d2c9c8fba1c1",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24249,8 +24294,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-65-wght-normal.woff2",
-      "size": 41608,
-      "sha256": "8daa61282fb62a111c17f896b12429a43a3d60bd5f2eceb8c5a4f7d57a26d83c",
+      "size": 41392,
+      "sha256": "086958b9f441a2ba9fca76e9ac4924bc4acb60559bd5620d348c707ff154ee83",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24258,8 +24303,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-66-wght-normal.woff2",
-      "size": 52868,
-      "sha256": "6479166925eb462be1a74ad446099719e8021949abf5c3eafefd9ad290836b9c",
+      "size": 52620,
+      "sha256": "50c8a455f282618211dacd6a0a30c1dee510d6d46eea9be79937b24e69cb0353",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24267,8 +24312,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-67-wght-normal.woff2",
-      "size": 52584,
-      "sha256": "a6b0e11c4c761ffda2e693d037f1384af67b6a338f81a8c0fcd7aa4eea9a177c",
+      "size": 52464,
+      "sha256": "54fc8c9eca1c929480b2c090907dfd9d42875cec49989b0737af2b6a60097f29",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24276,8 +24321,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-68-wght-normal.woff2",
-      "size": 41568,
-      "sha256": "65b77f1fe9d68dae692578370f64b50ace8469fcf737b34d8b4cdfabed344f23",
+      "size": 41380,
+      "sha256": "3ed406ceb43b6f73a6a42ad9e8b2a9aab96fd6603bab5b73a908ca53f0d354a8",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24285,8 +24330,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-69-wght-normal.woff2",
-      "size": 55604,
-      "sha256": "b34f765cbbf4d02e71cc0d3ea9d488ad4a9da2bcea08f4c84a74e6ec82877f06",
+      "size": 55520,
+      "sha256": "c7d1f5b0f95f358dee4cf9e76eda5c0465eb9d0f4e21a13ef39d0cf8761e5b9d",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24294,8 +24339,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-70-wght-normal.woff2",
-      "size": 42236,
-      "sha256": "a99d55c00e4f95b79ccc545fcd5464428edb7127670eaed421003473fd4ede7f",
+      "size": 42080,
+      "sha256": "8474823a5264bfdee208fd16e2e5f3fe689e8eb18941446678426dc5f1264d19",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24303,8 +24348,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-71-wght-normal.woff2",
-      "size": 47904,
-      "sha256": "3298bed30dc8d23323c0ba9cab32aa4088d39f5316d126b5cbdabd56884a5f01",
+      "size": 47768,
+      "sha256": "734da1dcc260ca6cc29c9e42078125ae8e4583fbc1f7cc76d82572a73767f04d",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24312,8 +24357,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-72-wght-normal.woff2",
-      "size": 47032,
-      "sha256": "6597209ca97077267b65fc072819325eb5a6d3787791d193cc481b3a71fb1b76",
+      "size": 46916,
+      "sha256": "71d3da5b2d0e05b8899e271aaa49982fa73a589168be26a8350ff6f79f20bfd7",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24321,8 +24366,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-73-wght-normal.woff2",
-      "size": 39312,
-      "sha256": "e7ac1d4930eabd781b541d961576a89b49580cdf336ca2413e0eb7709b41e72a",
+      "size": 39096,
+      "sha256": "92f8b99dc1a79089d18b1684447e31ef62abf48de736555cf5840b781aeb9d56",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24330,8 +24375,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-74-wght-normal.woff2",
-      "size": 56424,
-      "sha256": "1f0287be83a28e7ac104beb7f1b12ea6c0f327dd2dcd50033fb11c4aba123734",
+      "size": 56260,
+      "sha256": "5c8faf77fe0277b9e59904396fdf3fe24088bcb2decfc5729895b279c53754f6",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24339,8 +24384,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-75-wght-normal.woff2",
-      "size": 43940,
-      "sha256": "d9a4bb7bcc2be578e52835906301f04f6caf285ffcd299065521830529532fd6",
+      "size": 43824,
+      "sha256": "216c1c94ee016db46f8d1dc5c51f402215dbf9013fbf9f60f3db3901f9a3b035",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24348,8 +24393,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-76-wght-normal.woff2",
-      "size": 48420,
-      "sha256": "5a019946bcadcec6e510d2786b1a490a8ca4442c849e3fbf6251bdc06a7e1f47",
+      "size": 48240,
+      "sha256": "8a31272bf31f9340747866ad1a59ff6073bf92fe802e2ba5a531f6a8aac2a42b",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24357,8 +24402,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-77-wght-normal.woff2",
-      "size": 36788,
-      "sha256": "7c445e85d04f5319eda4b07329a71f5e468fb7906547d34150b819916d2f6d31",
+      "size": 36664,
+      "sha256": "bc249f82f40ec61d6ec096c748603fdb4e946adaf659392b06c6810169e81513",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24366,8 +24411,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-78-wght-normal.woff2",
-      "size": 49156,
-      "sha256": "7d4afb70f641781cfe859e18b81b5b641fb76872fb44760e9314e76fa6b42e3f",
+      "size": 48916,
+      "sha256": "26210c38ccee9b53194481bed1dfc1aa4f74810d5672b2e7ed6a2e44b169835d",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24375,8 +24420,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-79-wght-normal.woff2",
-      "size": 41232,
-      "sha256": "5798753a721bb4eccbf7d9ca923d2496524009a6c27c4bfc36e2b27f0251ee59",
+      "size": 41064,
+      "sha256": "db79df334235f3d72cc0a7e625bfee1c3d6a76104af15e0814c4926ceee6188e",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24384,8 +24429,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-80-wght-normal.woff2",
-      "size": 32632,
-      "sha256": "db887159ca6e46f3f2787f7a1037940805bb7db727fd3a7ee2bdf9fb47f74469",
+      "size": 32448,
+      "sha256": "c9ce6e0654379a2dd291a6f29323ff2d7f06156389ffb3e4d087a9d211887a6b",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24393,8 +24438,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-81-wght-normal.woff2",
-      "size": 47548,
-      "sha256": "71e5743bbd225b3d80426f1b9e1d45c61fa7265aa453e2d22181944ec52569ff",
+      "size": 47504,
+      "sha256": "9958d614924fa54de4f661febd02c1de787ef640d58970e4d928e1ecd7c17990",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24402,8 +24447,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-82-wght-normal.woff2",
-      "size": 46176,
-      "sha256": "8c5094c3785fd04f84142ebc0362d835cce48e56b13e90d9900ddce5f9fe060f",
+      "size": 46008,
+      "sha256": "2129264ef35c203e3a2c2bc16abc437c110c57006d108ff107ad775dc7ea1e39",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24411,8 +24456,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-83-wght-normal.woff2",
-      "size": 43504,
-      "sha256": "4a60a1ccba9052841d6f22a1d8d84a553184689b1de4c3dc6bcaa654c2c91ef6",
+      "size": 43356,
+      "sha256": "24a037cbb07cb4de1f92993a9ceda16ba4483f1d63f6f529ea26ae44f01243fd",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24420,8 +24465,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-84-wght-normal.woff2",
-      "size": 32612,
-      "sha256": "3ed54e59ef4758e3cf1f81d9dd5ac9197ba8a7071ec8c0d69e2d52b2a2826be6",
+      "size": 32516,
+      "sha256": "e1b9b9aee81a74fc4ec19e1709c64a0042d9d898a2f00f6c3b2012564b6a4783",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24429,8 +24474,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-85-wght-normal.woff2",
-      "size": 26900,
-      "sha256": "e87e0a1342e1778c69040e768b5ad1d615068cec94579ba0176a875cb4170bde",
+      "size": 26768,
+      "sha256": "cce97c39b9304c87e55ed84d511d479afd3343b91c04b3ac7bdc5beb9ecf709d",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24438,8 +24483,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-86-wght-normal.woff2",
-      "size": 33576,
-      "sha256": "6d3ac3e20959dbcb9c0f4fbe786a2fc4040f565577b35a13275959eec27a9ae0",
+      "size": 33428,
+      "sha256": "55fd1a42ab8ace744691b59c535499ad22b22c7c98b1d69a22fe101a2cd9b0e9",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24447,8 +24492,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-87-wght-normal.woff2",
-      "size": 8012,
-      "sha256": "0eeffd5daad5c17bba306e06e89e93ac563a497c806c0fa1d4c3a53a8ffa4225",
+      "size": 7956,
+      "sha256": "40292a14f8f52accb05252b7ec7c68e00f35781d2a726223bec1685eee6312b5",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24456,8 +24501,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-88-wght-normal.woff2",
-      "size": 7336,
-      "sha256": "b1d9582dfa2684636af41b19f0e2b397f8200337e0302dcaac3638ad431b7000",
+      "size": 7228,
+      "sha256": "008f38db74bc1c346ba8f4d6065dd41d0fe33a4ed2f9909cb880b81c5a3f9334",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24465,8 +24510,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-89-wght-normal.woff2",
-      "size": 10984,
-      "sha256": "8b437aeb9e9fcb5aa31bd8565986f92cb7c43dbf1ac3763531b8b384fcda7290",
+      "size": 10792,
+      "sha256": "74a75243aa93eb61367a28d217ce82b76c6cf9e86d0f23fd96708bfd91b68f46",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24474,8 +24519,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-90-wght-normal.woff2",
-      "size": 9344,
-      "sha256": "83b0a59e0a5e045a44b1819d98795bee83684f746844f6fc4ebf448db3d53d39",
+      "size": 9224,
+      "sha256": "80d51f95afbebcbed0cc53985fbce43eec3a37c8ec88b08d316c56a32aa77843",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24483,8 +24528,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-91-wght-normal.woff2",
-      "size": 8704,
-      "sha256": "382f72b98d4bb9d7006109efa128aedf846904490b52a5d4f1db151a73718faf",
+      "size": 8616,
+      "sha256": "7bf857d9d1285675fe572e64f968ae1f3213da7654ffd335633fb5b39493c057",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24492,8 +24537,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-97-wght-normal.woff2",
-      "size": 2080,
-      "sha256": "5e52856457c5cdaba991d72419e6f419f6627a5231b674275b8152f691328a33",
+      "size": 2072,
+      "sha256": "7671f7b32d4c5c11ba72df9e6b9a18a6441f863aade2623ac0562ebd34b82bc7",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24501,8 +24546,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-98-wght-normal.woff2",
-      "size": 3416,
-      "sha256": "ffded4e7fd560d935f847ddd084187a049bbaca55d1deea9d2e6daf153cdea5b",
+      "size": 3412,
+      "sha256": "94e55b60e87bfb909709592144002c0b10a4214612ea512b38bb719c9ef45c49",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24510,8 +24555,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-99-wght-normal.woff2",
-      "size": 9704,
-      "sha256": "54e302c23f11a8fd518f0948183800ac954315067f0990eed41b9c91e55761ef",
+      "size": 9696,
+      "sha256": "6b2d1065f737c83608088c2e241c605683d94c6160121ca976496507ebc6cc94",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24519,8 +24564,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-cyrillic-wght-normal.woff2",
-      "size": 10008,
-      "sha256": "5932d441e7126669016ce303fb19247ff258622291f13069124eb9b91304bbf9",
+      "size": 9896,
+      "sha256": "811e869a2b23ff46086eeff6fa59185bb1aa982f5bcd8d34db51e10ea8e5f7e1",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24528,8 +24573,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-latin-ext-wght-normal.woff2",
-      "size": 8244,
-      "sha256": "e316201f3fc493d191136a3ea728d184227b9651aea2bb38e279c45ef58646a7",
+      "size": 8128,
+      "sha256": "0049f7154dcc3fa0d585f80383b232cb9e497084ee77e10519747d668db3cb55",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24537,8 +24582,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-latin-wght-normal.woff2",
-      "size": 25240,
-      "sha256": "c1d919c8701a86ed7f33a8044f7c4e5675db2fce8b754091e97b2c0792f9782c",
+      "size": 24880,
+      "sha256": "cf5346b0747cd71123c8f74da0ad41fc0f63eda07b9d8e0382e00882ae743733",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24546,8 +24591,8 @@
     },
     {
       "path": "vendor/pdf/fonts/files/noto-sans-sc-vietnamese-wght-normal.woff2",
-      "size": 9096,
-      "sha256": "cba3d00c8db989f0f0c3c7c48b1672468d9cb3c8c06514fc5cf1bb82ddccae7e",
+      "size": 8976,
+      "sha256": "310e65da63933201c3381173106418442de6441742594001290b4056abbc9ed8",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24556,7 +24601,7 @@
     {
       "path": "vendor/pdf/fonts/noto-sans-sc.css",
       "size": 101698,
-      "sha256": "5cb273ad9fdbf39e6043d7f3523e5796b126a7db072c398a8709cefe9d3818a1",
+      "sha256": "e0abf071de114db4a7f08f6188ae2de22bb5e49bf77721b01d771afa45c62621",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24573,8 +24618,8 @@
     },
     {
       "path": "vendor/pdf/pdf.worker.mjs",
-      "size": 2139775,
-      "sha256": "0897d312f99527c0db8956fef23d22add81dc4c838b354d36ec1b8cb94304f10",
+      "size": 2144871,
+      "sha256": "8a7a14f316883c7d4740da0a0a3c6a9036575b0c77c567a33a0df9001262cceb",
       "ownership": "managed",
       "copyGroups": [
         "pdf"
@@ -24815,18 +24860,828 @@
       ]
     },
     {
-      "path": "vendor/ppt/frame-cache.mjs",
-      "size": 22038,
-      "sha256": "34fc0e7a5f328d52b55a7b616e45d7967555c6d3609e426b47f73f6d839ae411",
+      "path": "vendor/ppt/dist/core/binary.d.ts",
+      "size": 1245,
+      "sha256": "06cf914d190175b454763423215b7bf65b5d820c2a1406034d3b48b277777516",
       "ownership": "managed",
       "copyGroups": [
         "office-presentation-binary"
       ]
     },
     {
-      "path": "vendor/ppt/index.mjs",
-      "size": 38973,
-      "sha256": "a1f52bce577b57546ac9a2f9a96d2d21c65980605f5c2182af1092b07c99e126",
+      "path": "vendor/ppt/dist/core/binary.js",
+      "size": 3935,
+      "sha256": "242d90abdf8cd463d8260a71e677980576c5d997e2104a92215b21ac6f1b265b",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/cfb.d.ts",
+      "size": 1258,
+      "sha256": "b25e61555d0e65a54521543f2292f273a4f1d6888f5b2799b3db4e57cf78dbd6",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/cfb.js",
+      "size": 11493,
+      "sha256": "8ae56f1fb57b06ba7b9501c52edcd8d43aba744ddf44d39657e88e395b203673",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/crypto.d.ts",
+      "size": 501,
+      "sha256": "ab3c6e37a4db79397bc6d2c3714711cdcc762b0638f1d11631dbddc193b8845a",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/crypto.js",
+      "size": 3612,
+      "sha256": "c5fd34fe26390bdb30a4815c0bfc2f2640cf609f695369da337f30fec6f9dea7",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/errors.d.ts",
+      "size": 170,
+      "sha256": "7672f29f19d3b9872c74d12b27a612221812c59dbb397f570c114565bb7fa6a0",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/errors.js",
+      "size": 185,
+      "sha256": "3a5a61e90e1b452dc836e4809fc392f647a9ceb8483f4ce9dcfd72d128fa05b3",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/inflate.d.ts",
+      "size": 681,
+      "sha256": "c6e7a91dc082b3c144e7e8ea710db5ae27b945d37b41d54b10f32f5e669197b3",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/inflate.js",
+      "size": 12332,
+      "sha256": "2b8dde1c4e791f9ff09bf6bbdd37b836636951847a2d9a11dcd85b61a5984c9b",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/pict.d.ts",
+      "size": 387,
+      "sha256": "2dd71b86514e0b856a6ab494faf632b73ac2c7f96368613d65ecae3b902dff71",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/pict.js",
+      "size": 23534,
+      "sha256": "22b5da5b6eaf73b62ce14b4961607da8bbb7e5038a8f6c2d8ff913e84698f33b",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/raster.d.ts",
+      "size": 678,
+      "sha256": "5f90f7e86001ee1d13f8de08a6c2d1cefab2d60b39422a93a542e78124658370",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/raster.js",
+      "size": 5152,
+      "sha256": "0027ceac1d555a2dbbb5c73b2e2cb62e6eb23dfb1214d4e6b2798cecc10b55de",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/tiff.d.ts",
+      "size": 737,
+      "sha256": "02cc4650002a92aa573bad680bb8297d6a2f34598a1b8da8b6dc8e543e634b39",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/tiff.js",
+      "size": 14235,
+      "sha256": "11cb37837f93f7b83ed42c1cbc3f0cc829d5b9bd8c78d8c86ae07d38c980dca1",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/utils.d.ts",
+      "size": 601,
+      "sha256": "b2d909b3375399f6c6f13a9c359c61c8c643e0ba99f89340b6ec33e891b79bb4",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/utils.js",
+      "size": 1141,
+      "sha256": "10298d93c1e93d9f582c6fa36e6dca757300000c2174424e7a05704e582bad4c",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/vector-font.d.ts",
+      "size": 391,
+      "sha256": "c5ef0a7cb6eb1eb1e15866b5969621ad8d05a6771c5cc96c0fe851cdbb06cd2c",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/vector-font.js",
+      "size": 989,
+      "sha256": "093dd21421b8e95e91cd616ee5daae67892824a254d986fb4117a2548031a52e",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/vector.d.ts",
+      "size": 608,
+      "sha256": "e88ed1172280f8fc92b473278f072629a695839d3d80b6b6db7eb34e2b55f890",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/vector.js",
+      "size": 77872,
+      "sha256": "3c39e7af66cca84c62340f9aeb080027ea145f3c003811a245a49b740042692e",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/xml-text.d.ts",
+      "size": 62,
+      "sha256": "011ef42c8c339d39c1af22444c5793830c9f9c4594cf13cf7375698268f73658",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/core/xml-text.js",
+      "size": 318,
+      "sha256": "afd4c27306607b9c2d27c998cf87c516d197c5a4c02826fd7b010f21ed2132a5",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/index.d.ts",
+      "size": 989,
+      "sha256": "e834097967c0ce8eed785a338d359fc3b7a0528b92749bd6d081b078587aaac7",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/index.js",
+      "size": 502,
+      "sha256": "32fcbb03fe6789d433f9786fa66f1b96c649485e08ec35d803814c2d1d4309c3",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/layout/measure.d.ts",
+      "size": 626,
+      "sha256": "5e8245ddbf6e43640413ce36b58c6cae4d095802fc212a05d155d80b1420c69b",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/layout/measure.js",
+      "size": 2912,
+      "sha256": "eca43cac215b76eac1f97001d26ddb5a13947afe397091eefc759be9c6bb2e4b",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/layout/text-layout.d.ts",
+      "size": 1532,
+      "sha256": "32cf031d28893a891bdd599706cc6fa931cb38446c44a7d37ac0bafe3b8f99ca",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/layout/text-layout.js",
+      "size": 17209,
+      "sha256": "3ec79c354ff437ef4c32b4884439dc25e27eb5af2943c80d2342afbbee65726c",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/manifest.json",
+      "size": 370,
+      "sha256": "8046d42ba3044ceb071a69aad17b2c25b22bea92bcb90411917efc69b2af3da0",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/playback/media.d.ts",
+      "size": 438,
+      "sha256": "f6f8998048edd8beea8b57cafb09201d89655144ae0d5feb2dd74c9635b91bbe",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/playback/media.js",
+      "size": 1658,
+      "sha256": "eb65ceed069d992d9954dacecf78f033cadd20d9a41681c6ac443b534c157236",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/playback/navigation.d.ts",
+      "size": 231,
+      "sha256": "308e560cae4e5d89841365a8a5f06273030cbf9c4aa8e2064834367efc101240",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/playback/navigation.js",
+      "size": 915,
+      "sha256": "20ce41a7ec3c3080842bf9fa7871afdcd6be2ea2b43aac4456c4a7ff12247120",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/playback/timeline.d.ts",
+      "size": 1684,
+      "sha256": "c1f60eb8265d82c80e40327268940f99f84eea44a9df4c944d96eed8c12c08dd",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/playback/timeline.js",
+      "size": 8045,
+      "sha256": "4d14dff5209ed8ed3127db8f485a62816ca80d38555e31f616043157972c83e2",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/playback/transitions.d.ts",
+      "size": 624,
+      "sha256": "834eae3d738349350f01f4f4e3b86afcfcf75ffe6466a9b316230a0ad6a9bc64",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/playback/transitions.js",
+      "size": 2553,
+      "sha256": "1ab63a7ed485fd3d539ab89b99ebfde062e34aae98ce50c9d4435d811ec45d44",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/animation.d.ts",
+      "size": 396,
+      "sha256": "788bb743d5ab1815ab635b489e46a4d6684c75a724ff308cfb06f98cd29460b6",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/animation.js",
+      "size": 4794,
+      "sha256": "ae463b0eda1c2a8ea316cd606a38cdea19cb36119241f4de8c8abecce4485131",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/constants.d.ts",
+      "size": 2497,
+      "sha256": "576878f9f511d295faf89fb8a6cd6bea7da3a4be1fdf248a25f23c14e6b3d353",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/constants.js",
+      "size": 1818,
+      "sha256": "b14ff55f4e7d8186eda12462f0ef0c9ae305deac29ada80fd9c703b92097c347",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/drawing.d.ts",
+      "size": 1003,
+      "sha256": "ddc3cf432e3bc9cbf87de798e66e19d04b84b356be85ba035b86a4d073018983",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/drawing.js",
+      "size": 32278,
+      "sha256": "0f91d43328f3d0837d9313a3d42ae21b8f2e7bf43c20704d7cbb8c6868ac4b72",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/encryption.d.ts",
+      "size": 814,
+      "sha256": "9a4bd217094fc4772019e9a5b8a98e65fb4afaf64997de7482ed74cf4e50abe5",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/encryption.js",
+      "size": 15022,
+      "sha256": "fe3e252cd405a98f9ba35fa6fe77ee73d313572671972c8c71bda0a47309c3cf",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/extras.d.ts",
+      "size": 1197,
+      "sha256": "bf4867f1c4091e8adce56ddb1fbaf1ea789abf4b17c6247494ea4e2c2c888a9e",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/extras.js",
+      "size": 14157,
+      "sha256": "bc189ca07e33490d7f48928a9540d6eb8f7446603ca898ae9e7c40541988a45e",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/geometry.d.ts",
+      "size": 1520,
+      "sha256": "4439fd34920ab8e5400222cbab5ace9ea0fe03fbb1424626afd790859926a22d",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/geometry.js",
+      "size": 21827,
+      "sha256": "c8c98d8d9172b2e59bd80cf675b7ad9df152374b4f23e7aafd1e8b23dfb44a58",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/headers-footers.d.ts",
+      "size": 831,
+      "sha256": "de223622b7723fccc9afe9d76e8c4a2bdf4fe769c0f56371959ee41a64871594",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/headers-footers.js",
+      "size": 4637,
+      "sha256": "1aa1e7dcc4e2b76a3d1a7e9ff5464ce6140c12e9047e39d653c80221d441f2e5",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/interactions.d.ts",
+      "size": 1045,
+      "sha256": "c70e4d0c347e685f5c77a7d79384f6ef315f206398ed4229f069e873855d79e4",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/interactions.js",
+      "size": 5319,
+      "sha256": "888fa71a1ef8e8203ac34ef34bff960bcc52c5485cc26b9dae48cedda8cac8ef",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/parser.d.ts",
+      "size": 718,
+      "sha256": "8d47f860cf7cc999e20b9ab3918094dd15905b448b4d011e6ea281b840f5588c",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/parser.js",
+      "size": 23640,
+      "sha256": "cd130099022ac9d98cd4ca450ac887a63a0a7ca48d56e81faa276d83d83878bc",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/pictures.d.ts",
+      "size": 814,
+      "sha256": "c1b1b6eb55648196c4823c9a03554a8e25d791e32f8303107e5023b2d75bc50f",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/pictures.js",
+      "size": 12699,
+      "sha256": "e70f219ef585ec5b5cbd3c3ef673e29023bfc611860c56d30e0f82613ac0f407",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/records.d.ts",
+      "size": 738,
+      "sha256": "1b52bb09b50fd1023c09719747114f92c8a6340b745c3c467651498ba4b2e70b",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/records.js",
+      "size": 2697,
+      "sha256": "471dbdefd6815886435ee8486ae91bf082baaddbf3b60952e9e773f42a146064",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/text.d.ts",
+      "size": 1199,
+      "sha256": "f2d3c0759956754ad1cd13913afd841fecef97c1e8bff86967cf30ee5ec5bd27",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/ppt/text.js",
+      "size": 35410,
+      "sha256": "000c5fb3428090ad497fd31aa7d0774193c987b8baad38e9e95898185555b818",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/pptjs.browser.js",
+      "size": 573455,
+      "sha256": "4892c9b8286f2885129c321431a8ba0632c690375bf6fc2f94c5db73eff906c8",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/pptjs.mjs",
+      "size": 573933,
+      "sha256": "da1d42a07d3e9b0c3bca5fef05fd04f063273f857ef64caaa61d3300a22e7cb4",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/pptjs.worker.js",
+      "size": 573351,
+      "sha256": "90dc709a3fffdf1588431333c57bd1ae8422a86dc7baf502fd2af671bef1eb6d",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/effects.d.ts",
+      "size": 1196,
+      "sha256": "8b3b9d04db76cc70d9af99aabd4dff73638272918459d2fac04214edf601e2cb",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/effects.js",
+      "size": 9772,
+      "sha256": "d92f5ef485609178804bbc4834a1a2a3d46fdc0b2eabf2776f26a0fd4b5e66ee",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/fields.d.ts",
+      "size": 545,
+      "sha256": "0d9ce33efe1bcbe2b1005ea06d0bffd47f974934233127075527c0ba17e1a919",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/fields.js",
+      "size": 12566,
+      "sha256": "305014e97d1547e8bd5939372ea8a6eec4841a7e3a2a402479758ac355951ef1",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/geometry.d.ts",
+      "size": 608,
+      "sha256": "93cee133021be28b6b781681ac24fb39f79af6b7d382e3e75bfb82e7ab84eea8",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/geometry.js",
+      "size": 9191,
+      "sha256": "5a8c03411d44ff1259c29646d26d0607bbfba8bf45f20f6a4e58b67fe0af6964",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/safe.d.ts",
+      "size": 850,
+      "sha256": "7f43a307bf61a72b01c188c274fa44014156d24c21ff2e7a252f73227fb02842",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/safe.js",
+      "size": 3492,
+      "sha256": "3440f296d6733daa1a527d9a7b57a270a24ae2e0a524641a7bea0acc89ac1c4b",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/svg.d.ts",
+      "size": 511,
+      "sha256": "64dcbbbc8be7c77a980fb206a58dabaa522a63cc8af264b32886fa1a1b43045d",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/svg.js",
+      "size": 22152,
+      "sha256": "32545bd2b401cbafb976987d112da557a147592e64ec30e7466471f7159edb61",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/text.d.ts",
+      "size": 453,
+      "sha256": "787e5ce7eeb5eb2eb2d05dc25b53a2ff6689842211c4815e1573010a2d5a2398",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/text.js",
+      "size": 16955,
+      "sha256": "969787aa70bb724eee8c4e685a45377b8abe4e6f0c7fd5c4e967d9a1524127a4",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/three-d.d.ts",
+      "size": 1245,
+      "sha256": "286064a2f87f16f0e16ebf96e161558681bf6602c80356e00a6af12b167bbc30",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/three-d.js",
+      "size": 13387,
+      "sha256": "3543cb106aeb8f2c6af2c792a177ac374546f32112117ad94a12d0ac1287b9f7",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/wordart.d.ts",
+      "size": 1134,
+      "sha256": "d3d0cacf87eeac057602f38e4cfb963e71871dbb6f1374aa8a4704971d45634d",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/render/wordart.js",
+      "size": 11210,
+      "sha256": "57806b593e910d41fcb8890f7a08857efc1ab998cb1f47f02fa2d5b806758ea6",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/runtime.d.ts",
+      "size": 4845,
+      "sha256": "ce8993ac33e470ac4a2fa04da1fa88bfb29a3dabd5a5c5695ab98f29799a967c",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/runtime.js",
+      "size": 14540,
+      "sha256": "39733abfc315999e52d34af022460b5b2b70de9fb4f47133fb6ad90dd0f217d5",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/types.d.ts",
+      "size": 13811,
+      "sha256": "7b1c57fd3081dfb8fc60fe8e3bf4e817e68255acc7fb24f344f1908be671f6cd",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/types.js",
+      "size": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/viewer.d.ts",
+      "size": 255,
+      "sha256": "8696337fb86ee16c7a736443b272d0cf56c3ac7d8481fe53356b47bc40357372",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/viewer.js",
+      "size": 15042,
+      "sha256": "d7de7ccdc901cf6629475187a1dbd82e36cd9954df716ae29bf1f5cda026e984",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/worker-client.d.ts",
+      "size": 1140,
+      "sha256": "57a02aa2edd0800a3cc4935ae4ad451357d915836c673e0d6cca45134c525555",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/worker-client.js",
+      "size": 4032,
+      "sha256": "c46088b2e526fc071c911bd19cabf4658e45ddac84edf31ade860a2e25b4b00a",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/worker.d.ts",
+      "size": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-presentation-binary"
+      ]
+    },
+    {
+      "path": "vendor/ppt/dist/worker.js",
+      "size": 1327,
+      "sha256": "b8b7211a0724f1c0e2f2b6276acbeb527148760c8d138f78e0f1f122aa601c94",
       "ownership": "managed",
       "copyGroups": [
         "office-presentation-binary"
@@ -24834,26 +25689,17 @@
     },
     {
       "path": "vendor/ppt/LICENSE",
-      "size": 5970,
-      "sha256": "fa3378d3e005fc6096e9da42d7fd53ea3a9742315560271369e0d958af2764f6",
+      "size": 9140,
+      "sha256": "55ce5d9fb8138a058b60c431cb9e68e13dd3f90691f73a757e38f06fed81e69b",
       "ownership": "managed",
       "copyGroups": [
         "office-presentation-binary"
       ]
     },
     {
-      "path": "vendor/ppt/manifest.json",
-      "size": 1656,
-      "sha256": "05193627f01227fc5fa45a15888f27288099dcd49e7b42ed92045225a5cc0dca",
-      "ownership": "managed",
-      "copyGroups": [
-        "office-presentation-binary"
-      ]
-    },
-    {
-      "path": "vendor/ppt/NOTICE",
-      "size": 10493,
-      "sha256": "6b57bc92d0cb360a1aee691a3374ccf722037422cbbec8693607cce5859eb2d4",
+      "path": "vendor/ppt/NOTICE.md",
+      "size": 5712,
+      "sha256": "c458b1c7bdbb66b4f00bcc1b6126ca1ba3ba2cd516db26f4e883711cae806c7c",
       "ownership": "managed",
       "copyGroups": [
         "office-presentation-binary"
@@ -24861,44 +25707,35 @@
     },
     {
       "path": "vendor/ppt/package.json",
-      "size": 1348,
-      "sha256": "dd62e3e3ea70f05f29ae2e84ba6eb3800a5942356f8330034ef967774e81a3fd",
+      "size": 2352,
+      "sha256": "27d196141d9894afaeb08b45e7b59c2f5669d40523c43554c84de01f0364310f",
       "ownership": "managed",
       "copyGroups": [
         "office-presentation-binary"
       ]
     },
     {
-      "path": "vendor/ppt/ppt-font-cjk.otf",
-      "size": 16437364,
-      "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+      "path": "vendor/ppt/README.md",
+      "size": 5276,
+      "sha256": "f5415a9f7ec87a4ab140d66ac6f0e3783e79b1501ad91812171fbecec1b093d1",
       "ownership": "managed",
       "copyGroups": [
         "office-presentation-binary"
       ]
     },
     {
-      "path": "vendor/ppt/ppt-native.wasm",
-      "size": 1555542,
-      "sha256": "00adf3b25554cb44000c7213eb4a8f86086ecb211dfef5306f524c2f29248c5d",
+      "path": "vendor/pptx/licenses/THIRD_PARTY_LICENSES.txt",
+      "size": 38981,
+      "sha256": "417f328e10d5d7cec156b019e8a2c723f5a675922e2a8a481ff18bbc3d7ab8cd",
       "ownership": "managed",
       "copyGroups": [
-        "office-presentation-binary"
-      ]
-    },
-    {
-      "path": "vendor/ppt/worker.mjs",
-      "size": 58449,
-      "sha256": "559f91d2727b44532ca99c1fda188fa7eaa365a3437596abe4e1bb0961c39724",
-      "ownership": "managed",
-      "copyGroups": [
-        "office-presentation-binary"
+        "office-presentation"
       ]
     },
     {
       "path": "vendor/pptx/pptx.worker.js",
-      "size": 491359,
-      "sha256": "682bd2da46fe7e29529b4b33c6728ca4638622b640cf0611e72573e7abd5a122",
+      "size": 496192,
+      "sha256": "fa041259ee3ffa697b97459b3305be1e630a5c5d9b7e7f0edfaf690208b5469d",
       "ownership": "managed",
       "copyGroups": [
         "office-presentation"
@@ -24935,6 +25772,24 @@
       "path": "vendor/wordperfect/licenses/LICENSE.MPL-2.0.txt",
       "size": 16726,
       "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-wordperfect"
+      ]
+    },
+    {
+      "path": "vendor/wordperfect/licenses/LICENSE.POLE-RVNGOLEStream.cpp.txt",
+      "size": 1869,
+      "sha256": "1a04bf9e2eeb4b0fa2ac5e21fb414417b1afc0d444881b893e0c6a4a3e3fde41",
+      "ownership": "managed",
+      "copyGroups": [
+        "office-wordperfect"
+      ]
+    },
+    {
+      "path": "vendor/wordperfect/licenses/LICENSE.POLE-RVNGOLEStream.h.txt",
+      "size": 1633,
+      "sha256": "b64785f0016b464ab95671932f2b000cab1d792d822afbd3a4975b720c3becd4",
       "ownership": "managed",
       "copyGroups": [
         "office-wordperfect"
@@ -25041,8 +25896,8 @@
     },
     {
       "path": "vendor/wordperfect/THIRD_PARTY_NOTICES.md",
-      "size": 2239,
-      "sha256": "5104aac8a297704a2136a72f50752b122619e5972781e67d3707ea11c4c8def5",
+      "size": 6285,
+      "sha256": "c6a09b7fd07ca156ad0b59e021d7722b52b5d9481023dfcdd20c9ca2bb46d068",
       "ownership": "managed",
       "copyGroups": [
         "office-wordperfect"
@@ -25059,8 +25914,8 @@
     },
     {
       "path": "vendor/xlsx/licenses/THIRD_PARTY_LICENSES.txt",
-      "size": 76320,
-      "sha256": "cb601b1ed88a83b18a79f08e122879b979d7f71f99f93b7513be189ccbf1ba2f",
+      "size": 76319,
+      "sha256": "1057055b5a6e2ddf29549a57eeb1e8c9de8c74de43701439694fa0ca8c248f47",
       "ownership": "managed",
       "copyGroups": [
         "spreadsheet-openxml"
@@ -25068,8 +25923,8 @@
     },
     {
       "path": "vendor/xlsx/sheet.worker.js",
-      "size": 914492,
-      "sha256": "e6531dfee21249f831d788476bb922b67073b32c3459228b65f87c97c69aa300",
+      "size": 794250,
+      "sha256": "1a0f613250b7e63ab44d5c523e2e4c9751c61dbceb462d04e20f6956719d3310",
       "ownership": "managed",
       "copyGroups": [
         "spreadsheet-openxml"
@@ -25077,8 +25932,8 @@
     },
     {
       "path": "wasm/cad/0.8.0/CORRESPONDING_SOURCE_NOTICE.txt",
-      "size": 3560,
-      "sha256": "d3bfec722e53263e9531a103496ed457a3e5e40ca5908124e7e7b5cb134821eb",
+      "size": 3677,
+      "sha256": "5214c1b628236657128341b5c52bbee3ee84fed9b0f3560307640a4a1ce3dd57",
       "ownership": "managed",
       "copyGroups": [
         "cad"
@@ -25086,8 +25941,8 @@
     },
     {
       "path": "wasm/cad/0.8.0/dwfv-render.wasm",
-      "size": 4916,
-      "sha256": "f537c5b05cbfc744578110ce49a7fdf97a7d6bdb2b1dff849ad4330f7997140e",
+      "size": 4270,
+      "sha256": "2897e82d70f42e97acb6a468a706062d0f9bc1e8e4a65a7793cee3f60fb935ff",
       "ownership": "managed",
       "copyGroups": [
         "cad"
@@ -25095,8 +25950,8 @@
     },
     {
       "path": "wasm/cad/0.8.0/dwg-worker.js",
-      "size": 165157,
-      "sha256": "3bdd58fbbe5960720154109fc68b790c3e607ac95fa080e6245595240e5de3a1",
+      "size": 172443,
+      "sha256": "ffeb9e6315d21cf6e5e3a063211583d0089f4deb7c5c663fdda0283ac54b75a4",
       "ownership": "managed",
       "copyGroups": [
         "cad"
@@ -25148,34 +26003,34 @@
       ]
     },
     {
-      "path": "wasm/cad/0.8.3/CORRESPONDING_SOURCE_NOTICE.txt",
-      "size": 3560,
-      "sha256": "d3bfec722e53263e9531a103496ed457a3e5e40ca5908124e7e7b5cb134821eb",
+      "path": "wasm/cad/0.8.4/CORRESPONDING_SOURCE_NOTICE.txt",
+      "size": 3677,
+      "sha256": "5214c1b628236657128341b5c52bbee3ee84fed9b0f3560307640a4a1ce3dd57",
       "ownership": "managed",
       "copyGroups": [
         "cad"
       ]
     },
     {
-      "path": "wasm/cad/0.8.3/dwfv-render.wasm",
-      "size": 4916,
-      "sha256": "f537c5b05cbfc744578110ce49a7fdf97a7d6bdb2b1dff849ad4330f7997140e",
+      "path": "wasm/cad/0.8.4/dwfv-render.wasm",
+      "size": 4270,
+      "sha256": "2897e82d70f42e97acb6a468a706062d0f9bc1e8e4a65a7793cee3f60fb935ff",
       "ownership": "managed",
       "copyGroups": [
         "cad"
       ]
     },
     {
-      "path": "wasm/cad/0.8.3/dwg-worker.js",
-      "size": 165157,
-      "sha256": "3bdd58fbbe5960720154109fc68b790c3e607ac95fa080e6245595240e5de3a1",
+      "path": "wasm/cad/0.8.4/dwg-worker.js",
+      "size": 172443,
+      "sha256": "ffeb9e6315d21cf6e5e3a063211583d0089f4deb7c5c663fdda0283ac54b75a4",
       "ownership": "managed",
       "copyGroups": [
         "cad"
       ]
     },
     {
-      "path": "wasm/cad/0.8.3/GPL-3.0.txt",
+      "path": "wasm/cad/0.8.4/GPL-3.0.txt",
       "size": 35147,
       "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
       "ownership": "managed",
@@ -25184,7 +26039,7 @@
       ]
     },
     {
-      "path": "wasm/cad/0.8.3/libredwg-web.js",
+      "path": "wasm/cad/0.8.4/libredwg-web.js",
       "size": 110192,
       "sha256": "62deaef11c2d6cf8fd0a0ee83d29120ca40bdabc2cdd9baa1f7911410bf9d73f",
       "ownership": "managed",
@@ -25193,7 +26048,7 @@
       ]
     },
     {
-      "path": "wasm/cad/0.8.3/libredwg-web.wasm",
+      "path": "wasm/cad/0.8.4/libredwg-web.wasm",
       "size": 9960337,
       "sha256": "d8b78f6d5e63e6e178cf7343cfd08ebe798d75b6754c593e15d8f948b823e038",
       "ownership": "managed",
@@ -25202,7 +26057,7 @@
       ]
     },
     {
-      "path": "wasm/cad/0.8.3/LICENSE",
+      "path": "wasm/cad/0.8.4/LICENSE",
       "size": 34020,
       "sha256": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee",
       "ownership": "managed",
@@ -25211,7 +26066,7 @@
       ]
     },
     {
-      "path": "wasm/cad/0.8.3/NOTICE",
+      "path": "wasm/cad/0.8.4/NOTICE",
       "size": 772,
       "sha256": "a6f4f2d3dacfe44c2d3c9f8860aa3b8a1f64d4d61b749f4c53af247dd9df4a83",
       "ownership": "managed",
@@ -25221,8 +26076,8 @@
     },
     {
       "path": "wasm/cad/dwfv-render.wasm",
-      "size": 4916,
-      "sha256": "f537c5b05cbfc744578110ce49a7fdf97a7d6bdb2b1dff849ad4330f7997140e",
+      "size": 4270,
+      "sha256": "2897e82d70f42e97acb6a468a706062d0f9bc1e8e4a65a7793cee3f60fb935ff",
       "ownership": "managed",
       "copyGroups": [
         "cad"
@@ -25230,8 +26085,8 @@
     },
     {
       "path": "wasm/cad/dwg-worker.js",
-      "size": 165157,
-      "sha256": "3bdd58fbbe5960720154109fc68b790c3e607ac95fa080e6245595240e5de3a1",
+      "size": 172443,
+      "sha256": "ffeb9e6315d21cf6e5e3a063211583d0089f4deb7c5c663fdda0283ac54b75a4",
       "ownership": "managed",
       "copyGroups": [
         "cad"
@@ -25266,8 +26121,8 @@
     },
     {
       "path": "wasm/data/sql-wasm.wasm",
-      "size": 659730,
-      "sha256": "438c88f666dc054ce4e9395f80fe9db4218b1a3c379960454880f048a7898aed",
+      "size": 688197,
+      "sha256": "43bbcdd44287e5a2db3b6b5af34b1a3485a7a441285d247976c1ebe3c61f8dbf",
       "ownership": "managed",
       "copyGroups": [
         "data-asset"
@@ -25553,5 +26408,5 @@
       ]
     }
   ],
-  "assetManifestSha256": "a50573272d07f64ab6826b1dc9cb750891b2d7ce393a7a484ce9c8933a4993f1"
+  "assetManifestSha256": "52f3c32ba4efaf11b09dbe8ea30705aeae4d16a188f1767e962984829d31b9dc"
 }

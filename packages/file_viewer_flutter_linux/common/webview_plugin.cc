@@ -4,7 +4,7 @@
 #include <include/wrapper/cef_library_loader.h>
 #endif
 
-#include <math.h>
+#include <cmath>
 #include <memory>
 #include <thread>
 #include <iostream>

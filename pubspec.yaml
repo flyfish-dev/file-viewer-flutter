@@ -1,6 +1,6 @@
 name: file_viewer_flutter
 description: Offline File Viewer widget with application-scoped warm-up and reusable document sessions.
-version: 0.1.0-dev.2
+version: 0.1.0-dev.3
 homepage: https://flutter.file-viewer.app
 repository: https://github.com/flyfish-dev/file-viewer-flutter
 issue_tracker: https://github.com/flyfish-dev/file-viewer-flutter/issues
@@ -22,6 +22,7 @@ environment:
   sdk: '>=3.13.0 <4.0.0'
   flutter: '>=3.47.0'
 dependencies:
+  material_ui: ^1.12.0
   flutter:
     sdk: flutter
   # Use only the required federated adapters. The umbrella package also brings
@@ -36,12 +37,12 @@ dependencies:
   path: ^1.9.1
   path_provider: ^2.1.5
   xml: ^7.1.0
-  file_viewer_flutter_assets: 0.1.0-dev.2
-  file_viewer_flutter_assets_cad: 0.1.0-dev.2
-  file_viewer_flutter_assets_drawing: 0.1.0-dev.2
-  file_viewer_flutter_assets_typst: 0.1.0-dev.2
-  file_viewer_flutter_linux: 0.1.0-dev.2
-  file_viewer_flutter_macos: 0.1.0-dev.2
+  file_viewer_flutter_assets: 0.1.0-dev.3
+  file_viewer_flutter_assets_cad: 0.1.0-dev.3
+  file_viewer_flutter_assets_drawing: 0.1.0-dev.3
+  file_viewer_flutter_assets_typst: 0.1.0-dev.3
+  file_viewer_flutter_linux: 0.1.0-dev.3
+  file_viewer_flutter_macos: 0.1.0-dev.3
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Displays delayed CEF tooltip text in the Flutter overlay above its view.
 class WebviewTooltip {
