@@ -103,42 +103,42 @@ packages:
       path: "packages/file_viewer_flutter_assets"
       relative: true
     source: path
-    version: "0.1.0-dev.3"
+    version: "0.1.0-dev.4"
   file_viewer_flutter_assets_cad:
     dependency: "direct main"
     description:
       path: "packages/file_viewer_flutter_assets_cad"
       relative: true
     source: path
-    version: "0.1.0-dev.3"
+    version: "0.1.0-dev.4"
   file_viewer_flutter_assets_drawing:
     dependency: "direct main"
     description:
       path: "packages/file_viewer_flutter_assets_drawing"
       relative: true
     source: path
-    version: "0.1.0-dev.3"
+    version: "0.1.0-dev.4"
   file_viewer_flutter_assets_typst:
     dependency: "direct main"
     description:
       path: "packages/file_viewer_flutter_assets_typst"
       relative: true
     source: path
-    version: "0.1.0-dev.3"
+    version: "0.1.0-dev.4"
   file_viewer_flutter_linux:
     dependency: "direct main"
     description:
       path: "packages/file_viewer_flutter_linux"
       relative: true
     source: path
-    version: "0.1.0-dev.3"
+    version: "0.1.0-dev.4"
   file_viewer_flutter_macos:
     dependency: "direct main"
     description:
       path: "packages/file_viewer_flutter_macos"
       relative: true
     source: path
-    version: "0.1.0-dev.3"
+    version: "0.1.0-dev.4"
   flutter:
     dependency: "direct main"
     description: flutter

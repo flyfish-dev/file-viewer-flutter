@@ -1,6 +1,6 @@
 # Publishing the package family
 
-Publish `0.1.0-dev.3` resource and platform packages before the app-facing
+Publish `0.1.0-dev.4` resource and platform packages before the app-facing
 `file_viewer_flutter` package. The publisher is `flyfish.dev`. Keep the release
 at development-preview status until the qualification gates pass.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-dev.4
+
+- Add an opt-in, offline Office and media SDK download with the same Flutter API.
+- Keep the default hosted package and full SDK unchanged in file-format coverage.
+
 ## 0.1.0-dev.3
 
 - Upgrade the bundled offline engine to the public File Viewer 3.4.0 release.

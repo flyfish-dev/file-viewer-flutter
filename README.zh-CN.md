@@ -26,7 +26,7 @@
 
 File Viewer for Flutter 将 [File Viewer](https://github.com/flyfish-dev/file-viewer) 的共享渲染核心接入 Flutter 应用。本仓库维护 Flutter 组件、控制器、应用生命周期、原生 WebView 适配器和离线资源包；文档渲染引擎及浏览器生态集成由主仓库维护。
 
-> **源码及离线 SDK 预览版：`0.1.0-dev.3`。** 目标平台包括 Android、iOS、Web、Windows、macOS 与 Linux。实际构建和样例验证范围见[兼容性矩阵](docs/qualification.md)，用于生产前请验证自己的设备和业务文件集。
+> **源码及离线 SDK 预览版：`0.1.0-dev.4`。** 目标平台包括 Android、iOS、Web、Windows、macOS 与 Linux。实际构建和样例验证范围见[兼容性矩阵](docs/qualification.md)，用于生产前请验证自己的设备和业务文件集。
 
 ## 核心能力
 
@@ -48,7 +48,7 @@ File Viewer for Flutter 将 [File Viewer](https://github.com/flyfish-dev/file-vi
 
 ```yaml
 dependencies:
-  file_viewer_flutter: 0.1.0-dev.3
+  file_viewer_flutter: 0.1.0-dev.4
   material_ui: ^1.12.0
 ```
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-dev.4
+
+- Keep the full offline resources version-locked to the SDK; upstream assets are unchanged.
+
 ## 0.1.0-dev.3
 
 - Refresh the offline bundle and upstream notices from File Viewer 3.4.0.
