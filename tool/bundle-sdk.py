@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a complete path-dependency SDK from reviewed source and asset shards."""
 import hashlib
+import argparse
 import gzip
 import json
 from pathlib import Path
@@ -10,9 +11,14 @@ import subprocess
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--profile', choices=['full', 'office-media'], default='full')
+PROFILE = parser.parse_args().profile
+SLIM = PROFILE != 'full'
 PUBSPEC = (ROOT / 'pubspec.yaml').read_text()
 VERSION = re.search(r'^version: (.+)$', PUBSPEC, re.M).group(1)
-OUTPUT = ROOT / '.release' / 'sdk' / f'file_viewer_flutter-{VERSION}'
+SUFFIX = f'-{PROFILE}' if SLIM else ''
+OUTPUT = ROOT / '.release' / 'sdk' / f'file_viewer_flutter-{VERSION}{SUFFIX}'
 PACKAGES = [
     'file_viewer_flutter_assets', 'file_viewer_flutter_assets_cad',
     'file_viewer_flutter_assets_drawing', 'file_viewer_flutter_assets_typst',
@@ -39,8 +45,34 @@ def ignore(directory, names):
 if OUTPUT.exists():
     shutil.rmtree(OUTPUT)
 OUTPUT.mkdir(parents=True)
-for name in ['lib', 'bin', 'windows', 'packages', 'docs', 'example']:
+for name in ['lib', 'bin', 'windows', 'docs', *([] if SLIM else ['example'])]:
     shutil.copytree(ROOT / name, OUTPUT / name, ignore=ignore, symlinks=True)
+generated = ROOT / '.build' / 'profiles' / PROFILE
+if SLIM:
+    subprocess.run(['node', str(ROOT / 'tool/build-runtime.mjs'), '--profile=' + PROFILE],
+                   cwd=ROOT, check=True)
+    shutil.copyfile(generated / 'js-dependency-graph.json', OUTPUT / 'JS-DEPENDENCIES.json')
+    # The host package name, native adapters and Dart imports remain unchanged.
+    # Both the pub dependency graph and cold-start manifest registry must agree.
+    selected_assets = {'base': 'file_viewer_flutter_assets'}
+    registry = OUTPUT / 'lib/src/resources/asset_packages.dart'
+    registry.write_text('/// Generated from the SDK build profile.\n'
+                        'const viewerAssetPackages = <String, String>{\n' +
+                        ''.join(f"  '{key}': '{name}',\n" for key, name in selected_assets.items()) +
+                        '};\n')
+    for name in list(PACKAGES):
+        if name.startswith('file_viewer_flutter_assets') and name not in selected_assets.values():
+            PUBSPEC, count = re.subn(rf'^  {re.escape(name)}: {re.escape(VERSION)}\n', '',
+                                    PUBSPEC, flags=re.M)
+            if count != 1:
+                raise RuntimeError(f'Missing optional package declaration: {name}')
+            PACKAGES.remove(name)
+for name in PACKAGES:
+    if SLIM and name in selected_assets.values():
+        shutil.copytree(generated / 'packages' / name, OUTPUT / 'packages' / name)
+    else:
+        shutil.copytree(ROOT / 'packages' / name, OUTPUT / 'packages' / name,
+                        ignore=ignore, symlinks=True)
 for name in ['README.md', 'README.zh-CN.md', 'LICENSE', 'CHANGELOG.md', 'analysis_options.yaml', '.pubignore']:
     shutil.copy2(ROOT / name, OUTPUT / name)
 for name in PACKAGES:
@@ -64,10 +96,11 @@ for name in PACKAGES:
         if len(data) != entry['size'] or hashlib.sha256(data).hexdigest() != entry['sha256']:
             raise RuntimeError(f'SDK resource checksum mismatch: {name}/{entry["path"]}')
 # The example obtains local transitive dependencies from the bundled root.
-example = OUTPUT / 'example' / 'pubspec.yaml'
-content = example.read_text()
-content = re.sub(r'^dependency_overrides:\n(?:[ \t].*\n|\n)*', '', content, flags=re.M)
-example.write_text(content)
+if not SLIM:
+    example = OUTPUT / 'example' / 'pubspec.yaml'
+    content = example.read_text()
+    content = re.sub(r'^dependency_overrides:\n(?:[ \t].*\n|\n)*', '', content, flags=re.M)
+    example.write_text(content)
 entries = []
 for path in sorted(OUTPUT.rglob('*')):
     if path.is_symlink():
@@ -76,8 +109,9 @@ for path in sorted(OUTPUT.rglob('*')):
         data = path.read_bytes()
         entries.append({'path': path.relative_to(OUTPUT).as_posix(), 'size': len(data),
                         'sha256': hashlib.sha256(data).hexdigest()})
-(OUTPUT / 'SDK-MANIFEST.json').write_text(json.dumps({'version': VERSION, 'files': entries}, indent=2) + '\n')
-archive = ROOT / '.release' / f'file_viewer_flutter-{VERSION}-sdk.tar.gz'
+metadata = {'version': VERSION, **({'profile': PROFILE} if SLIM else {}), 'files': entries}
+(OUTPUT / 'SDK-MANIFEST.json').write_text(json.dumps(metadata, indent=2) + '\n')
+archive = ROOT / '.release' / f'file_viewer_flutter-{VERSION}{SUFFIX}-sdk.tar.gz'
 epoch = int(json.loads((ROOT / 'runtime/package.json').read_text())['sourceDateEpoch'])
 def canonical(info):
     info.uid = info.gid = 0

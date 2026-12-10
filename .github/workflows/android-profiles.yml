@@ -1,0 +1,64 @@
+name: Measure Android build profiles
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'runtime/**'
+      - 'packages/**'
+      - 'lib/**'
+      - 'tool/*profile*'
+      - 'tool/build-runtime.mjs'
+      - 'tool/bundle-sdk.py'
+      - '.github/workflows/android-profiles.yml'
+permissions:
+  contents: read
+jobs:
+  arm64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Install the same pinned Flutter as release qualification
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          git -C "$RUNNER_TEMP/flutter" checkout 9584c6713b324636289d067944a46fd6b49df14b
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Pin the Android toolchain for both release builds
+        run: |
+          test -x "$JAVA_HOME_21_X64/bin/javac"
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          flutter config --jdk-dir="$JAVA_HOME_21_X64"
+          "$JAVA_HOME_21_X64/bin/java" -version
+          flutter --version
+      - run: npm ci --prefix runtime --ignore-scripts --no-audit
+      - run: python3 tool/bundle-sdk.py && python3 tool/bundle-sdk.py --profile office-media
+      - run: bash tool/benchmark-android-profiles.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: arm64-viewer-size-report
+          path: .release/android-profile-sizes.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+  offline-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: npm ci --prefix runtime --ignore-scripts --no-audit
+      - run: node tool/build-runtime.mjs --profile=office-media
+      - name: Test local renderer behavior with owned fixtures and no external requests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-writer libreoffice-calc libreoffice-impress ffmpeg fonts-noto-cjk
+          node runtime/node_modules/playwright/cli.js install --with-deps chromium --only-shell
+          python3 tool/create-profile-fixtures.py
+          node tool/verify-profile.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: offline-browser-report
+          path: .build/profile-browser.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

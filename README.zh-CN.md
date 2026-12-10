@@ -30,6 +30,8 @@ File Viewer for Flutter 将 [File Viewer](https://github.com/flyfish-dev/file-vi
 
 ## 核心能力
 
+只需要 Office、音视频、文本和压缩包？使用[离线精简配置](docs/build-profiles.md)，不改 Flutter 组件，也不把其他渲染器打进安装包。
+
 - **统一的 Flutter API**：支持应用资产、本地路径、内存字节及带鉴权的 HTTP(S) 文件。
 - **本地渲染、资源随包分发**：运行时无需公共 CDN、远程预览服务或引擎下载。
 - **应用级预热与会话复用**：减少反复打开预览时的初始化工作。
