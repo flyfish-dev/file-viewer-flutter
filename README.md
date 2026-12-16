@@ -9,7 +9,7 @@
 <p align="center">Preview documents, drawings, images and media offline.</p>
 
 <p align="center">
-  <a href="https://pub.dev/packages/file_viewer_flutter"><img src="https://img.shields.io/pub/v/file_viewer_flutter?include_prereleases&label=pub.dev&color=0891b2" alt="pub.dev package"></a>
+  <a href="https://pub.dev/packages/file_viewer_flutter"><img src="https://img.shields.io/pub/v/file_viewer_flutter?label=pub.dev&color=0891b2" alt="pub.dev package"></a>
   <a href="https://pub.dev/packages/file_viewer_flutter/score"><img src="https://img.shields.io/pub/points/file_viewer_flutter?color=0891b2" alt="pub.dev quality points"></a>
   <a href="https://flutter.dev"><img src="https://img.shields.io/badge/Flutter-%E2%89%A5%203.47-02569B?logo=flutter" alt="Flutter 3.47 or later"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-64748b" alt="Apache 2.0 license"></a>
@@ -26,7 +26,7 @@
 
 File Viewer for Flutter brings the [File Viewer](https://github.com/flyfish-dev/file-viewer) rendering core to Flutter applications. This repository maintains the Flutter widget, controllers, application lifecycle, native WebView adapters and packaged offline resources. The main repository maintains the shared rendering engines and browser integrations.
 
-> **Source / downloadable SDK preview — `0.1.0-dev.5`.** The delivery targets are Android, iOS, Web, Windows, macOS and Linux. Build and fixture evidence is recorded in the [qualification matrix](docs/qualification.md); production adoption requires validation against your devices and document corpus.
+> **File Viewer Flutter 0.1.0** · [pub.dev](https://pub.dev/packages/file_viewer_flutter) · [Offline SDKs](https://github.com/flyfish-dev/file-viewer-flutter/releases/tag/v0.1.0) · [Tested platforms](docs/qualification.md)
 
 ## Why File Viewer for Flutter
 
@@ -48,7 +48,7 @@ For an offline SDK release, extract the SDK archive and use a [local path depend
 
 ```yaml
 dependencies:
-  file_viewer_flutter: 0.1.0-dev.5
+  file_viewer_flutter: 0.1.0
   material_ui: ^1.12.0
 ```
 
@@ -128,13 +128,13 @@ Backgrounding pauses audio/video. The WebView and operating system may suspend o
 | Windows | WebView2 | Checksum-locked Fixed Version runtime |
 | Linux | CEF | Checksum-locked runtime with sandbox enabled |
 
-The previous `0.1.0-dev.2` macOS package was validated on physical Apple Silicon and Intel devices: six document fixtures, nine PPTX/Excel viewport checks, Worker/WASM execution and five session reattachments without parsing again. Exact environments and reproducible checks are recorded in the [qualification matrix](docs/qualification.md).
+For 0.1.0, the mobile tests ran on the Android 16 emulator and iPhone and iPad simulators. See the [qualification matrix](docs/qualification.md) for desktop and Web coverage and earlier hardware results.
 
 Custom SDKs use the public File Viewer `3.4.1` release. The hosted and Office + media builds keep `3.4.0`. In the hosted distribution, four version-locked asset packages—base, CAD, drawing and Typst—are installed together, totaling approximately **217 MiB before application compression**. Bundled Windows and Linux engines add to the installed size. Customer applications need Flutter tooling; Node.js is only required for maintainer builds.
 
 Build machines need the locked desktop archives or a populated archive cache. Set `FILE_VIEWER_OFFLINE_BUILD=1` to fail a desktop build when its cache is missing. Runtime use does not download native engines. Remote documents, embedded external resources, codecs and system WebView versions can still affect individual files.
 
-Print, download and browser-export controls remain hidden in this preview while native output integration is being qualified. See the [qualification matrix](docs/qualification.md) for measured scope and remaining release requirements.
+Print, download and browser export controls are hidden. Implement these actions in the host application if needed.
 
 ## Run the example
 

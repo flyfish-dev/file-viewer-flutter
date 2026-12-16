@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0
+
+- First stable release. Install the hosted package for the full offline viewer or choose an SDK built for specific formats.
+- Reuse preloaded sessions when opening a document. Keep the PDF page visible on narrow screens and preserve the selected slide at the end of a presentation.
+- Upgrade the six companion packages together. The hosted runtime stays on File Viewer 3.4.0. Custom format builds use 3.4.1.
+
 ## 0.1.0-dev.5
 
 - Build an offline SDK with individual extensions, presets or renderer groups. Custom SDKs use File Viewer 3.4.1 and load parsers on first use.

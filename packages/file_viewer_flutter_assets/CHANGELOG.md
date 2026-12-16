@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0
+
+- Keep the selected slide at the end of a presentation, including when the final slide cannot scroll to the top of the viewport.
+
 ## 0.1.0-dev.5
 
 - Support the matching Flutter SDK's deferred warm-up option. The hosted viewer retains File Viewer 3.4.0.

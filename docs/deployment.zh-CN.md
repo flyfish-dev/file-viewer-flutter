@@ -36,9 +36,9 @@ Android、iOS、macOS 使用系统提供的 WebView，系统引擎与字体、�
 
 ## 升级与生产验收
 
-本源码版本为 `0.1.0-dev.5` 开发预览。一起升级整个包族，保留锁文件，重新运行宿主配置差异预览，并在目标设备回归文件首屏、搜索缩放、路由重开、后台恢复与内存压力。
+升级到 `0.1.0` 时请同步更新整套包，保留锁文件，检查宿主配置差异，并在目标设备上复测首屏、搜索、缩放、页面重开、后台恢复与内存压力。
 
-稳定版仍需要实体 iOS、更多设备/系统与代表性文件集、生命周期和性能预算等验收。最新范围见[兼容性矩阵](https://github.com/flyfish-dev/file-viewer-flutter/blob/main/docs/qualification.md)。
+[兼容性矩阵](https://github.com/flyfish-dev/file-viewer-flutter/blob/main/docs/qualification.md)区分了模拟器验收和真机记录。请用实际业务文件在目标设备上测量性能。
 
 ## 许可证与归属
 

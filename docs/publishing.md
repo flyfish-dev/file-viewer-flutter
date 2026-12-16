@@ -1,8 +1,8 @@
 # Publishing the package family
 
-Publish `0.1.0-dev.5` resource and platform packages before the app-facing
-`file_viewer_flutter` package. The publisher is `flyfish.dev`. Keep the release
-at development-preview status until the qualification gates pass.
+Publish `0.1.0` resource and platform packages before the app-facing
+`file_viewer_flutter` package. The publisher is `flyfish.dev`. Record the
+[tested environments](qualification.md) for each release.
 
 Use the official Flutter/Dart pub client and a clean source checkout. Validate
 isolated packages so the repository's top-level `.pubignore` cannot hide files

@@ -60,7 +60,7 @@ await FileViewerRuntime.instance.trimMemory();
 
 ## Background and recovery
 
-Backgrounding pauses current audio/video playback and retains instances while the process and OS allow it. WebView and the OS govern background rendering, Workers and timers; this preview does not implement a general rendering pause. Foregrounding requests a layout refresh, and a renderer-termination event triggers a recovery attempt. Media playback does not resume automatically; the user controls playback. The component requests neither a perpetual iOS background service nor a default Android foreground service.
+Backgrounding pauses current audio/video playback and retains instances while the process and OS allow it. WebView and the OS govern background rendering, Workers and timers. The SDK does not implement a general rendering pause. Foregrounding requests a layout refresh, and a renderer-termination event triggers a recovery attempt. Media playback does not resume automatically; the user controls playback. The component requests neither a perpetual iOS background service nor a default Android foreground service.
 
 The OS can suspend or terminate the entire application. After termination, provide the document source again from your application state rather than relying on an in-memory session.
 
