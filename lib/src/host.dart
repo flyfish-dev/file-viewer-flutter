@@ -17,6 +17,7 @@ class FileViewerHost extends StatefulWidget {
     required this.child,
     this.runtime,
     this.onWarmupError,
+    this.warmUpOnStart = true,
   });
 
   /// Application subtree that can obtain the shared runtime with [of].
@@ -27,6 +28,11 @@ class FileViewerHost extends StatefulWidget {
   /// The host does not dispose it when removed. Call its `shutdown` method when
   /// permanently closing an application-owned runtime.
   final FileViewerRuntime? runtime;
+
+  /// Set to false to defer the viewer surface until a document is opened.
+  ///
+  /// Custom SDKs warm only the shell even when this is true.
+  final bool warmUpOnStart;
 
   /// Receives asynchronous warm-up failures without replacing the application UI.
   ///
@@ -56,7 +62,7 @@ class _FileViewerHostState extends State<FileViewerHost>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
+      if (!mounted || !widget.warmUpOnStart) return;
       unawaited(
         runtime.warmUp().then<void>(
           (_) {},

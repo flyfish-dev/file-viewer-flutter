@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-dev.5
+
+- Support the matching Flutter SDK's deferred warm-up option. The hosted viewer retains File Viewer 3.4.0.
+
 ## 0.1.0-dev.4
 
 - Keep the full offline resources version-locked to the SDK; upstream assets are unchanged.

@@ -6,8 +6,17 @@ import 'package:flutter/widgets.dart';
 import 'controller.dart';
 import 'models.dart';
 import 'platform/surface.dart';
+import 'resources/asset_packages.dart';
 import 'resources/resource_host.dart';
 import 'source.dart';
+
+/// Checks the display name after URL decoding and any explicit name override.
+bool includesFileExtension(String filename, Set<String>? included) {
+  if (included == null) return true;
+  final dot = filename.lastIndexOf('.');
+  return dot > 0 &&
+      included.contains(filename.substring(dot + 1).toLowerCase());
+}
 
 /// Owns one platform surface, document registration and versioned bridge session.
 class FileViewerSession implements ViewerCommands {
@@ -194,6 +203,12 @@ class FileViewerSession implements ViewerCommands {
       throw const FileViewerException(
         FileViewerErrorCode.disposed,
         'Viewer session is no longer available.',
+      );
+    }
+    if (!includesFileExtension(source.filename, fileViewerIncludedFormats)) {
+      throw const FileViewerException(
+        FileViewerErrorCode.unsupportedSource,
+        'This file format is not included in the offline SDK.',
       );
     }
     final effectiveOptions = options ?? _currentOptions;

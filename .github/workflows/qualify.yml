@@ -44,6 +44,11 @@ jobs:
       - run: npm ci --prefix runtime
       - run: npm run check --prefix runtime
       - run: npm test --prefix runtime
+      - name: Verify the custom format registry and a selective build
+        run: |
+          npm ci --prefix runtime/formats --ignore-scripts --no-audit
+          npm test --prefix runtime/formats
+          node tool/build-runtime.mjs --formats=txt,xlsx
       - name: Verify generated resource bytes and manifests
         run: |
           node tool/build-runtime.mjs

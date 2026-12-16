@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-dev.5
+
+- Build an offline SDK with individual extensions, presets or renderer groups. Custom SDKs use File Viewer 3.4.1 and load parsers on first use.
+- Expose the included extensions for file pickers and allow applications to defer viewer warm-up. Keep the hosted engine on 3.4.0.
+
 ## 0.1.0-dev.4
 
 - Add an opt-in, offline Office and media SDK download with the same Flutter API.

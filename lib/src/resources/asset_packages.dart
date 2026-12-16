@@ -8,3 +8,6 @@ const viewerAssetPackages = <String, String>{
   'drawing': 'file_viewer_flutter_assets_drawing',
   'typst': 'file_viewer_flutter_assets_typst',
 };
+
+/// Extension allowlist in a custom SDK, or null for the standard distributions.
+const Set<String>? fileViewerIncludedFormats = null;

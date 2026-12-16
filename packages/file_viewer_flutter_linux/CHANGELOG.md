@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-dev.5
+
+- Align the platform adapter with the 0.1.0-dev.5 SDK. Native behavior is unchanged.
+
 ## 0.1.0-dev.4
 
 - Align this adapter with the SDK release; no platform behavior changes.

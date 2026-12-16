@@ -1,5 +1,37 @@
 # Offline build profiles / 离线构建配置
 
+## Choose formats / 自选格式
+
+自选格式与 uni-app 一起锁定 File Viewer `3.4.1`，覆盖 47 个渲染器、306 个扩展名。默认发行包和旧的 Office + media 预设保持 `3.4.0`。从仓库根目录运行。应用端只依赖生成的 Flutter SDK。Node.js 和完整的 npm 构建依赖仅在制作 SDK 时使用。
+
+```sh
+npm ci --prefix runtime/formats --ignore-scripts --no-audit
+python3 tool/bundle-sdk.py --formats=pdf,docx,xlsx,pptx
+```
+
+同一份 JSON 可以给 uni-app 和 Flutter 使用。例如把下方内容保存为 `file-viewer.config.json`，然后运行 `python3 tool/bundle-sdk.py --config file-viewer.config.json`。
+
+```json
+{ "formats": ["office", "pdf", "zip", "txt"] }
+```
+
+| 需求 / Use case | `--formats` |
+| --- | --- |
+| 只预览 PDF / PDF only | `pdf` |
+| 电子表格与 CSV / Spreadsheets | `xlsx,csv` |
+| Office 与音视频 / Office and media | `office,media` |
+| 工程文件 / Engineering | `engineering` |
+| 文本、图片与压缩包 / Text, images and archives | `txt,@image,@archive` |
+| 所有注册格式，含实验性支持 / All including experimental | `all` |
+
+选择一个扩展名时只放行该后缀。相近格式可能共用解析器。使用 `@渲染器ID` 选中一组，也可以组合 `lite`、`standard`、`office`、`engineering` 和 `media`。压缩包里的文档需要另外选中。各端可用后缀以对应 File Viewer 版本和 SDK 清单为准。媒体的解码能力取决于系统。
+
+使用命令最后显示的 `.release/*-formats-*-sdk.tar.gz`，按下方路径依赖方式接入。检查 `SDK-MANIFEST.json` 中的 `formats` 和 `JS-DEPENDENCIES.json` 中的 `rendererAssetGroups`。应用中可以用 `fileViewerIncludedFormats` 配置文件选择器。默认和旧版预设返回 `null`，表示没有按后缀筛选。自选 SDK 只预热外壳，在首次打开相应文件时加载解析器。若首页不展示预览，使用 `FileViewerHost(warmUpOnStart: false, child: app)`，延迟创建预览视图。
+
+Custom builds use File Viewer `3.4.1` with 47 renderers and 306 extensions. The hosted and Office + media builds keep `3.4.0`. Run the commands above at the repository root. Use the generated archive as a path dependency. The formats can be extensions, presets or `@renderer-id` groups. Select archive contents explicitly. The manifest records the effective selection and dependency graph. Use `fileViewerIncludedFormats` for a picker in custom builds. Parsers load when the corresponding file opens. Set `warmUpOnStart: false` to defer the shell as well. Host codecs and platform constraints still apply.
+
+## Existing distributions / 原有发行方式
+
 **Full** (default): the existing pub.dev dependency and offline SDK keep their normal format coverage. **Office + media** is a separate, build-time SDK: Office renderers, audio/video, text and archive previews are packaged locally. CAD, Draw.io, Typst, 3D, Adobe design and PDF are not included. No first-open download, runtime toggle or CDN is needed.
 
 **全量版**保持原来的依赖和格式。**Office + 媒体版**在构建时只打包办公文档、音视频、文本和压缩包所需的资源。不是隐藏按钮：CAD、Draw.io、Typst、3D、Adobe 设计格式和 PDF 的引擎均不随应用安装，首次打开不下载引擎。
