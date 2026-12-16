@@ -31,7 +31,7 @@ final viewer = FileViewer(
 );
 ```
 
-Preload when you know what the user will open next. Matching source, theme and locale lets the runtime reuse that loaded session. Parsing all possible documents or engines increases CPU and memory use; it should not be a default startup step.
+Preload only the next document. Use the same source, theme, locale and fit mode on both routes so the viewer can reuse the rendered document. The default fit mode is `auto`.
 
 ## Leave and reopen a route
 

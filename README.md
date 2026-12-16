@@ -4,9 +4,9 @@
   </a>
 </p>
 
-<h1 align="center">File Viewer for Flutter</h1>
+<h1 align="center">File Viewer for Flutter · Multi-format preview</h1>
 
-<p align="center">Offline document preview. One Flutter widget.</p>
+<p align="center">Preview documents, drawings, images and media offline.</p>
 
 <p align="center">
   <a href="https://pub.dev/packages/file_viewer_flutter"><img src="https://img.shields.io/pub/v/file_viewer_flutter?include_prereleases&label=pub.dev&color=0891b2" alt="pub.dev package"></a>
@@ -171,6 +171,6 @@ Rendering fixes belong in the shared [File Viewer main repository](https://githu
 
 ## License and attribution
 
-The Flutter adapter is licensed under [Apache-2.0](LICENSE). Asset and native engine distributions retain their own licenses, notices and source offers; preserve those files when redistributing an application. The macOS adapter retains its InAppWebView provenance, and the Linux adapter retains its `webview_cef` and CEF notices. The legacy PPT renderer's built-in watermark is preserved.
+The Flutter adapter is licensed under [Apache-2.0](LICENSE). Asset and native engine distributions retain their own licenses, notices and source offers; preserve those files when redistributing an application. The macOS adapter retains its InAppWebView provenance, and the Linux adapter retains its `webview_cef` and CEF notices.
 
 The logo is the File Viewer project brand, reused from the [main repository](https://github.com/flyfish-dev/file-viewer).

@@ -4,9 +4,9 @@
   </a>
 </p>
 
-<h1 align="center">File Viewer for Flutter</h1>
+<h1 align="center">File Viewer 多格式文件预览 · Flutter</h1>
 
-<p align="center">离线文档预览，一个 Flutter 组件。</p>
+<p align="center">在 Flutter 应用内离线查看文档、图纸、图片和音视频。</p>
 
 <p align="center">
   <a href="https://pub.dev/packages/file_viewer_flutter"><img src="https://img.shields.io/pub/v/file_viewer_flutter?include_prereleases&label=pub.dev&color=0891b2" alt="pub.dev 软件包"></a>
@@ -165,6 +165,6 @@ python3 tool/check-pub.py
 
 使用实际平台 WebView 运行受影响的集成测试。生成证据放在 `.release/`，不要提交客户文档、凭据或签名资料。架构与验收要求见[架构说明](docs/architecture.md)和[交付计划](docs/delivery-plan.zh-CN.md)。渲染问题在 [File Viewer 主仓库](https://github.com/flyfish-dev/file-viewer)维护，Flutter API 与平台集成问题提交至[本仓库 Issues](https://github.com/flyfish-dev/file-viewer-flutter/issues)。
 
-Flutter 适配层使用 [Apache-2.0](LICENSE)。资源包与原生引擎保留各自的许可证、声明和源码获取说明，分发应用时须完整保留。macOS 适配器保留 InAppWebView 来源记录，Linux 保留 `webview_cef` 与 CEF 声明，旧 PPT 渲染器的内置水印保持不变。
+Flutter 适配层使用 [Apache-2.0](LICENSE)。资源包与原生引擎保留各自的许可证、声明和源码获取说明，分发应用时须完整保留。macOS 适配器保留 InAppWebView 来源记录，Linux 保留 `webview_cef` 与 CEF 声明。
 
 品牌 Logo 沿用 [File Viewer 主项目](https://github.com/flyfish-dev/file-viewer)标识。

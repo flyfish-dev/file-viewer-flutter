@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import 'controller.dart';
@@ -17,6 +18,24 @@ bool includesFileExtension(String filename, Set<String>? included) {
   return dot > 0 &&
       included.contains(filename.substring(dot + 1).toLowerCase());
 }
+
+/// Use the same wire values and key order when preloading and mounting.
+Map<String, Object?> viewerOptions({
+  required String locale,
+  required String theme,
+  required String fit,
+}) => {
+  'locale': locale,
+  'theme': theme,
+  'fit': fit,
+  // A prewarmed WebView can still report its headless size when the PDF
+  // renderer chooses the initial panel state. Keep the toggle available.
+  if (!kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS))
+    'pdf': const {'defaultNavigationVisible': false},
+  'ui': {'density': 'compact'},
+};
 
 /// Owns one platform surface, document registration and versioned bridge session.
 class FileViewerSession implements ViewerCommands {
