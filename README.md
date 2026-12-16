@@ -26,7 +26,7 @@
 
 File Viewer for Flutter brings the [File Viewer](https://github.com/flyfish-dev/file-viewer) rendering core to Flutter applications. This repository maintains the Flutter widget, controllers, application lifecycle, native WebView adapters and packaged offline resources. The main repository maintains the shared rendering engines and browser integrations.
 
-> **Source / downloadable SDK preview — `0.1.0-dev.4`.** The delivery targets are Android, iOS, Web, Windows, macOS and Linux. Build and fixture evidence is recorded in the [qualification matrix](docs/qualification.md); production adoption requires validation against your devices and document corpus.
+> **Source / downloadable SDK preview — `0.1.0-dev.5`.** The delivery targets are Android, iOS, Web, Windows, macOS and Linux. Build and fixture evidence is recorded in the [qualification matrix](docs/qualification.md); production adoption requires validation against your devices and document corpus.
 
 ## Why File Viewer for Flutter
 
@@ -38,8 +38,7 @@ File Viewer for Flutter brings the [File Viewer](https://github.com/flyfish-dev/
 
 ## Quick start
 
-Only need Office, media, text and archives? The [offline build profile](docs/build-profiles.md)
-uses the same Flutter widget but excludes unselected renderers from the application bundle.
+For smaller apps, [build an offline SDK](docs/build-profiles.md) with just the extensions you use. For example, `python3 tool/bundle-sdk.py --formats=pdf,xlsx` packages a PDF and spreadsheet reader after installing the build dependencies. Use `--formats=all` for every registered renderer, including experimental ones.
 
 Requires Flutter **3.47+** and Dart **3.13+**. The pinned development toolchain is Flutter `3.47.4` / Dart `3.13.3`.
 
@@ -49,7 +48,7 @@ For an offline SDK release, extract the SDK archive and use a [local path depend
 
 ```yaml
 dependencies:
-  file_viewer_flutter: 0.1.0-dev.4
+  file_viewer_flutter: 0.1.0-dev.5
   material_ui: ^1.12.0
 ```
 
@@ -131,7 +130,7 @@ Backgrounding pauses audio/video. The WebView and operating system may suspend o
 
 The previous `0.1.0-dev.2` macOS package was validated on physical Apple Silicon and Intel devices: six document fixtures, nine PPTX/Excel viewport checks, Worker/WASM execution and five session reattachments without parsing again. Exact environments and reproducible checks are recorded in the [qualification matrix](docs/qualification.md).
 
-All rendering resources come from the immutable public File Viewer `3.4.0` distribution. Four version-locked asset packages—base, CAD, drawing and Typst—are installed together, totaling approximately **217 MiB before application compression**. Bundled Windows and Linux engines add to the installed size. Customer applications need Flutter tooling; Node.js is only required for maintainer builds.
+Custom SDKs use the public File Viewer `3.4.1` release. The hosted and Office + media builds keep `3.4.0`. In the hosted distribution, four version-locked asset packages—base, CAD, drawing and Typst—are installed together, totaling approximately **217 MiB before application compression**. Bundled Windows and Linux engines add to the installed size. Customer applications need Flutter tooling; Node.js is only required for maintainer builds.
 
 Build machines need the locked desktop archives or a populated archive cache. Set `FILE_VIEWER_OFFLINE_BUILD=1` to fail a desktop build when its cache is missing. Runtime use does not download native engines. Remote documents, embedded external resources, codecs and system WebView versions can still affect individual files.
 

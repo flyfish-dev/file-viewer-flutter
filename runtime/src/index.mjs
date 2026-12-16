@@ -1,7 +1,7 @@
 import { mountViewer, withFullViewerOptions } from '@file-viewer/web-full';
 import { createProtocolSession, protocolVersion } from './protocol.mjs';
 
-const preloaders = {
+const preloaders = __FV_DEFER_PARSERS__ ? {} : {
   pdf: () => import('file-viewer-preload:pdf'),
   docx: () => import('file-viewer-preload:docx'),
   xlsx: () => import('file-viewer-preload:xlsx'),
@@ -29,11 +29,20 @@ async function warmUp() {
 function makeOptions(input, bases) {
   const defaults = withFullViewerOptions({
     ...input,
-    renderers: [input?.renderers || [], {
+    renderers: !__FV_PRESENTATIONS__ ? [] : [input?.renderers || [], {
       id: 'file-viewer-flutter-presentation-viewport',
       handlers: [{
         rendererId: 'office-presentation',
-        handler: async (...args) => (await import('./presentation.ts')).renderPresentation(...args),
+        handler: __FV_DEFER_PARSERS__ ? async (...args) => {
+          // This viewport adapter replaces the preset's PPTX handler, so its
+          // lazy chart registration must run here too. The chart engine itself
+          // remains a separate import until the first slide with a chart.
+          const [bridge] = await Promise.all([
+            import('./presentation.ts'),
+            import('@file-viewer/capability-pptx-charts'),
+          ]);
+          return bridge.renderPresentation(...args);
+        } : async (...args) => (await import('./presentation.ts')).renderPresentation(...args),
       }],
     }],
   }, bases.base);

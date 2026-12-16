@@ -2,11 +2,46 @@ import 'dart:async';
 
 import 'package:file_viewer_flutter/file_viewer_flutter.dart';
 import 'package:file_viewer_flutter/src/session.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';
 
 void main() {
+  test('custom formats use the resolved name without admitting siblings', () {
+    const included = {'xlsx', 'pdf'};
+    final remote = FileViewerSource.url(
+      Uri.parse('https://example.org/files/Report.XLSX?q=demo.doc'),
+    );
+    expect(includesFileExtension(remote.filename, included), isTrue);
+    expect(includesFileExtension('report.xls', included), isFalse);
+    expect(includesFileExtension('name', included), isFalse);
+    expect(includesFileExtension('.xlsx', included), isFalse);
+    expect(includesFileExtension('example.unknown', null), isTrue);
+  });
+
+  testWidgets('warm-up may be deferred until the first viewer', (tester) async {
+    var surfaces = 0;
+    final runtime = FileViewerRuntime(
+      resourceHost: FakeResourceHost(),
+      surfaceFactory: () => FakeSurface(id: surfaces++),
+    );
+    await tester.pumpWidget(
+      FileViewerHost(
+        runtime: runtime,
+        warmUpOnStart: false,
+        child: const SizedBox(),
+      ),
+    );
+    await tester.pump();
+    expect(surfaces, 0);
+    final viewer = await runtime.acquire();
+    expect(surfaces, 1);
+    await runtime.release(viewer);
+    await tester.pumpWidget(const SizedBox());
+    await runtime.shutdown();
+  });
+
   FileViewerSession session(FakeResourceHost resources, FakeSurface surface) =>
       FileViewerSession(id: 'test', surface: surface, resources: resources);
 

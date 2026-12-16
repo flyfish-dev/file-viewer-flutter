@@ -12,8 +12,20 @@ import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--profile', choices=['full', 'office-media'], default='full')
-PROFILE = parser.parse_args().profile
+selection = parser.add_mutually_exclusive_group()
+selection.add_argument('--profile', choices=['full', 'office-media'], default='full')
+selection.add_argument('--formats', help='Extensions or presets, e.g. pdf,xlsx,office or all')
+selection.add_argument('--config', type=Path, help='Read the same formats array as uni-app')
+args = parser.parse_args()
+FORMATS = args.formats
+if args.config:
+    settings = json.loads(args.config.read_text(encoding='utf-8'))
+    formats = settings.get('formats') if isinstance(settings, dict) else None
+    if not isinstance(formats, list) or not formats or not all(
+            isinstance(ext, str) and ',' not in ext for ext in formats):
+        parser.error('Expected a nonempty formats array')
+    FORMATS = ','.join(formats)
+PROFILE = args.profile if FORMATS is None else 'formats-' + hashlib.sha256(FORMATS.encode()).hexdigest()[:12]
 SLIM = PROFILE != 'full'
 PUBSPEC = (ROOT / 'pubspec.yaml').read_text()
 VERSION = re.search(r'^version: (.+)$', PUBSPEC, re.M).group(1)
@@ -42,24 +54,42 @@ def ignore(directory, names):
              (relative / name).as_posix() not in TRACKED_DIRECTORIES)]
 
 
+generated = ROOT / '.build' / 'profiles' / PROFILE
+if SLIM:
+    flag = '--profile=' + PROFILE if FORMATS is None else '--formats=' + FORMATS
+    subprocess.run(['node', str(ROOT / 'tool/build-runtime.mjs'), flag], cwd=ROOT, check=True)
+    graph = json.loads((generated / 'js-dependency-graph.json').read_text())
+    if graph['profile'] != PROFILE:
+        raise RuntimeError('Wrong viewer profile')
 if OUTPUT.exists():
     shutil.rmtree(OUTPUT)
 OUTPUT.mkdir(parents=True)
 for name in ['lib', 'bin', 'windows', 'docs', *([] if SLIM else ['example'])]:
     shutil.copytree(ROOT / name, OUTPUT / name, ignore=ignore, symlinks=True)
-generated = ROOT / '.build' / 'profiles' / PROFILE
 if SLIM:
-    subprocess.run(['node', str(ROOT / 'tool/build-runtime.mjs'), '--profile=' + PROFILE],
-                   cwd=ROOT, check=True)
     shutil.copyfile(generated / 'js-dependency-graph.json', OUTPUT / 'JS-DEPENDENCIES.json')
     # The host package name, native adapters and Dart imports remain unchanged.
     # Both the pub dependency graph and cold-start manifest registry must agree.
-    selected_assets = {'base': 'file_viewer_flutter_assets'}
+    selected_assets = json.loads((generated / 'packs.json').read_text())
+    if selected_assets.get('base') != 'file_viewer_flutter_assets' or not set(selected_assets.values()) <= set(PACKAGES[:4]):
+        raise RuntimeError('Invalid generated resource pack set')
     registry = OUTPUT / 'lib/src/resources/asset_packages.dart'
     registry.write_text('/// Generated from the SDK build profile.\n'
                         'const viewerAssetPackages = <String, String>{\n' +
                         ''.join(f"  '{key}': '{name}',\n" for key, name in selected_assets.items()) +
                         '};\n')
+    if FORMATS is not None:
+        formats = graph['formats']
+        if not formats or not all(re.fullmatch(r'[a-z0-9]+', ext) for ext in formats):
+            raise RuntimeError('Invalid generated extension list')
+        with registry.open('a') as output:
+            output.write('\n/// File extensions included in this SDK, without a leading dot.\n'
+                         'const Set<String>? fileViewerIncludedFormats = <String>{\n' +
+                         ''.join(f"  '{ext}',\n" for ext in formats) + '};\n')
+    else:
+        with registry.open('a') as output:
+            output.write('\n/// No extension-level filter on the legacy profile.\n'
+                         'const Set<String>? fileViewerIncludedFormats = null;\n')
     for name in list(PACKAGES):
         if name.startswith('file_viewer_flutter_assets') and name not in selected_assets.values():
             PUBSPEC, count = re.subn(rf'^  {re.escape(name)}: {re.escape(VERSION)}\n', '',
@@ -110,6 +140,9 @@ for path in sorted(OUTPUT.rglob('*')):
         entries.append({'path': path.relative_to(OUTPUT).as_posix(), 'size': len(data),
                         'sha256': hashlib.sha256(data).hexdigest()})
 metadata = {'version': VERSION, **({'profile': PROFILE} if SLIM else {}), 'files': entries}
+if FORMATS is not None:
+    metadata['formats'] = graph['formats']
+    metadata['upstreamVersion'] = graph['upstreamVersion']
 (OUTPUT / 'SDK-MANIFEST.json').write_text(json.dumps(metadata, indent=2) + '\n')
 archive = ROOT / '.release' / f'file_viewer_flutter-{VERSION}{SUFFIX}-sdk.tar.gz'
 epoch = int(json.loads((ROOT / 'runtime/package.json').read_text())['sourceDateEpoch'])

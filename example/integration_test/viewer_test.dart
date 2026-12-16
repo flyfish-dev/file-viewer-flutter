@@ -212,20 +212,44 @@ void main() {
               break;
             }
             if (DateTime.now().isAfter(deadline)) {
-              fail('Default-width sheet never reached the narrow viewport: $state');
+              fail(
+                'Default-width sheet never reached the narrow viewport: $state',
+              );
             }
             await tester.pump(const Duration(milliseconds: 100));
           }
-          await recordViewport('default-width sample fits 280px at natural size');
+          await recordViewport(
+            'default-width sample fits 280px at natural size',
+          );
           expect(events.where((event) => event == 'load-start').length, loads);
           viewport.value = const Size(720, 440);
         }
         if (filename == 'explicit-width.xlsx') {
           final loads = events.where((event) => event == 'load-start').length;
-          await waitForScale((scale) => (scale - 1).abs() < 0.01);
-          await recordViewport('small sheet stays at natural size');
+          // A phone can constrain the 720px SizedBox. Measure the sheet at
+          // 100% so a narrow device must prove fit, not pretend it is wide.
+          await command(() => controller.applyViewState({'scale': 1}));
+          final natural = await command(controller.getViewState) as Map;
+          final extent = natural['scroll'] as Map;
+          final clipped =
+              (extent['width'] as num) > (extent['clientWidth'] as num) + 2;
+          await command(controller.fit);
+          if (clipped) {
+            await waitForScale((scale) => scale > 0 && scale < 1);
+            final state = await command(controller.getViewState) as Map;
+            final fittedScroll = state['scroll'] as Map;
+            expect(
+              fittedScroll['width'] as num,
+              lessThanOrEqualTo((fittedScroll['clientWidth'] as num) + 2),
+            );
+            await recordViewport('phone fits the explicit-width sheet');
+          } else {
+            await waitForScale((scale) => (scale - 1).abs() < 0.01);
+            await recordViewport('small sheet stays at natural size');
+          }
+          final initialScale = await readScale();
           viewport.value = const Size(280, 300);
-          await waitForScale((scale) => scale > 0 && scale < 1);
+          await waitForScale((scale) => scale > 0 && scale < initialScale);
           await recordViewport('narrow viewport shrinks the sheet');
           final fitted = await command(controller.getViewState) as Map;
           final scroll = fitted['scroll'] as Map;
@@ -246,8 +270,11 @@ void main() {
           await waitForScale((scale) => scale > 0 && scale < 1);
           expect(tester.getSize(find.byKey(viewportKey)), const Size(280, 300));
           viewport.value = const Size(720, 440);
-          await waitForScale((scale) => (scale - 1).abs() < 0.01);
-          await recordViewport('wide viewport stops at natural size');
+          await waitForScale((scale) => (scale - initialScale).abs() < 0.01);
+          await recordViewport('restored viewport recovers its fitted scale');
+          if (clipped) {
+            await command(() => controller.applyViewState({'scale': 1}));
+          }
           await command(controller.zoomIn);
           final manualScale = await readScale();
           expect(manualScale, greaterThan(1));

@@ -5,6 +5,7 @@ build/
 .build/
 .release/
 runtime/node_modules/
+runtime/formats/node_modules/
 example/.dart_tool/
 example/build/
 **/Pods/

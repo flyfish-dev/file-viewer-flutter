@@ -7,18 +7,29 @@ import { spawnSync } from 'node:child_process';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const runtime = join(root, 'runtime');
-const require = createRequire(join(runtime, 'package.json'));
+const input = process.argv[2]?.startsWith('--formats=') ? process.argv[2].slice(10) : undefined;
+const buildRoot = input === undefined ? runtime : join(runtime, 'formats');
+const require = createRequire(join(buildRoot, 'package.json'));
 const { build } = await import(require.resolve('esbuild'));
 const runtimeMetadata = JSON.parse(await readFile(join(runtime, 'package.json'), 'utf8'));
 const office = process.argv[2] === '--profile=office-media';
-if (process.argv.length !== (office ? 3 : 2)) throw new Error('Expected no arguments or --profile=office-media.');
-const packRoot = office ? join(root, '.build/profiles/office-media/packages') : join(root, 'packages');
-const source = join(root, office ? '.build/profiles/office-media/runtime' : '.build/runtime');
+const pinned = JSON.parse(await readFile(join(buildRoot, 'package.json'), 'utf8'));
+const selection = input === undefined ? null : await import('../runtime/formats/format-profile.mjs');
+const plan = selection?.selectFormats(input);
+if (process.argv.length !== (office || plan ? 3 : 2)) {
+  throw new Error('Use --profile=office-media or --formats=pdf,xlsx or omit both.');
+}
+const profile = office ? 'office-media' : plan ? 'formats-' +
+  createHash('sha256').update(input).digest('hex').slice(0, 12) : null;
+const workspace = profile ? join(root, '.build/profiles', profile) : root;
+const packRoot = join(workspace, 'packages');
+const source = profile ? join(workspace, 'runtime') : join(root, '.build/runtime');
 // These are stable renderer IDs in the pinned upstream installer's dependency
 // graph. The installer, not a directory-name heuristic, resolves their workers,
 // fonts, WASM, licenses and all shared files into a fresh build directory.
 const officeGroups = ['archive', 'office-word-openxml', 'office-presentation',
   'office-presentation-binary', 'spreadsheet-openxml'];
+const assetGroups = plan ? plan.assetGroups : office ? officeGroups : null;
 const version = runtimeMetadata.version;
 const generatedAt = new Date(Number(process.env.SOURCE_DATE_EPOCH ?? runtimeMetadata.sourceDateEpoch) * 1000).toISOString();
 async function createPackageDoc(path, content) {
@@ -28,56 +39,59 @@ async function createPackageDoc(path, content) {
 const upstreamPackage = require.resolve('@file-viewer/web-full/package.json');
 const upstreamMetadata = JSON.parse(await readFile(upstreamPackage, 'utf8'));
 const upstreamVersion = upstreamMetadata.version;
-if (upstreamVersion !== runtimeMetadata.dependencies['@file-viewer/web-full']
+if (upstreamVersion !== pinned.dependencies['@file-viewer/web-full']
     || !/^\d+\.\d+\.\d+$/.test(upstreamVersion)) {
-  throw new Error('Expected the exact public File Viewer release pinned in runtime/package.json.');
+  throw new Error('Expected the exact public File Viewer release pinned by the selected build.');
 }
 await rm(source, { recursive: true, force: true });
 await mkdir(source, { recursive: true });
-const copy = spawnSync(process.execPath,
-  [join(dirname(upstreamPackage), upstreamMetadata.bin['file-viewer-copy-assets']), source, '--no-clean', '--json',
-    ...(office ? ['--renderers', officeGroups.join(',')] : [])],
-  { cwd: runtime, encoding: 'utf8' });
-if (copy.status !== 0) throw new Error(copy.stderr || copy.stdout);
-// The public copy CLI emits a wall-clock timestamp. Keep build receipts while
-// canonicalizing their date to the pinned upstream release's source epoch.
-for (const file of ['file-viewer-copy-assets.manifest.json', 'flyfish-viewer-assets.json']) {
-  const metadata = JSON.parse(await readFile(join(source, file), 'utf8'));
-  metadata.generatedAt = generatedAt;
-  if (typeof metadata.validation?.checkedAt === 'string') {
-    metadata.validation.checkedAt = generatedAt;
+// Do not invoke an unfiltered asset install for a JS-only selection.
+if (!assetGroups || assetGroups.length) {
+  const copy = spawnSync(process.execPath,
+    [join(dirname(upstreamPackage), upstreamMetadata.bin['file-viewer-copy-assets']), source, '--no-clean', '--json',
+      ...(assetGroups ? ['--renderers', assetGroups.join(',')] : [])],
+    { cwd: buildRoot, encoding: 'utf8' });
+  if (copy.status !== 0) throw new Error(copy.stderr || copy.stdout);
+  // The public copy CLI emits a wall-clock timestamp. Keep build receipts while
+  // canonicalizing their date to the pinned upstream release's source epoch.
+  for (const file of ['file-viewer-copy-assets.manifest.json', 'flyfish-viewer-assets.json']) {
+    const metadata = JSON.parse(await readFile(join(source, file), 'utf8'));
+    metadata.generatedAt = generatedAt;
+    if (typeof metadata.validation?.checkedAt === 'string') {
+      metadata.validation.checkedAt = generatedAt;
+    }
+    await writeFile(join(source, file), `${JSON.stringify(metadata, null, 2)}\n`);
   }
-  await writeFile(join(source, file), `${JSON.stringify(metadata, null, 2)}\n`);
-}
-const receiptPath = join(source, 'file-viewer-copy-assets.receipt.json');
-const receipt = JSON.parse(await readFile(receiptPath, 'utf8'));
-// The Flutter manifests below describe the output we created, not an
-// independent upstream source. Check the original installer's receipt before
-// making them, so a partial Web/Worker/WASM copy cannot become a valid shard.
-const installation = JSON.parse(await readFile(join(source, 'file-viewer-copy-assets.manifest.json'), 'utf8'));
-if (office && JSON.stringify([...receipt.copyGroups].sort()) !== JSON.stringify([...officeGroups].sort())) {
-  throw new Error('Installer selected unexpected renderer asset groups.');
-}
-if (receipt.packageVersion !== upstreamVersion || installation.packageVersion !== upstreamVersion
-    || installation.validation?.valid !== true || installation.validation?.missingRequired?.length !== 0
-    || !Array.isArray(receipt.files) || !receipt.files.length) {
-  throw new Error('Upstream installer did not validate the complete pinned runtime.');
-}
-const seen = new Set();
-for (const entry of receipt.files) {
-  if (!entry.path || entry.path.includes('\\') || entry.path.startsWith('/')
-      || entry.path.split('/').some(part => !part || part === '.' || part === '..') || seen.has(entry.path)) {
-    throw new Error('Invalid or duplicate path in the public asset receipt.');
+  const receiptPath = join(source, 'file-viewer-copy-assets.receipt.json');
+  const receipt = JSON.parse(await readFile(receiptPath, 'utf8'));
+  // The Flutter manifests below describe the output we created, not an
+  // independent upstream source. Check the original installer's receipt before
+  // making them, so a partial Web/Worker/WASM copy cannot become a valid shard.
+  const installation = JSON.parse(await readFile(join(source, 'file-viewer-copy-assets.manifest.json'), 'utf8'));
+  if (assetGroups && JSON.stringify([...receipt.copyGroups].sort()) !== JSON.stringify([...assetGroups].sort())) {
+    throw new Error('Installer selected unexpected renderer asset groups.');
   }
-  seen.add(entry.path);
-  const bytes = await readFile(join(source, entry.path));
-  if (bytes.length !== entry.size || createHash('sha256').update(bytes).digest('hex') !== entry.sha256) {
-    throw new Error(`Public File Viewer asset differs from its installation receipt: ${entry.path}`);
+  if (receipt.packageVersion !== upstreamVersion || installation.packageVersion !== upstreamVersion
+      || installation.validation?.valid !== true || installation.validation?.missingRequired?.length !== 0
+      || !Array.isArray(receipt.files) || !receipt.files.length) {
+    throw new Error('Upstream installer did not validate the complete pinned runtime.');
   }
+  const seen = new Set();
+  for (const entry of receipt.files) {
+    if (!entry.path || entry.path.includes('\\') || entry.path.startsWith('/')
+        || entry.path.split('/').some(part => !part || part === '.' || part === '..') || seen.has(entry.path)) {
+      throw new Error('Invalid or duplicate path in the public asset receipt.');
+    }
+    seen.add(entry.path);
+    const bytes = await readFile(join(source, entry.path));
+    if (bytes.length !== entry.size || createHash('sha256').update(bytes).digest('hex') !== entry.sha256) {
+      throw new Error(`Public File Viewer asset differs from its installation receipt: ${entry.path}`);
+    }
+  }
+  receipt.installedAt = generatedAt;
+  receipt.assetManifestSha256 = createHash('sha256').update(await readFile(join(source, 'file-viewer-copy-assets.manifest.json'))).digest('hex');
+  await writeFile(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`);
 }
-receipt.installedAt = generatedAt;
-receipt.assetManifestSha256 = createHash('sha256').update(await readFile(join(source, 'file-viewer-copy-assets.manifest.json'))).digest('hex');
-await writeFile(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`);
 const upstreamDist = join(dirname(require.resolve('@file-viewer/web-full/package.json')), 'dist');
 for (const file of ['THIRD_PARTY_LICENSES.txt', 'THIRD_PARTY_LICENSES.assets.json']) {
   await cp(join(upstreamDist, file), join(source, file));
@@ -94,15 +108,29 @@ const preloads = {
 const result = await build({
   // CI invokes this script at the repository root, while npm invokes it in
   // runtime/. Give esbuild a stable root for module IDs and chunk hashes.
-  absWorkingDir: runtime,
+  absWorkingDir: buildRoot,
   entryPoints: { runtime: join(runtime, 'src/index.mjs') },
   outdir: source, outExtension: { '.js': '.mjs' },
   bundle: true, format: 'esm', splitting: true, target: 'es2020', minify: true,
   chunkNames: 'chunks/[name]-[hash]', assetNames: 'media/[name]-[hash]',
   loader: { '.wasm': 'file', '.woff2': 'file', '.woff': 'file', '.ttf': 'file' },
   legalComments: 'linked', metafile: true,
-  define: { __FV_OFFICE_MEDIA__: String(office) },
-  plugins: [{ name: 'pinned-renderer-preloads', setup(builder) {
+  define: {
+    __FV_OFFICE_MEDIA__: String(office),
+    __FV_DEFER_PARSERS__: String(!!plan),
+    __FV_PRESENTATIONS__: String(!plan || plan.ids.includes('office-presentation')),
+  },
+  plugins: [...(plan ? [selection.formatPlugin(plan, buildRoot)] : []), { name: 'pinned-renderer-preloads', setup(builder) {
+    if (plan) {
+      builder.onResolve({ filter: /^@file-viewer\/web-full$/ },
+        () => ({ path: join(buildRoot, 'selected-viewer.mjs') }));
+      // The shared presentation bridge lives outside the selected dependency
+      // tree. Resolve its bare imports against the same core as the host.
+      builder.onResolve({ filter: /^@file-viewer\/(core|pptx|capability-pptx-charts)$/ }, args =>
+        dirname(args.importer) === join(runtime, 'src')
+          ? builder.resolve(args.path, { resolveDir: buildRoot, kind: args.kind })
+          : undefined);
+    }
     if (office) {
       builder.onResolve({ filter: /^@file-viewer\/web-full$/ },
         () => ({ path: join(runtime, 'src/office-media.mjs') }));
@@ -121,6 +149,29 @@ const result = await build({
     });
   } }],
 });
+if (plan) {
+  const inputs = Object.keys(result.metafile.inputs).sort();
+  if (inputs.some(file => file.startsWith('../node_modules/'))) {
+    throw new Error('Custom build resolved a dependency from the hosted runtime.');
+  }
+  const { checkInputs, copyNotices, packageWorkers } = await import('../runtime/formats/format-assets.mjs');
+  const workers = await packageWorkers(plan, source, buildRoot);
+  const files = [...inputs, ...workers];
+  await checkInputs(plan, files, upstreamVersion);
+  const inventory = await copyNotices(files, buildRoot, source);
+  const chartLoader = Object.entries(result.metafile.outputs).find(([, output]) =>
+    output.entryPoint === 'node_modules/@file-viewer/capability-pptx-charts/dist/index.js');
+  if (!!chartLoader !== plan.ids.includes('office-presentation')) {
+    throw new Error('PPTX chart registration does not match the selected renderers.');
+  }
+  await writeFile(join(source, 'licenses/packages.json'), JSON.stringify(inventory) + '\n');
+  await writeFile(join(workspace, 'js-dependency-graph.json'), JSON.stringify({
+    profile, upstreamVersion, formats: plan.formats, rendererIds: plan.ids,
+    rendererAssetGroups: plan.assetGroups, runtimeInputs: inputs, workerInputs: workers,
+    chartRegistration: chartLoader && relative(source, resolve(buildRoot, chartLoader[0])).replaceAll('\\', '/'),
+    chunks: Object.keys(result.metafile.outputs).map(path => relative(source, resolve(buildRoot, path))).sort(),
+  }, null, 2) + '\n');
+}
 if (office) {
   const rendererNames = new Set(['archive', 'media', 'presentation', 'ppt',
     'pptx', 'spreadsheet', 'text', 'word']);
@@ -151,12 +202,18 @@ for (const file of ['index.html', 'loader.mjs', 'shell.css', 'probe-worker.mjs']
 // Tiny WASM module exporting answer() -> 42; used only by explicit diagnostics.
 await writeFile(join(source, 'probe.wasm'), Buffer.from('0061736d010000000105016000017f03020100070a0106616e7377657200000a06010400412a0b', 'hex'));
 
-const packs = office ? { base: 'file_viewer_flutter_assets' } : {
+const packs = {
   base: 'file_viewer_flutter_assets',
   cad: 'file_viewer_flutter_assets_cad',
   drawing: 'file_viewer_flutter_assets_drawing',
   typst: 'file_viewer_flutter_assets_typst',
 };
+if (profile) {
+  for (const key of ['cad', 'drawing', 'typst']) {
+    if (!assetGroups.includes(key)) delete packs[key];
+  }
+  await writeFile(join(workspace, 'packs.json'), JSON.stringify(packs) + '\n');
+}
 const files = new Map(Object.keys(packs).map(key => [key, []]));
 const assetDirectories = new Map(Object.keys(packs).map(key => [key, new Set(['assets/'])]));
 for (const name of Object.values(packs)) {
