@@ -118,6 +118,8 @@ export const renderPresentation: FileRenderHandler = async (buffer, target, _typ
   let disposed = false;
   let page = 1;
   let scale = 1;
+  let navigationTop: number | undefined;
+  let slideSlots: NodeListOf<HTMLElement> | undefined;
   let userScrollUntil = 0;
   const pendingFrames = new Map<number, () => void>();
   let presentationTransition = 0;
@@ -238,18 +240,41 @@ export const renderPresentation: FileRenderHandler = async (buffer, target, _typ
     const slide = viewer.ensureSlideRendered(page) || viewer.content.children[page - 1];
     if (slide instanceof document.defaultView!.HTMLElement) {
       scroller.scrollTop += slide.getBoundingClientRect().top - scroller.getBoundingClientRect().top - parseFloat(document.defaultView!.getComputedStyle(scroller).paddingTop);
+      // Several slides can share one clamped offset in a tall viewport.
+      // Keep the explicit selection until the reader actually scrolls away.
+      navigationTop = scroller.scrollTop;
     }
     if (presenting) await viewer.enterPresentation(page);
     syncNavigation();
     notify('page-change', source);
   };
+  const readingPage = (top: number) => {
+    if (!slideSlots?.length) return page;
+    const limit = scroller.scrollHeight - scroller.clientHeight;
+    if (limit <= 0) return page;
+    if (top <= 0) return 1;
+    // scrollTop may be fractional while scrollHeight and clientHeight are integers.
+    if (top >= limit - 1) return slideSlots.length;
+    const line = scroller.getBoundingClientRect().top + 24;
+    let low = 0, high = slideSlots.length - 1;
+    while (low < high) {
+      const mid = (low + high) >>> 1;
+      if (slideSlots[mid].getBoundingClientRect().bottom > line) high = mid;
+      else low = mid + 1;
+    }
+    return low + 1;
+  };
   const onScroll = () => {
     if (!viewer || viewer.presenting || restoringReadingPage) return;
-    const top = scroller.getBoundingClientRect().top;
-    const slots = Array.from(viewer.content.children).filter(slot => slot.matches('.flyfish-pptx-slide-slot,.slide'));
-    const index = slots.findIndex(slot => slot.getBoundingClientRect().bottom > top + 24);
-    if (index >= 0) page = index + 1;
-    syncNavigation();
+    const top = scroller.scrollTop;
+    if (top !== navigationTop) {
+      navigationTop = undefined;
+      const current = readingPage(top);
+      if (current !== page) {
+        page = current;
+        syncNavigation();
+      }
+    }
     // WebKit may deliver layout-induced scroll events several frames later.
     // Only actual pointer, wheel, touch or keyboard intent is user interaction;
     // late programmatic scrolling must not suspend the core resize-fit policy.
@@ -380,6 +405,8 @@ export const renderPresentation: FileRenderHandler = async (buffer, target, _typ
     frame.append(nextViewer.scaleBox);
     resizeObserver.observe(nextViewer.scaleBox);
     await ready;
+    // Windowing replaces a slot's contents, not the ordered slots themselves.
+    slideSlots = nextViewer.content.querySelectorAll(':scope > .flyfish-pptx-slide-slot, :scope > .slide');
     syncViewportLayout();
     syncNavigation();
     zoomEvents.emit();
