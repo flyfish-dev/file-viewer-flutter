@@ -9,7 +9,7 @@
 <p align="center">在 Flutter 应用内离线查看文档、图纸、图片和音视频。</p>
 
 <p align="center">
-  <a href="https://pub.dev/packages/file_viewer_flutter"><img src="https://img.shields.io/pub/v/file_viewer_flutter?include_prereleases&label=pub.dev&color=0891b2" alt="pub.dev 软件包"></a>
+  <a href="https://pub.dev/packages/file_viewer_flutter"><img src="https://img.shields.io/pub/v/file_viewer_flutter?label=pub.dev&color=0891b2" alt="pub.dev 软件包"></a>
   <a href="https://pub.dev/packages/file_viewer_flutter/score"><img src="https://img.shields.io/pub/points/file_viewer_flutter?color=0891b2" alt="pub.dev 质量评分"></a>
   <a href="https://flutter.dev"><img src="https://img.shields.io/badge/Flutter-%E2%89%A5%203.47-02569B?logo=flutter" alt="Flutter 3.47 及以上"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-64748b" alt="Apache 2.0 许可证"></a>
@@ -26,7 +26,7 @@
 
 File Viewer for Flutter 将 [File Viewer](https://github.com/flyfish-dev/file-viewer) 的共享渲染核心接入 Flutter 应用。本仓库维护 Flutter 组件、控制器、应用生命周期、原生 WebView 适配器和离线资源包；文档渲染引擎及浏览器生态集成由主仓库维护。
 
-> **源码及离线 SDK 预览版：`0.1.0-dev.5`。** 目标平台包括 Android、iOS、Web、Windows、macOS 与 Linux。实际构建和样例验证范围见[兼容性矩阵](docs/qualification.md)，用于生产前请验证自己的设备和业务文件集。
+> **File Viewer Flutter 0.1.0 正式版** · [pub.dev](https://pub.dev/packages/file_viewer_flutter) · [下载离线 SDK](https://github.com/flyfish-dev/file-viewer-flutter/releases/tag/v0.1.0) · [平台兼容性](docs/qualification.md)
 
 ## 核心能力
 
@@ -40,6 +40,8 @@ File Viewer for Flutter 将 [File Viewer](https://github.com/flyfish-dev/file-vi
 
 ## 快速开始
 
+只用几种格式时，可以[按需打包](docs/build-profiles.md)。例如，安装构建依赖后执行 `python3 tool/bundle-sdk.py --formats=pdf,xlsx`，即可生成只含 PDF 和表格预览的离线 SDK。
+
 需要 **Flutter 3.47+ / Dart 3.13+**。仓库固定开发工具链为 Flutter `3.47.4` / Dart `3.13.3`。
 
 ### 1. 添加依赖
@@ -48,7 +50,7 @@ File Viewer for Flutter 将 [File Viewer](https://github.com/flyfish-dev/file-vi
 
 ```yaml
 dependencies:
-  file_viewer_flutter: 0.1.0-dev.5
+  file_viewer_flutter: 0.1.0
   material_ui: ^1.12.0
 ```
 
@@ -126,13 +128,13 @@ void main() {
 | Windows | WebView2 | 随包分发固定版本引擎并校验哈希 |
 | Linux | CEF | 随包分发固定版本引擎并启用沙箱 |
 
-上一版 `0.1.0-dev.2` 的 macOS 已通过 Apple Silicon 与 Intel 双架构实机验证：6 个文档样例、9 组 PPTX/Excel 视图适配、Worker/WASM 执行和 5 次重开复用，重开无需重复解析。具体环境与复现步骤见[兼容性矩阵](docs/qualification.md)。
+0.1.0 的移动端测试使用 Android 16、iPhone 和 iPad 模拟器。桌面、Web 以及早期版本的真机记录见[兼容性矩阵](docs/qualification.md)。
 
 自选格式 SDK 使用 File Viewer `3.4.1`，默认发行版和 Office + media 预设继续使用 `3.4.0`。默认发行版的 base、CAD、drawing、Typst 四个资源包锁定同一版本、一起安装，应用压缩前合计约 **217 MiB**。Windows 和 Linux 原生引擎会增加安装体积。客户应用仅需 Flutter 工具链，Node.js 只用于维护者构建。
 
 构建机需要固定版本的桌面引擎归档或已填充的缓存。设置 `FILE_VIEWER_OFFLINE_BUILD=1` 后，桌面构建会在缺少缓存时直接失败，运行时不会下载引擎。远程文件、文档嵌入的外部资源、系统 WebView 与编解码器仍可能影响具体文档。
 
-此预览版暂时隐藏打印、下载和浏览器导出控件，原生输出集成仍在验收。已验证范围及待完成事项见[兼容性矩阵](docs/qualification.md)。
+组件默认隐藏打印、下载和浏览器导出按钮。如需这些操作，请在宿主应用中接入。
 
 ## 运行示例
 

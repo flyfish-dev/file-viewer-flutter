@@ -36,9 +36,9 @@ Fully isolated builds also need a prepared Flutter SDK, every Dart dependency, p
 
 ## Upgrades and production qualification
 
-This SDK targets development preview `0.1.0-dev.5`. Upgrade the package family together, retain the lockfile, inspect host setup changes and retest first content, search/zoom, route reopen, background recovery and memory pressure on target devices.
+When upgrading to `0.1.0`, update the entire package family together. Retain the lockfile, inspect host setup changes and retest first content, search, zoom, route reopen, background recovery and memory pressure.
 
-Stable qualification still requires physical iOS devices, broader OS/device and document coverage, lifecycle checks and measured performance budgets. Consult the [qualification matrix](https://github.com/flyfish-dev/file-viewer-flutter/blob/main/docs/qualification.md).
+The [qualification matrix](https://github.com/flyfish-dev/file-viewer-flutter/blob/main/docs/qualification.md) distinguishes simulator tests from hardware measurements. Measure performance with representative files on your target devices.
 
 ## Licenses and attribution
 

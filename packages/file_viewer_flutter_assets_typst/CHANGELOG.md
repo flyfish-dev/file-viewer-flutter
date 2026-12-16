@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0
+
+- Match File Viewer Flutter 0.1.0. The bundled resources are unchanged.
+
 ## 0.1.0-dev.5
 
 - Align the bundled offline resources with the 0.1.0-dev.5 SDK. Upstream resources are unchanged.

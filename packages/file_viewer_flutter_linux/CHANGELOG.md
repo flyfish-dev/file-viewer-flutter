@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0
+
+- Match File Viewer Flutter 0.1.0. The native adapter is unchanged.
+
 ## 0.1.0-dev.5
 
 - Align the platform adapter with the 0.1.0-dev.5 SDK. Native behavior is unchanged.

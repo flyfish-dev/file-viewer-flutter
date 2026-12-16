@@ -1,6 +1,6 @@
 # 平台配置
 
-同一套 Dart API 面向六个平台，底层使用对应平台的 WebView 或 Web DOM。当前版本是开发预览，平台标签不等于覆盖所有设备、系统版本和文件格式。
+六个平台使用同一套 Dart API。下文列出各端的运行环境、配置方式和实测版本。
 
 ## 共用配置
 
@@ -20,7 +20,7 @@ dart run file_viewer_flutter:setup --project . --apply
 - 无需运行独立 Android Service，无需额外申请永久后台或前台服务权限。
 - 修改宿主配置后重新构建 APK。请在实际目标设备与其 WebView 版本上验证。
 
-已有证据：小米 12 Pro / API 35 / WebView 131 上的五种自有样例、Worker/WASM、会话复用与提前加载。
+0.1.0 使用 Android 16 ARM64 模拟器和 WebView 133.0.6943.137 验证。小米 12 Pro（API 35、WebView 131）的实测记录来自早期版本。
 
 ## iOS
 
@@ -28,7 +28,7 @@ dart run file_viewer_flutter:setup --project . --apply
 - 配置命令处理本地资源访问所需的 Info.plist 设置。应用的原有网络规则保持其原有意义。
 - 系统可能挂起或回收后台进程，恢复行为见[预热与生命周期](runtime.zh-CN.md)。
 
-已有证据：iPhone 17 Pro / iOS 26.4 模拟器。实体 iPhone、iPad、内存压力和更广文件集仍属于稳定版验收范围。
+0.1.0 在 iPhone 17 Pro 和 iPad Air 11 英寸（M4）模拟器上使用 WKWebView 验证，系统版本为 26.4.1。建议在目标设备上测试实际文件的内存占用和滚动表现。
 
 ## Web
 
@@ -70,4 +70,4 @@ flutter build web --no-web-resources-cdn
 
 ## 确认你的目标环境
 
-各平台已测内容、仍需补齐的场景与正式版门槛以仓库[兼容性矩阵](https://github.com/flyfish-dev/file-viewer-flutter/blob/main/docs/qualification.md)为准。请使用自己的目标文件、设备、内存条件与系统 WebView 测试，不把其他平台或桌面浏览器结果当成 iOS 实机证据。
+[兼容性矩阵](https://github.com/flyfish-dev/file-viewer-flutter/blob/main/docs/qualification.md)列出了测试文件和各平台的实测范围。接入时请用自己的文件核对目标系统和 WebView 版本。

@@ -1,10 +1,10 @@
-# Flutter SDK 交付与稳定版计划
+# Flutter SDK 交付与验收
 
 ## 目标与当前交付
 
-独立仓库维护 Flutter API、平台适配、资源分发和设备验证，共享公共 File Viewer 渲染内核。目标平台为 Android、iOS、Web、Windows、macOS、Linux；具体已验证范围见 [兼容性矩阵](qualification.md)。开发预览版本为 `0.1.0-dev.5`，可使用本地 SDK；pub.dev 分发须以实际发布状态为准；发布者为 `flyfish.dev`，在线版本以 pub.dev 注册表为准。
+File Viewer Flutter 0.1.0 支持从 [pub.dev](https://pub.dev/packages/file_viewer_flutter) 安装或通过本地 SDK 接入。发布者为 `flyfish.dev`。Android、iOS、Web、Windows、macOS、Linux 的验证范围见[兼容性矩阵](qualification.md)。
 
-本地 SDK 包含入口包、四个离线资源包、macOS/WKWebView 与 Linux/CEF 适配包，以及六个平台的示例工程。SDK 内部依赖已改为本地路径；客户使用 Flutter 工具链即可接入，不需要 Node.js。约 225 MiB 前端资源随应用打包。Windows WebView2、Linux CEF 在构建时按校验锁获取并随应用安装，运行时不下载引擎。完全断网构建需事先准备 Flutter/Pub 依赖、原生构建依赖和锁定的引擎归档缓存。
+本地 SDK 包含入口包、四个离线资源包、macOS/WKWebView 与 Linux/CEF 适配包，以及六个平台的示例工程。SDK 内部依赖已改为本地路径；客户使用 Flutter 工具链即可接入，不需要 Node.js。约 217 MiB 前端资源随应用打包。Windows WebView2、Linux CEF 在构建时按校验锁获取并随应用安装，运行时不下载引擎。完全断网构建需事先准备 Flutter/Pub 依赖、原生构建依赖和锁定的引擎归档缓存。
 
 ## 一次配置，两处接入
 
@@ -12,7 +12,7 @@
 
 ```yaml
 dependencies:
-  file_viewer_flutter: 0.1.0-dev.5
+  file_viewer_flutter: 0.1.0
 ```
 
 也可以解压本地 SDK，改用路径依赖：
@@ -20,7 +20,7 @@ dependencies:
 ```yaml
 dependencies:
   file_viewer_flutter:
-    path: ../file_viewer_flutter-0.1.0-dev.5
+    path: ../file_viewer_flutter-0.1.0
 ```
 
 执行一次 `flutter pub get`，再运行 `dart run file_viewer_flutter:setup --project . --apply`。可先用 `--check` 查看所需平台配置。根节点一行启动预热：
@@ -65,14 +65,14 @@ Flutter 插件负责平台编译和依赖管理，客户不需要分别手工集
 
 | 阶段 | 交付与验收标准 |
 | --- | --- |
-| 本地开发预览 | 独立仓库、统一 API、离线资源、预热池、控制器、示例、配置命令和可校验 SDK；按平台记录实际通过范围 |
+| 本地 SDK | 独立仓库、统一 API、离线资源、预热池、控制器、示例、配置命令和可校验 SDK；按平台记录实际通过范围 |
 | 六端基础验证 | 每个目标架构完成原生构建、TXT/PDF/DOCX/XLSX/PPTX 样例、真实 Worker/WASM、连续五次页面复用、空闲预加载和关闭后重载；Windows 校验引擎签名，Linux 保持沙箱 |
-| 客户设备与格式验收 | 真机 iPhone/iPad、Android WebView 新旧版本、手机/平板/桌面尺寸、触控/鼠标/键盘、移动浏览器，以及客户要求的完整格式和代表性大文件语料 |
+| 0.1.0 移动端验收 | Android 16 模拟器、iPhone 和 iPad 模拟器，在平台 WebView 内验证样例渲染、页面复用、视口适配及 Worker/WASM |
 | 生命周期与性能验收 | 后台/前台、内存压力、渲染器终止、账号退出、并发两页、主题切换、长时间重复打开；测量首屏、内存和安装体积 |
 | pub.dev 发布 | 登录发布者账号，按资源包和平台适配包在先、入口包在后的顺序发布；回读注册表版本和归档校验值，再用干净客户工程从注册表安装验证 |
-| 稳定版 | 设备、格式、生命周期和性能验收全部达到约定预算；补全发布记录、迁移说明和支持范围后标记稳定版 |
+| 交付记录 | 提供发布归档、校验值、升级说明和各平台实测范围 |
 
-## 性能测量与放行标准
+## 后续真机性能测量
 
 在命名的真机和固定文档集上使用 profile/release 构建，每个场景至少采集 30 次，分别记录冷启动、外壳已预热、文档已预加载和页面复用。记录实际文档首内容时间的 p50/p95、主线程卡顿、空闲/峰值内存、原生引擎数量和安装体积。测试框架等待时间不作为产品首屏性能。
 
@@ -84,4 +84,4 @@ Flutter 插件负责平台编译和依赖管理，客户不需要分别手工集
 - 关闭、来源切换、账号退出后不再返回旧文档内容；迟到结果不能覆盖新文档。
 - 渲染进程终止后有明确错误和恢复路径，不把外壳就绪误报为文档成功。
 
-“全部设备兼容”“所有格式瞬时首屏”需以相应证据支撑。开发预览的剩余验收项和范围持续保留在兼容性矩阵中。
+0.1.0 使用模拟器完成移动端功能验收。真机性能、更多 WebView 版本和客户业务文件需要分别验证。

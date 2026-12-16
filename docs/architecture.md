@@ -32,7 +32,7 @@ Native targets use a loopback-only HTTP listener with a random per-runtime capab
 
 Remote authorization headers stay in Dart. Cross-origin redirects strip caller headers; HTTPS downgrades are rejected. Web uses same-origin package assets and revocable Blob URLs. Browser CORS rules apply to authenticated remote fetches.
 
-All native targets currently use the same loopback routing. An Android `WebViewAssetLoader` optimization is a future measured optimization; it is not required or claimed by this preview. The loopback approach must pass Worker, WASM, Range and offline tests on each native engine.
+All native targets use the same loopback routing. Test Worker, WASM, Range and offline behavior in each native engine before changing the transport.
 
 ## Distribution
 
@@ -55,11 +55,13 @@ The Linux bundle installs CEF's `chrome-sandbox` helper as an executable beside 
 
 ## Stable release gates
 
+For 0.1.0, the [mobile checks](qualification.md) use the Android emulator and iOS and iPadOS simulators with platform WebViews. Hardware performance profiling is a separate follow-up.
+
 1. Analyze and meaningful Dart/protocol/resource-server/setup tests pass.
 2. All assets rebuild reproducibly from lockfiles with license ledgers and SHA-256 manifests; pub dry-runs pass for every package.
 3. Native build and real rendering checks pass for each declared platform and architecture; unsupported combinations stay explicitly unqualified.
 4. PDF, DOCX, XLSX and PPTX fixtures render; required product formats additionally pass the representative upstream corpus. Confirm actual first content, not only a shell-ready event.
 5. Packaged Worker and WASM execute with external runtime requests blocked. Verify range requests and fonts in each engine.
 6. Route reopen, concurrent previews, theme changes, memory pressure, background/resume, logout and renderer termination pass without duplicate view attachment or stale content.
-7. Record cold/warm/reopen p50 and p95, retained memory, peak memory and installed size on named devices. Performance budgets are set from measured baselines, not invented universal timing claims.
+7. Verify actual first content, session reuse and package size. For hardware benchmarks, measure cold, warm and reopen p50 and p95, retained and peak memory and installed size on named devices. Keep simulator timings separate.
 8. Verify release artifacts, dependency versions, runtime signatures/hashes, license completeness and public registry results. A passing local build does not establish a published package or six-platform support.

@@ -1,6 +1,17 @@
 # Qualification matrix
 
-This is a development preview. A platform metadata entry is not a support guarantee. Raw measurements and customer-free screenshots remain in `.release/` and CI artifacts; this file records only reproducible scope.
+## 0.1.0
+
+| Target | Environment | Checks |
+| --- | --- | --- |
+| Android | Android 16 ARM64 emulator, WebView 133.0.6943.137 | Seven documents, ten viewport checks, Worker/WASM, retained sessions and PDF visibility |
+| iPhone and iPad | iPhone 17 Pro and iPad Air 11-inch (M4) simulators, OS 26.4.1, WKWebView | Same document and viewport tests, iPhone renderer recovery and 30 iPad reopens |
+| Web | Chromium 156 | Offline rendering, last-slide navigation, a 1,024-page PDF and a 300,000-cell workbook |
+| Desktop | Ubuntu 24.04 x64 and ARM64, macOS ARM64, Windows x64 and ARM64 | Native build and integration jobs in the qualification workflow |
+
+Mobile tests use the Flutter example with the platform WebView. The seven fixtures cover TXT, PDF, DOCX, two spreadsheets and two presentations. The tests include returning from slideshow mode and revisiting the last slide. The Android emulator logged a renderer exit during teardown after the report completed. No foreground failure was observed.
+
+These simulator and emulator checks cover functionality. Hardware latency, jank, memory budgets and support for other OS and WebView versions need separate measurements. The older device results below apply only to the builds named there.
 
 For custom formats and the Office and media profile, see [offline build profiles](build-profiles.md). Compatibility is scoped to the exact release artifacts and platforms listed with the download; the dev.3 engine receipt below is historical.
 
@@ -20,7 +31,7 @@ restoration, without reloading either document.
 
 The table below describes previously measured device baselines, not a new native-device run for every engine release. For `0.1.0-dev.3`, the public 3.4.0 asset installation receipt covers 2,924 files. The rebuilt Flutter packs contain 3,219 resources. A local-only Chromium 149 engine run opened TXT, PDF, DOCX, XLSX and PPTX, found fixture text in all five, exercised the PDF, Word and presentation workers and returned 42 from the packaged Worker/WASM probe. No external request or JavaScript error was observed. That engine run is separate from Flutter, simulator and device qualification.
 
-| Target | Initial evidence | Still required for qualification |
+| Target | Initial evidence | Additional coverage |
 | --- | --- | --- |
 | Web | JS and Dart WASM release builds; Chrome 156 renders all five fixtures with external HTTP blocked; Worker/WASM executes | Retained-session lifecycle and representative mobile browsers |
 | iOS | iPhone 17 Pro simulator / iOS 26.4: five fixtures, Worker/WASM, five reattachments without parsing again, idle PDF preload, close/reload | Physical iPhone/iPad, memory pressure, background recovery and representative format corpus |

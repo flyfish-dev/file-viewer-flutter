@@ -78,7 +78,7 @@ class _ControlledPreviewState extends State<ControlledPreview> {
 | Query available operations | `getCapabilities()` |
 | Clear current document | `close()` |
 
-Operations depend on the format. Query `getCapabilities()` before exposing application actions; a shared method does not give every format identical capabilities. Print, download and browser-export UI remains gated while native host output integration is qualified in this preview.
+Call `getCapabilities()` to decide which actions to show for the open file. Search and zoom depend on the format. Handle printing, downloads and exports in the host application.
 
 The repository defaults to `FileViewer(fit: 'auto', ...)`. Automatic fitting follows viewport changes until the user interacts with the view. Spreadsheets shrink when needed and do not enlarge a small sheet above its natural size. Explicit width fitting may enlarge content; call `fit()` to return to the format-aware policy. Retained sessions preserve manual zoom and scrolling.
 

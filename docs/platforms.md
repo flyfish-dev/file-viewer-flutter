@@ -1,6 +1,6 @@
 # Platform setup
 
-One Dart API targets six platforms through their WebView or Web DOM implementation. This release is a development preview; a platform tag does not qualify every device, OS version or document format.
+File Viewer Flutter uses a single Dart API across six platforms. Check the system requirements and the tested software versions below.
 
 ## Shared setup
 
@@ -20,7 +20,7 @@ Only existing platform directories are processed. Run it again after adding a pl
 - No separate Android Service, perpetual background permission or foreground-service permission is required.
 - Fully rebuild the APK after changing host settings. Verify your actual device and installed WebView version.
 
-Initial evidence: Xiaomi 12 Pro / API 35 / WebView 131, five owned fixtures, Worker/WASM execution, session reuse and document preload.
+0.1.0 was tested on an Android 16 ARM64 emulator with WebView 133.0.6943.137. The earlier Xiaomi 12 Pro result (API 35, WebView 131) covers a previous build.
 
 ## iOS
 
@@ -28,7 +28,7 @@ Initial evidence: Xiaomi 12 Pro / API 35 / WebView 131, five owned fixtures, Wor
 - Setup handles Info.plist entries for local resources while preserving the meaning of your existing network policy.
 - The OS can suspend or reclaim background processes; see [warm-up and lifecycle](runtime.md).
 
-Initial evidence: iPhone 17 Pro / iOS 26.4 simulator. Physical iPhones/iPads, memory pressure and a broader document corpus remain stable-release gates.
+0.1.0 was tested with WKWebView on iPhone 17 Pro and iPad Air 11-inch (M4) simulators running iOS/iPadOS 26.4.1. Test memory use and scrolling on your target hardware.
 
 ## Web
 
@@ -70,4 +70,4 @@ Initial evidence: Ubuntu 24.04 x64 / ARM64 CI. Other distributions, display serv
 
 ## Qualify your target
 
-The repository's [qualification matrix](https://github.com/flyfish-dev/file-viewer-flutter/blob/main/docs/qualification.md) records measured scope and remaining release gates. Test your own documents, devices, memory conditions and system WebViews. Another platform or desktop browser is not physical-iOS evidence.
+See the [qualification matrix](https://github.com/flyfish-dev/file-viewer-flutter/blob/main/docs/qualification.md) for the document set and platform coverage. Check your own files on the OS and WebView versions you ship.

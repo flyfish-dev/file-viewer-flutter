@@ -1,4 +1,4 @@
-name: Qualify development preview
+name: Qualify Flutter SDK
 
 on:
   push:
