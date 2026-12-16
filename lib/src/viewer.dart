@@ -90,12 +90,11 @@ class _FileViewerState extends State<FileViewer> {
   int _generation = 0;
   int _loadGeneration = 0;
 
-  Map<String, Object?> get _options => {
-    'locale': widget.locale,
-    'theme': widget.theme,
-    'fit': widget.fit,
-    'ui': {'density': 'compact'},
-  };
+  Map<String, Object?> get _options => viewerOptions(
+    locale: widget.locale,
+    theme: widget.theme,
+    fit: widget.fit,
+  );
 
   @override
   void didChangeDependencies() {

@@ -44,4 +44,4 @@ Stable qualification still requires physical iOS devices, broader OS/device and 
 
 The adapter uses Apache-2.0. Preserve upstream LICENSE/NOTICE files, resource ledgers, source offers and native-runtime licenses. The derived macOS adapter, Linux CEF and Windows runtime retain their own upstream terms.
 
-The legacy PPT renderer retains its embedded watermark; integration does not bypass it. Format-specific use remains subject to the included licenses and applicable grants. Your application owns document selection, storage, access control and logout cleanup.
+Format-specific use remains subject to the included licenses and applicable grants. Your application owns document selection, storage, access control and logout cleanup.

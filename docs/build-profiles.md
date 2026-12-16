@@ -61,10 +61,10 @@ Output: `.release/file_viewer_flutter-<version>-office-media-sdk.tar.gz` and its
 
 ## What is included / 能力边界
 
-- DOC/DOCX, XLS/XLSX and PPT/PPTX use the pinned upstream renderers. The legacy PPT watermark and upstream licenses are unchanged. Glyphs not provided by the document use the platform's available fonts; exact font metrics depend on the device.
+- DOC/DOCX, XLS/XLSX and PPT/PPTX use the pinned upstream renderers. Glyphs not provided by the document use the platform's available fonts; exact font metrics depend on the device.
 - Audio/video use the platform's supported codecs with the bundled helpers; a file extension alone does not guarantee that a codec is playable. No embedded online streaming service is included.
 - TXT, Markdown, CSV, JSON, XML and logs render locally. Archive entries are extracted locally; supported children use the same selected renderers, excluded children cannot load a full renderer.
-- 保留新旧 Office、音视频、文本和压缩包内预览；旧 PPT 水印不变。字形取决于文件及设备字体，媒体解码取决于 WebView 和编码。未选格式不会因藏在压缩包里而获得支持。
+- 支持 Office 文档、音视频、文本和压缩包内预览。字形取决于文件及设备字体，媒体解码取决于 WebView 和编码。未选格式不会因藏在压缩包里而获得支持。
 - `SDK-MANIFEST.json` hashes the delivered files; `JS-DEPENDENCIES.json` lists bundled entries and upstream renderer asset groups. Each asset package includes the original license records and integrity manifest.
 
 ## Measure your release / 核对实际体积

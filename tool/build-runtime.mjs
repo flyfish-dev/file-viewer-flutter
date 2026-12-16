@@ -226,6 +226,9 @@ async function walk(directory) {
     if (entry.isDirectory()) { await walk(path); continue; }
     if (!entry.isFile()) throw new Error(`Non-regular runtime resource: ${path}`);
     const logical = relative(source, path).replaceAll('\\', '/');
+    // Retain the full upstream install receipt and verify its hashes above.
+    // The SDK migration guide belongs to the build input, not the app runtime.
+    if (logical === 'vendor/ppt/README.md') continue;
     const pack = logical.startsWith('wasm/cad/') ? 'cad' : logical.startsWith('vendor/drawio/') ? 'drawing' : logical.startsWith('wasm/typst/') ? 'typst' : 'base';
     if (!packs[pack]) throw new Error('Unselected resource reached this build: ' + logical);
     const destination = join(packRoot, packs[pack], 'assets', logical);

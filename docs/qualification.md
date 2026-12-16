@@ -2,7 +2,7 @@
 
 This is a development preview. A platform metadata entry is not a support guarantee. Raw measurements and customer-free screenshots remain in `.release/` and CI artifacts; this file records only reproducible scope.
 
-#For the dev.4 Office and media profile, see [offline build profiles](build-profiles.md). Compatibility is scoped to the exact release artifacts and platforms listed with the download; the dev.3 engine receipt below is historical.
+For custom formats and the Office and media profile, see [offline build profiles](build-profiles.md). Compatibility is scoped to the exact release artifacts and platforms listed with the download; the dev.3 engine receipt below is historical.
 
 ## Spreadsheet width qualification
 

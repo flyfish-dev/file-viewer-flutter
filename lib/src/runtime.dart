@@ -116,16 +116,13 @@ class FileViewerRuntime extends ChangeNotifier {
     FileViewerSource source, {
     String theme = 'system',
     String locale = 'auto',
+    String fit = 'auto',
   }) async {
     final session = await acquire();
     try {
       await session.load(
         source,
-        options: {
-          'locale': locale,
-          'theme': theme,
-          'ui': {'density': 'compact'},
-        },
+        options: viewerOptions(locale: locale, theme: theme, fit: fit),
       );
     } finally {
       await release(session);

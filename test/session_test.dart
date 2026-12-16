@@ -181,7 +181,7 @@ void main() {
     await viewer.dispose();
   });
 
-  test('theme changes update the current document without another file URL or parse', () async {
+  test('theme changes update options without another file URL or load command', () async {
     final host = FakeResourceHost();
     final surface = FakeSurface();
     final viewer = session(host, surface);
@@ -223,10 +223,12 @@ void main() {
         options: {
           'locale': 'auto',
           'theme': 'system',
+          'fit': 'auto',
           'ui': {'density': 'compact'},
         },
       );
       expect(created, 1);
+      expect(surface.requests.map((r) => r['method']), ['warmUp', 'load']);
       expect(
         surface.requests.where((request) => request['method'] == 'load').length,
         1,

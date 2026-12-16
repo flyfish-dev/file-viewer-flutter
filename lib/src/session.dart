@@ -18,6 +18,18 @@ bool includesFileExtension(String filename, Set<String>? included) {
       included.contains(filename.substring(dot + 1).toLowerCase());
 }
 
+/// Use the same wire values and key order when preloading and mounting.
+Map<String, Object?> viewerOptions({
+  required String locale,
+  required String theme,
+  required String fit,
+}) => {
+  'locale': locale,
+  'theme': theme,
+  'fit': fit,
+  'ui': {'density': 'compact'},
+};
+
 /// Owns one platform surface, document registration and versioned bridge session.
 class FileViewerSession implements ViewerCommands {
   /// Creates a session with explicit initialization and teardown time budgets.

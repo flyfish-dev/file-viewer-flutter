@@ -4,7 +4,7 @@
 - Edit source with apply_patch. Keep File Viewer rendering in its shared TypeScript core.
 - Offline runtime: no public CDN, remote preview service, or runtime engine downloads.
 - Use only immutable public upstream releases and verify archive and resource hashes.
-- Keep upstream LICENSE/NOTICE, source offers, and the built-in legacy PPT watermark.
+- Keep upstream LICENSE/NOTICE and source offers intact.
 - Never commit customer documents, credentials, signing material, SDK caches, or private upstream files.
 - Preview readiness, engine warm-up, and actual rendered first content are distinct states.
 - One native view may be attached to only one widget at a time. Release idle instances on memory pressure.
