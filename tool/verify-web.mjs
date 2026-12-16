@@ -87,6 +87,56 @@ try {
     await page.screenshot({ path: resolve(output, `${name.toLowerCase()}.png`) });
     documents.push({ name, elapsedMs: Date.now() - started });
   }
+  // Allow part of the preceding slide to stay visible at the scroll limit.
+  // Check the settled counter, not the optimistic state before the scroll event.
+  const slideNavigation = await page.locator('.fv-presentation-scroll').evaluate(async scroller => {
+    const evidence = globalThis.__viewerEvidence;
+    const session = evidence.sessions.at(-1);
+    let id = 1000000100;
+    const command = async (method, args = {}) => {
+      await session.dispatch({ protocolVersion: 1, id: ++id, method, arguments: args });
+      const response = evidence.events.find(event => event.id === id);
+      if (!response?.ok) throw new Error(`No successful response for ${method}`);
+      return response.result;
+    };
+    const initial = await command('getViewState');
+    const count = initial.pageCount;
+    const scale = initial.extra.viewport.height * 0.65 / initial.extra.slideDimensions.height;
+    const controls = scroller.parentElement.querySelector('.fv-presentation-pages');
+    const positions = [];
+    const verify = async expected => {
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const state = await command('getViewState');
+      if (state.page !== expected || controls.querySelector('span').textContent !== `${expected} / ${count}` ||
+          controls.lastElementChild.disabled !== (expected === count)) {
+        throw new Error(`Expected slide ${expected} of ${count}, got ${state.page} at ${scroller.scrollTop}`);
+      }
+      positions.push(expected);
+    };
+    await command('applyViewState', { state: { scale, page: count } });
+    await verify(count);
+    if (scroller.scrollTop <= 0 || scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop > 1) {
+      throw new Error('The last slide did not reach the scroll limit.');
+    }
+    controls.firstElementChild.click();
+    await verify(count - 1);
+    controls.lastElementChild.click();
+    await verify(count);
+    scroller.scrollTop = 0;
+    await verify(1);
+    scroller.scrollTop = scroller.scrollHeight;
+    await verify(count);
+    // At a smaller zoom the last two slides share the same scroll offset.
+    await command('applyViewState', { state: { scale: scale * 0.6, page: count - 1 } });
+    await verify(count - 1);
+    const sharedTop = scroller.scrollTop;
+    controls.lastElementChild.click();
+    await verify(count);
+    if (scroller.scrollTop !== sharedTop) throw new Error('Expected two slides at the same offset.');
+    await command('applyViewState', { state: { scale: initial.scale, page: 1 } });
+    await verify(1);
+    return positions;
+  });
   // Leave the browser wide: the compact layout belongs to the Flutter widget,
   // not the surrounding window. Tab must reveal even the last toolbar action.
   const previousStyle = await page.evaluate(() => {
@@ -142,7 +192,7 @@ try {
     return evidence.events.find(event => event.id === 1000000000);
   });
   if (!workerProbe?.ok || workerProbe.result?.wasmResult !== 42) throw new Error('Worker/WASM probe failed.');
-  const evidence = { browser: browser.version(), external, errors, requests, accessibilityTree, documents, workerProbe, compactToolbar };
+  const evidence = { browser: browser.version(), external, errors, requests, accessibilityTree, documents, workerProbe, compactToolbar, slideNavigation };
   await writeFile(resolve(output, 'CURRENT.json'), `${JSON.stringify(evidence, null, 2)}\n`);
   console.log(JSON.stringify({ browser: evidence.browser, external, errors, documents }, null, 2));
   if (external.length || errors.length) throw new Error('Offline browser verification found external requests or JavaScript errors.');

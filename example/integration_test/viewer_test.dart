@@ -175,6 +175,30 @@ void main() {
           final loads = events.where((event) => event == 'load-start').length;
           var state = await command(controller.getViewState) as Map;
           expect(state['pageCount'], 3);
+          // Leave the end of the second slide visible above the last one.
+          // Check again after the native scroll event has reached the bridge.
+          final extra = state['extra'] as Map;
+          final height = (extra['viewport'] as Map)['height'] as num;
+          final slideHeight =
+              (extra['slideDimensions'] as Map)['height'] as num;
+          await command(
+            () => controller.applyViewState({
+              'scale': height * 0.65 / slideHeight,
+              'page': 3,
+            }),
+          );
+          await tester.pump(const Duration(milliseconds: 200));
+          state = await command(controller.getViewState) as Map;
+          final scroll = state['scroll'] as Map;
+          expect(scroll['top'], greaterThan(0));
+          expect(
+            scroll['top'],
+            closeTo(
+              (scroll['height'] as num) - (scroll['clientHeight'] as num),
+              1,
+            ),
+          );
+          expect(state['page'], 3);
           await command(() => controller.applyViewState({'page': 2}));
           state = await command(controller.getViewState) as Map;
           expect(state['page'], 2);
