@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import 'controller.dart';
@@ -27,6 +28,12 @@ Map<String, Object?> viewerOptions({
   'locale': locale,
   'theme': theme,
   'fit': fit,
+  // A prewarmed WebView can still report its headless size when the PDF
+  // renderer chooses the initial panel state. Keep the toggle available.
+  if (!kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS))
+    'pdf': const {'defaultNavigationVisible': false},
   'ui': {'density': 'compact'},
 };
 

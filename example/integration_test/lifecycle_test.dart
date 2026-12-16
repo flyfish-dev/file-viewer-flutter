@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:file_viewer_flutter/file_viewer_flutter.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
@@ -67,9 +69,9 @@ void main() {
         ),
       ),
     );
-    Future<void> waitFor(bool Function() done) async {
+    Future<void> waitFor(FutureOr<bool> Function() done) async {
       final timeout = Stopwatch()..start();
-      while (!done()) {
+      while (!await done()) {
         if (errors.isNotEmpty) fail('Preview failed: ${errors.first}');
         if (timeout.elapsed > const Duration(seconds: 45)) {
           fail('Timed out: $ready / $loads');
@@ -95,6 +97,30 @@ void main() {
 
     await show();
     expect(loads, [1, 0]);
+    final mobile =
+        !kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.iOS ||
+            defaultTargetPlatform == TargetPlatform.android);
+    Future<bool> navigationVisible() async {
+      final state = await controllers.first.getViewState() as Map;
+      return (state['navigation'] as Map)['visible'] as bool;
+    }
+
+    // PDF page initialization can continue after the load command completes.
+    // Wait until the real viewer accepts interactions before testing the panel.
+    Future<void> waitForPdf() => waitFor(() async {
+      final state = await controllers.first.getViewState() as Map;
+      return (state['zoom'] as Map?)?['canZoomIn'] == true;
+    });
+
+    if (mobile) {
+      await waitForPdf();
+      expect(await navigationVisible(), isFalse);
+      await controllers.first.applyViewState({
+        'navigation': {'visible': true},
+      });
+      expect(await navigationVisible(), isTrue);
+    }
     for (var n = 0; n < 30; n++) {
       await hide();
       opened = Stopwatch()..start();
@@ -102,6 +128,13 @@ void main() {
     }
     expect(waits.length, 30);
     expect(loads, [1, 0], reason: 'The retained PDF must not be parsed again');
+    if (mobile) {
+      expect(await navigationVisible(), isTrue);
+      await controllers.first.applyViewState({
+        'navigation': {'visible': false},
+      });
+      expect(await navigationVisible(), isFalse);
+    }
     visible.value = 2;
     await waitFor(() => ready.last == 1);
     expect(runtime.activeSessionCount, 2);
@@ -148,6 +181,10 @@ void main() {
     final beforePreload = loads.first;
     await runtime.preload(docs.first, theme: theme.value);
     await show();
+    if (mobile) {
+      await waitForPdf();
+      expect(await navigationVisible(), isFalse);
+    }
     expect(
       loads.first,
       beforePreload,
